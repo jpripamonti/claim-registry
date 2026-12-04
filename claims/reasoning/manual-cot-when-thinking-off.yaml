@@ -1,5 +1,5 @@
 id: manual-cot-when-thinking-off
-version: 1.0.0
+version: 1.0.1
 title: With thinking off, asking Claude to reason before answering (final answer in <answer> tags) helps
 status: active
 technique:
@@ -20,11 +20,12 @@ effect:
 evidence:
   - tier: asserted
     source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
-    retrieved: 2026-10-25
+    retrieved: 2026-12-04
     quote: >-
-      When thinking is off, you can still encourage step-by-step reasoning by asking Claude to think through the problem before it answers, and to put the final answer in <answer> tags so you can extract it.
+      When thinking is off, you can still encourage step-by-step reasoning by asking Claude to think through the problem before it answers. Ask it to put the final answer in <answer> tags so you can extract it.
 as_of: 2026-10-25
 review_by: 2027-04-25
 relations: {contradicts: [], refines: [], superseded_by: null}
 history:
+  - 1.0.1 2026-12-04 evidence 0 requoted: the page split the sentence in two
   - 1.0.0 2026-10-25 created

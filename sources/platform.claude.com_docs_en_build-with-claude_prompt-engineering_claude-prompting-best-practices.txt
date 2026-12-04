@@ -1,9 +1,9 @@
 source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
-retrieved: 2026-11-16
+retrieved: 2026-12-04
 
 Prompting best practices - Claude Platform Docs Claude Platform Docs Messages Managed Agents Admin
 Resources  Best practices  Models & pricing SDKs, CLI, and libraries Claude API skill Release
-notes  API reference  English   Console Log in   Search Ctrl K Use cases Overview Ticket
+notes  API reference  English   Console Log in   Search ⌘ K Ctrl K Use cases Overview Ticket
 routing Customer support agent Content moderation Legal summarization Commerce agent Prompt
 engineering Overview Prompting best practices Prompting Claude Fable 5.2 Prompting Claude Fable 5.1
 Prompting Claude Fable 5 Prompting Claude Opus 5.5 Prompting Claude Opus 5 Prompting Claude Opus 4.8
@@ -19,8 +19,8 @@ Mythos 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Clau
 Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5, and Claude Haiku 4.5.
 The page is organized in three parts: Model-specific guidance first: where a single model behaves
 differently and what to change in your prompt.
-Techniques for all current models after that: general principles, output and formatting, tool use,
-thinking, and agentic systems.
+General techniques after that: general principles, output and formatting, tool use, thinking,
+agentic systems, and capability-specific tips.
 Migration considerations last, for prompts moving from earlier generations.
  For an overview of model capabilities, see Models overview .
 For Claude Fable 5.2 capabilities and API changes, see What's new in Claude Fable 5.2 .
@@ -61,10 +61,9 @@ Claude Haiku 5.5 Prompting Claude Haiku 5.5 Differences from Claude Haiku 4.5: e
 search, JSON output with your own tools, early stopping in long agent prompts, verification on
 coding tasks, mid-turn user messages, system prompt adherence in chatbots, and safeguard refusals.
 General principles The techniques in this section and the sections that follow apply to current
-Claude models, including Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1,
-Claude Fable 5, and Claude Mythos 5.
-Where a technique names a specific model, treat it as measured on that model and re-check it against
-your own evals before applying it to another.
+Claude models, except where a technique names a model.
+Treat a technique that names a model as measured on that model.
+Before you apply it to another model, test it against your own evaluations .
 Be clear and direct Claude responds well to clear, explicit instructions.
 Being specific about the output you want can help enhance results.
 If you want Claude to do more than the task strictly requires, explicitly request it rather than
@@ -158,15 +157,19 @@ unless prompted otherwise This means Claude might skip verbal summaries after to
 directly to the next action.
 If you prefer more visibility into its work: Sample prompt  After completing a task that involves
 tool use, provide a quick summary of the work you've done.
-Claude Opus 5 is an exception on verbosity: its default user-facing responses run longer than prior
-models', and raising or lowering effort does not reliably change visible response length.
-Prompt explicitly for conciseness instead.
-See Prompting Claude Opus 5 for a sample instruction.
-Claude Fable 5.1 has the opposite tendency during agentic work: it writes fewer user-facing updates
-between tool calls.
-Ask for progress text explicitly, and remove any instruction telling it to keep that text brief.
-See Ask for user-facing progress updates .
-For Claude Fable 5.2, see Keep users informed during long turns .
+Some models differ from these defaults.
+Check your model's guide in the Model-specific guidance section.
+For example: Claude Opus 5: Its default user-facing responses can run long, and lowering the effort
+setting doesn't reliably shorten them.
+Prompt explicitly for conciseness.
+For a sample instruction, see the Response length and verbosity section of the Claude Opus 5 guide.
+Claude Fable 5.1: It tends to write few progress updates during long tool-calling turns.
+Remove any instruction that holds updates back, then ask for them explicitly.
+See the Ask for user-facing progress updates section of the Claude Fable 5.1 guide.
+Claude Fable 5.2: It sometimes writes few progress updates during long runs of tool calls.
+It might also make its first tool call without saying what it's about to do.
+Ask for an opening line and for regular updates.
+See the Keep users informed during long turns section of the Claude Fable 5.2 guide.
 Control the format of responses There are a few particularly effective ways to steer output
 formatting: Tell Claude what to do instead of what not to do Instead of: "Do not use markdown in
 your response" Try: "Your response should be composed of smoothly flowing prose paragraphs." Use XML
@@ -320,10 +323,12 @@ Avoid revisiting decisions unless you encounter new information that directly co
 reasoning.
 If you're weighing two approaches, pick one and see it through.
 You can always course-correct later if the chosen approach fails.
-If you need a hard ceiling on thinking costs, extended thinking with a budgettokens cap is still
-functional on Opus 4.6 and Sonnet 4.6 but is deprecated.
-On Claude 4.7 and later models, setting budgettokens returns a 400 error.
-Prefer lowering the effort setting or using maxtokens as a hard limit with adaptive thinking .
+The effort parameter guides thinking depth, but it doesn't guarantee a token count.
+For a hard ceiling on thinking costs, set maxtokens , which caps a request's total output, thinking
+and response text combined.
+Set it high enough to leave room for both.
+At the cap, the response stops with stopreason: "maxtokens" .
+See the Cost control section of the Steering thinking page.
 Leverage thinking and interleaved thinking capabilities Claude's latest models offer thinking
 capabilities that can be especially helpful for tasks involving reflection after tool use or complex
 multistep reasoning.
@@ -358,16 +363,39 @@ On Claude Fable 5.2, lower the effort level instead.
 In Anthropic's testing, an instruction to answer directly without deliberating didn't stop the model
 from thinking at medium effort and above.
 See Calibrate effort .
-If you are migrating from extended thinking with budgettokens , replace your thinking configuration
-and move budget control to effort .
-The following examples show the same request before and after the migration (see effort for the
-available levels and per-model availability): cURL CLI Python TypeScript C Go Java PHP Ruby Python 
-Before: extended thinking with a manual budget (older models) client.messages.create( model =
-"claude-sonnet-4-5-20250929" , maxtokens = 16000 , thinking = { "type" : "enabled" , "budgettokens"
-: 10000 }, messages = [{ "role" : "user" , "content" : "..." }], ) After: adaptive thinking with
-effort client.messages.create( model = "claude-opus-5-5" , maxtokens = 16000 , thinking = { "type" :
-"adaptive" }, outputconfig = { "effort" : "high" }, messages = [{ "role" : "user" , "content" :
-"..." }], ) If you are not using extended thinking, you don't need to add a thinking parameter.
+The budgettokens field goes with a thinking.type of enabled .
+Whether a request can keep it depends on the model: Claude 4.7 and later models: The API returns a
+400 error for budgettokens .
+Claude Opus 4.6 and Claude Sonnet 4.6: budgettokens is deprecated but accepted.
+Claude 4.5 and earlier models: budgettokens is the only way to turn thinking on.
+Keep it until you move to a model that supports adaptive thinking.
+For each model, see the Configuring thinking section of the Thinking page.
+To move a request from extended thinking with budgettokens to adaptive thinking, follow these steps:
+Set thinking to {type: "adaptive"} with no budgettokens .
+On models where thinking is always on or on by default , you can omit the field instead.
+Set outputconfig.effort to control thinking depth.
+Choose a starting level from the Recommended effort levels section of the Effort page.
+Check that maxtokens leaves room for thinking and the response text.
+Don't translate your budgettokens value into an effort level.
+Instead, compare levels on your own evaluations.
+If a response ends with a stopreason of maxtokens , raise maxtokens or lower the effort level.
+The following request uses a manual budget, which is the form to move away from.
+It runs on Claude Opus 4.6.
+cURL CLI Python TypeScript C Go Java PHP Ruby Python  client = anthropic.Anthropic() Before:
+extended thinking with a manual budget client.messages.create( model = "claude-opus-4-6" , maxtokens
+= 16000 , thinking = { "type" : "enabled" , "budgettokens" : 10000 }, messages = [{ "role" : "user"
+, "content" : "..." }], ) The following request uses adaptive thinking.
+It differs from the first request in three fields: model : The steps don't change the model, but
+this request moves to the latest Opus model.
+To stay on Claude Opus 4.6, which also supports adaptive thinking, keep your model value.
+thinking : The type is adaptive , and the field has no budgettokens .
+outputconfig.effort : The level high is an example, not a conversion of the budget.
+Both requests set maxtokens to 16000 .
+cURL CLI Python TypeScript C Go Java PHP Ruby Python  client = anthropic.Anthropic() After:
+adaptive thinking with effort client.messages.create( model = "claude-opus-5-5" , maxtokens = 16000
+, thinking = { "type" : "adaptive" }, outputconfig = { "effort" : "high" }, messages = [{ "role" :
+"user" , "content" : "..." }], ) If you are not using extended thinking, you don't need to add a
+thinking parameter.
 On Claude Opus 4.6 through Claude Opus 4.8 and Claude Sonnet 4.6, thinking is off when you omit the
 thinking parameter.
 On Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, and Claude Haiku 5.5, thinking is on by
@@ -389,12 +417,13 @@ blocks.
 Present each example as a problem, the method to apply, and the expected answer.
 Manual chain-of-thought (CoT) prompting as a fallback.
 When thinking is off, you can still encourage step-by-step reasoning by asking Claude to think
-through the problem before it answers, and to put the final answer in <answer tags so you can
-extract it.
-On Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, and Claude
-Sonnet 5.5, rely on thinking instead, at a lower effort level if cost or latency matters: a prompt
-that asks the model to write out its reasoning, for example in <thinking tags, might be declined.
-See Keep reasoning in thinking blocks .
+through the problem before it answers.
+Ask it to put the final answer in <answer tags so you can extract it.
+Some models might decline a prompt that asks them to write their reasoning, for example in <thinking
+tags.
+On those models, rely on thinking instead.
+If cost or latency matters, use a lower effort level.
+For the list of these models, see Keep reasoning in thinking blocks .
 Ask Claude to self-check.
 Append something like "Before you finish, verify your answer against [test criteria]." This catches
 errors reliably, especially for coding and math.
@@ -413,11 +442,13 @@ Claude maintains orientation across extended sessions by focusing on incremental
 steady advances on a few things at a time rather than attempting everything at once.
 This capability especially emerges over multiple context windows or task iterations, where Claude
 can work on a complex task, save the state, and continue with a fresh context window.
-Context awareness and multiwindow workflows Claude Sonnet 5, Claude Sonnet 4.6, Claude Sonnet 4.5
-(deprecated), and Claude Haiku 4.5 feature context awareness , which lets the model track its
-remaining context window (that is, its "token budget") throughout a conversation.
-This allows Claude to run tasks and manage context more effectively based on how much space it has
-to work.
+Context awareness and multiwindow workflows Only Claude Sonnet 4.5 and Claude Haiku 4.5 have context
+awareness .
+These models track their remaining context window (their "token budget") throughout a conversation
+and manage tasks against the space that remains.
+Claude Sonnet 4.5 is retired on Anthropic-operated platforms .
+For its retirement date and recommended replacement, see Model deprecations .
+Partner-operated platforms set their own retirement schedules.
 Managing context limits: If you are using Claude in an agent harness that compacts context or allows
 saving context to external files (as in Claude Code), consider adding this information to your
 prompt so Claude can behave accordingly.
@@ -788,10 +819,10 @@ For example, instead of "Create an analytics dashboard," use "Create an analytic
 Include as many relevant features and interactions as possible.
 Go beyond the basics to create a fully-featured implementation." Request specific features
 explicitly: Ask explicitly for animations and interactive elements when you want them.
-Update thinking configuration: Claude 4.6 and later models use adaptive thinking ( thinking: {type:
-"adaptive"} ) instead of manual thinking with budgettokens .
-On Claude 4.7 and later models, setting budgettokens returns a 400 error.
-Use the effort parameter to control thinking depth.
+Update thinking configuration: On Claude 4.6 and later models, use adaptive thinking ( thinking:
+{type: "adaptive"} ) and the effort parameter in place of manual thinking with budgettokens .
+On Claude Opus 4.6 and Claude Sonnet 4.6, budgettokens is deprecated but accepted.
+Claude 4.7 and later models return a 400 error for it.
 Migrate away from prefilled responses: Prefilled responses on the last assistant turn are no longer
 supported starting with Claude 4.6 models and Claude Mythos Preview.
 See Migrating away from prefilled responses for detailed guidance on alternatives.

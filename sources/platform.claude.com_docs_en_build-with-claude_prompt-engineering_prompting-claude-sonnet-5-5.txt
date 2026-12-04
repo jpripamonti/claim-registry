@@ -1,9 +1,9 @@
 source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5
-retrieved: 2026-11-16
+retrieved: 2026-12-04
 
 Prompting Claude Sonnet 5.5 - Claude Platform Docs Claude Platform Docs Messages Managed Agents
 Admin Resources  Best practices  Models & pricing SDKs, CLI, and libraries Claude API skill
-Release notes  API reference  English   Console Log in   Search Ctrl K Use cases Overview
+Release notes  API reference  English   Console Log in   Search ⌘ K Ctrl K Use cases Overview
 Ticket routing Customer support agent Content moderation Legal summarization Commerce agent Prompt
 engineering Overview Prompting best practices Prompting Claude Fable 5.2 Prompting Claude Fable 5.1
 Prompting Claude Fable 5 Prompting Claude Opus 5.5 Prompting Claude Opus 5 Prompting Claude Opus 4.8

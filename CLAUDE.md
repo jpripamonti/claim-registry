@@ -20,8 +20,12 @@
     (`<!-- claim: id@major -->`) and compares them with its `claims.lock`.
   - Tests: `python3 -m pytest -q` (offline; quote tests use fake pages).
 - CI (`.github/workflows/`) runs tests and validation on every push, and `quote-check.yml` checks
-  quotes and new models weekly, with one issue for each while it fails.
-- Run both commands before committing claim changes.
+  quotes and new models weekly, with one issue for each while it fails. It then pings
+  Healthchecks.io (secret `HEALTHCHECKS_URL_QUOTE_CHECK`; without it, nothing happens).
+- Before committing claim changes, run `validate` and `check-quotes <changed ids>`; before committing
+  code changes, run the tests.
+- The `auditar-prompt` skill (`~/.claude/skills/auditar-prompt/SKILL.md`, in another repo) runs
+  `applies`, `audit` and `check-config` and explains their output. When their options or report
+  change, update it too.
 - When auditing a project against the claims, check each condition (model, version, input size)
   against measured values, not limits or estimates from the code.
-- quote-check.yml ends with a step that pings Healthchecks.io (secret `HEALTHCHECKS_URL_QUOTE_CHECK`; without it, nothing happens).

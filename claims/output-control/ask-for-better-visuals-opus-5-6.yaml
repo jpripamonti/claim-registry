@@ -1,0 +1,37 @@
+id: ask-for-better-visuals-opus-5-6
+version: 1.0.0
+title: A plain request for better visuals makes Claude Opus 5.6 pages and illustrations more polished
+status: active
+technique:
+  summary: >
+    On artifacts, webpages, illustrations and 3D scenes the model keeps its work simple unless asked
+    for more; add a short request for better visuals to the user message that asks for the work.
+  example: |
+    Make visuals look better.
+conditions:
+  model_family: [claude-opus]
+  model_versions: ["5.6"]
+  task_family: [frontend-design]
+  reasoning: unspecified
+  tool_use: unspecified
+  context_size: unspecified
+effect:
+  direction: helps
+  outcome: more polished visual work, with 15 to 40 percent more output tokens and much longer requests
+  magnitude: null
+evidence:
+  - tier: asserted
+    source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6
+    retrieved: 2026-12-28
+    quote: >-
+      On visual tasks such as artifacts, webpages, and 3D scenes, Claude Opus 5.6 keeps its work simple unless you ask for more. In Anthropic’s testing, even a simple prompt made a large difference.
+  - tier: asserted
+    source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6
+    retrieved: 2026-12-28
+    quote: >-
+      Adding this prompt improved most visuals, especially illustrations and graphics. It also used about 15–40 percent more output tokens and made requests take considerably longer.
+as_of: 2026-12-28
+review_by: 2027-06-28
+relations: {contradicts: [], refines: [], superseded_by: null}
+history:
+  - 1.0.0 2026-12-28 created

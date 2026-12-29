@@ -1,6 +1,6 @@
 id: gemini-4-hydrogen-declare-tools-natively
-version: 1.0.0
-title: On Gemini 4 Hydrogen, prompting for raw-text JSON tool calls with no declared tools can fail; declare tools or use structured outputs
+version: 1.1.0
+title: On Gemini 4 Hydrogen, Neon and Helium, prompting for raw-text JSON tool calls with no declared tools can fail; declare tools or use structured outputs
 status: active
 technique:
   summary: >
@@ -8,8 +8,8 @@ technique:
     tools are declared. Declare tools natively with function calling, or constrain JSON responses
     with structured outputs.
 conditions:
-  model_family: [gemini-hydrogen]
-  model_versions: ["4"]         # Hydrogen migration checklist
+  model_family: [gemini-hydrogen, gemini-neon, gemini-helium]
+  model_versions: {gemini-hydrogen: ["4"], gemini-neon: ["4"], gemini-helium: ["4"]}   # migration checklists
   task_family: [unspecified]
   reasoning: unspecified
   tool_use: unspecified
@@ -24,8 +24,19 @@ evidence:
     retrieved: 2026-11-16
     quote: >-
       Do not prompt the model via system instructions to emit custom raw-text JSON tool calls with zero declared tools, which can return MALFORMED_FUNCTION_CALL.
-as_of: 2026-11-16
-review_by: 2027-05-16
+  - tier: asserted
+    source: https://aistudio.google.com/docs/whats-new-gemini-4-neon
+    retrieved: 2026-12-28
+    quote: >-
+      Do not prompt the model via system instructions to emit custom raw-text JSON tool calls with zero declared tools, which can return MALFORMED_FUNCTION_CALL.
+  - tier: asserted
+    source: https://aistudio.google.com/docs/whats-new-gemini-helium
+    retrieved: 2026-12-28
+    quote: >-
+      Do not prompt the model via system instructions to emit custom raw-text JSON tool calls with zero declared tools, which can return MALFORMED_FUNCTION_CALL.
+as_of: 2026-12-28
+review_by: 2027-06-28
 relations: {contradicts: [], refines: [], superseded_by: null}
 history:
+  - 1.1.0 2026-12-28 widened to Gemini Neon and Gemini Helium, whose pages give the same advice
   - 1.0.0 2026-11-16 created

@@ -1,0 +1,33 @@
+id: batch-computer-use-actions-sonnet-5-6
+version: 1.0.0
+title: Telling Claude Sonnet 5.6 to put every predictable action in one call removes pauses in computer use
+status: active
+technique:
+  summary: >
+    When the application responds at once and the tool accepts several actions per call, tell the
+    model to batch every action it can predict. Leave it out if screens load slowly or the agent
+    must check each action.
+  example: |
+    Put every action you can predict into one call. The application responds at once, so don't wait; a screenshot comes back after each call.
+conditions:
+  model_family: [claude-sonnet]
+  model_versions: ["5.6"]
+  task_family: [computer-use]
+  reasoning: unspecified
+  tool_use: required
+  context_size: unspecified
+effect:
+  direction: helps
+  outcome: nearly all pauses between actions removed on basic tasks
+  magnitude: null
+evidence:
+  - tier: asserted
+    source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6
+    retrieved: 2026-12-28
+    quote: >-
+      In Anthropic’s testing, this text removed nearly all of the pauses on basic tasks in simulated office applications. With it, the model takes several actions without waiting and sees the screen only after the last one. Leave it out if screens load slowly or if your agent needs to check each action or save it to memory.
+as_of: 2026-12-28
+review_by: 2027-06-28
+relations: {contradicts: [], refines: [], superseded_by: null}
+history:
+  - 1.0.0 2026-12-28 created

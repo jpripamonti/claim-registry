@@ -1,0 +1,30 @@
+id: no-markup-rule-drops-citations-sonnet-5-6
+version: 1.0.0
+title: A system prompt rule against tags, footnotes or markup can stop Claude Sonnet 5.6 from returning citations
+status: active
+technique:
+  summary: >
+    With the citations feature enabled, having a rule such as "Use no tags, footnotes or markup" in
+    the system prompt. Remove the rule, or say right after it that documents must still be cited.
+conditions:
+  model_family: [claude-sonnet]
+  model_versions: ["5.6"]
+  task_family: [unspecified]
+  reasoning: unspecified
+  tool_use: unspecified
+  context_size: unspecified
+effect:
+  direction: hurts
+  outcome: citations missing, more likely at higher effort or with long documents
+  magnitude: null
+evidence:
+  - tier: asserted
+    source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6
+    retrieved: 2026-12-28
+    quote: >-
+      With citations enabled, a system prompt rule such as “Use no tags, footnotes or markup” can stop Claude Sonnet 5.6 from returning citations. This is more likely at higher effort levels or with long documents.
+as_of: 2026-12-28
+review_by: 2027-06-28
+relations: {contradicts: [], refines: [], superseded_by: null}
+history:
+  - 1.0.0 2026-12-28 created

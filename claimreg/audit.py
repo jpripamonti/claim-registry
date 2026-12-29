@@ -7,7 +7,7 @@ import re
 import subprocess
 import tempfile
 
-from .applies import applicable
+from .applies import applicable, carried_over_notice
 from .quotes import normalize, quote_in_page
 
 VERDICTS = ("uses", "does_not_use", "not_relevant")
@@ -234,7 +234,8 @@ def audit(reg, prompt_text, family, version, judge, context_size=None, task_fami
     by_id, extra = _verdicts_by_id(answer, {c.id for c, _ in rows})
     findings = [_finding(c, conds, by_id.get(c.id), prompt_text) for c, conds in rows]
     return {
-        "model": family, "version": version, "context_size": context_size,
+        "model": family, "version": version,
+        "notice": carried_over_notice(reg, family, version, rows), "context_size": context_size,
         "reasoning": reasoning, "tool_use": tool_use,
         "task_families": list(task_families or []),
         "judge": {"models": list(answer.get("models") or [])},
@@ -288,6 +289,8 @@ def format_text(report):
     else:
         lines.append("No citations: the prompt verifiably uses no technique that helps.")
     lines.append("")
+    if report.get("notice"):
+        lines.append(report["notice"])
     judge = report["judge"]
     answered = ", ".join(judge["models"]) or "no model (no claims to judge)"
     alias = f" (--judge {judge['alias']})" if judge.get("alias") else ""

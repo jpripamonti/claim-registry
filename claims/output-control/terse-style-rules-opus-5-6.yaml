@@ -1,0 +1,35 @@
+id: terse-style-rules-opus-5-6
+version: 1.0.0
+title: Old style rules that drop grammar for brevity make Claude Opus 5.6 harder to read
+status: active
+technique:
+  summary: >
+    Keeping system prompt style rules written for earlier models, such as rules that tell the model
+    to drop grammar for brevity. Remove them if the writing is hard to follow.
+conditions:
+  model_family: [claude-opus]
+  model_versions: ["5.6"]
+  task_family: [unspecified]
+  reasoning: unspecified
+  tool_use: unspecified
+  context_size: unspecified
+effect:
+  direction: hurts
+  outcome: less natural writing that is harder to read
+  magnitude: null
+evidence:
+  - tier: asserted
+    source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6
+    retrieved: 2026-12-28
+    quote: >-
+      If Claude Opus 5.6’s writing is hard to follow, remove outdated style rules from your system prompt, such as rules that tell the model to drop grammar for brevity.
+  - tier: asserted
+    source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6
+    retrieved: 2026-12-28
+    quote: >-
+      In Anthropic’s testing, the model wrote more naturally without such rules, which made its writing easier to read.
+as_of: 2026-12-28
+review_by: 2027-06-28
+relations: {contradicts: [], refines: [], superseded_by: null}
+history:
+  - 1.0.0 2026-12-28 created

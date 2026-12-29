@@ -1,6 +1,6 @@
 id: thinking-display-updates-shows-progress
-version: 1.1.0
-title: On Claude Fable 5.1 and 5.2, Opus 5.5 and Sonnet 5.5, request progress-update thinking blocks or long agentic turns look silent
+version: 1.2.0
+title: On Claude Fable 5.1 and 5.2 and Opus and Sonnet 5.5 and 5.6, request progress-update thinking blocks or long agentic turns look silent
 status: active
 technique:
   summary: >
@@ -9,7 +9,7 @@ technique:
     updates-2026-08-18), or "summarized", and render the non-empty blocks.
 conditions:
   model_family: [claude-fable, claude-opus, claude-sonnet]
-  model_versions: {claude-fable: ["5.1", "5.2"], claude-opus: ["5.5"], claude-sonnet: ["5.5"]}   # Sonnet 5.5: with between_tools the notes come back with summary text, no display field needed
+  model_versions: {claude-fable: ["5.1", "5.2"], claude-opus: ["5.5", "5.6"], claude-sonnet: ["5.5", "5.6"]}   # Sonnet 5.5: with between_tools the notes come back with summary text, no display field needed
   task_family: [unspecified]
   reasoning: unspecified
   tool_use: required
@@ -31,9 +31,9 @@ evidence:
       If you aren’t requesting them, the model’s updates might simply not be reaching your users.
   - tier: asserted
     source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5
-    retrieved: 2026-11-02
+    retrieved: 2026-12-28
     quote: >-
-      As a result, a client that renders only `text` blocks can look silent during a long agentic turn. Set `display: "updates"` (beta, `thinking-display-updates-2026-08-18` header) to receive a short summary of each note;
+      As a result, a client that renders only `text` blocks can look silent during a long agentic turn. Set `display: "updates"` to receive a short summary of each note.
   - tier: asserted
     source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5
     retrieved: 2026-11-02
@@ -49,9 +49,20 @@ evidence:
     retrieved: 2026-11-16
     quote: >-
       Their text is empty at the default thinking.display of "omitted". So a client that renders only text blocks can look silent during a long agentic turn.
-as_of: 2026-11-16
-review_by: 2027-05-16
+  - tier: asserted
+    source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6
+    retrieved: 2026-12-28
+    quote: >-
+      Updates longer than a sentence or two arrive as progress-update `thinking` blocks, which are empty by default.
+  - tier: asserted
+    source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6
+    retrieved: 2026-12-28
+    quote: >-
+      Longer updates come back as progress-update `thinking` blocks, which are empty by default.
+as_of: 2026-12-28
+review_by: 2027-06-28
 relations: {contradicts: [], refines: [], superseded_by: null}
 history:
+  - 1.2.0 2026-12-28 widened to Claude Opus 5.6 and Sonnet 5.6, with evidence from their prompting pages; evidence 2 requoted: the page reworded the same advice
   - 1.1.0 2026-11-16 widened to Claude Fable 5.2; evidence 4 and 5 added from the Fable 5.2 prompting page
   - 1.0.0 2026-11-02 created

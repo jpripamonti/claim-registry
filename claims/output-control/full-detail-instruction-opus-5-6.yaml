@@ -1,0 +1,38 @@
+id: full-detail-instruction-opus-5-6
+version: 1.0.0
+title: Telling Claude Opus 5.6 not to shorten the work by leaving points out makes detailed written work more complete
+status: active
+technique:
+  summary: >
+    When written work such as a legal review comes back too terse, tell the model to set itself no
+    length target and never to drop points. Do not add it by default: responses get longer and more
+    expensive.
+  example: |
+    Do not set yourself a word, page or item target. Keep each point tight, but never shorten the work by leaving points out: the reader uses it as the full record and will not re-read the sources, so anything omitted is lost to them. Keep any summary short and let the body run as long as the material needs.
+conditions:
+  model_family: [claude-opus]
+  model_versions: ["5.6"]
+  task_family: [unspecified]
+  reasoning: unspecified
+  tool_use: unspecified
+  context_size: unspecified
+effect:
+  direction: helps
+  outcome: more complete legal and research writing, at higher length and cost
+  magnitude: null
+evidence:
+  - tier: asserted
+    source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6
+    retrieved: 2026-12-28
+    quote: >-
+      In rare cases, its writing is too terse for detailed work such as legal review.
+  - tier: asserted
+    source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6
+    retrieved: 2026-12-28
+    quote: >-
+      In Anthropic’s testing, this text made legal work more complete. It also made responses to legal and research tasks 25–35 percent longer and 15–25 percent more expensive, so don’t add it by default.
+as_of: 2026-12-28
+review_by: 2027-06-28
+relations: {contradicts: [], refines: [], superseded_by: null}
+history:
+  - 1.0.0 2026-12-28 created

@@ -2,7 +2,7 @@
 
 A claim states: *technique T, under conditions C, has effect E, supported by evidence of tier X, as
 of date D.* This document defines how a claim is written down, how it is versioned, and how configs
-cite it. Who may change claims, and how, is in [governance.md](governance.md).
+cite it. How claims are added and kept current is in [maintenance.md](maintenance.md).
 
 ## Storage
 
@@ -11,15 +11,12 @@ The registry is a git repository. Each claim is one YAML file:
 ```
 claims/<topic>/<id>.yaml
 vocab/model-families.yaml
+vocab/model-pages.yaml
 vocab/task-families.yaml
-CHANGELOG.md        # created with the first registry version
-EDITORS.md          # created with the first registry version
 ```
 
-- A **registry version** is a git tag named by date, e.g. `2026-10-25`. Tags are only cut by an
-  editor (see governance).
-- `vocab/` holds the controlled lists that conditions may use. A value outside the vocabulary is a
-  validation error; adding a value is an ordinary registry change.
+`vocab/` holds the controlled lists that conditions may use. A value outside the vocabulary is a
+validation error; adding a value is an ordinary change.
 
 ## Fields
 
@@ -50,7 +47,7 @@ conditions:                       # where the claim holds; see "Conditions"
 effect:
   direction: helps                # helps | hurts | no_effect | mixed
   outcome: response quality, especially with complex multidocument inputs
-  magnitude: up to 30 percent in Anthropic's tests   # free text, or null; numbers only for measured
+  magnitude: up to 30 percent in Anthropic's tests   # free text, or null
 
 evidence:                         # one or more items; see "Evidence"
   - tier: asserted
@@ -67,8 +64,6 @@ relations:                        # links to other claims, by id
   refines: []                     # this claim is a narrower case of the listed one
   superseded_by: null
 
-disputes: []                      # optional; see "Disputes"
-
 history:                          # one line per version, newest first
   - 1.0.0 2026-10-25 created
 ```
@@ -77,8 +72,7 @@ history:                          # one line per version, newest first
 
 These are computed by the tooling, never written by hand:
 
-- **tier** of the claim: the highest tier among its evidence items that have no upheld dispute
-  against them. Order: measured > observed > asserted.
+- **tier** of the claim: observed if any of its evidence items is, otherwise asserted.
 - **stale**: true when today is past `review_by`. `validate` warns about each stale claim
   (the exit code is unaffected) and `applies` ends the claim's line with `stale`.
 
@@ -112,7 +106,6 @@ Every claim needs at least one evidence item. What each tier requires:
 |---|---|---|
 | asserted | `source`, `retrieved`, `quote` | A vendor's own documentation says so. |
 | observed | `source`, `retrieved`, `reported_by`, `config`, `model`, `outcome`, `quote` | A practitioner or study reports it, showing the setup they used and what happened. |
-| measured | `harness_run`, `effect_size`, `interval`, `n` | The registry's eval harness re-ran it. Empty until the harness exists. |
 
 An observed item without a config is not accepted: "it works for me" with nothing to reproduce is
 not evidence.
@@ -128,7 +121,7 @@ characters, so a re-save of an unchanged page gives an identical file.
 `python3 -m claimreg check-quotes --save-sources` writes the snapshot of every page it fetched; an
 unchanged page keeps its file and date. Without the flag nothing under `sources/` is written. When
 a quote is missing and its page has a snapshot, `check-quotes` prints a unified diff between the
-snapshot and the current page, so the editor sees whether the advice changed or the sentence only
+snapshot and the current page, so you see whether the advice changed or the sentence only
 moved; without a snapshot it says so.
 
 ## Contradictions
@@ -150,19 +143,6 @@ different effect directions. Otherwise they are separate claims with separate co
   exception is its own claim with `refines` pointing at the general one. Where both match a
   setup, the narrower claim applies.
 
-## Disputes
-
-An open or decided dispute (see governance) is recorded on the claim:
-
-```yaml
-disputes:
-  - issue: https://github.com/<org>/claim-registry/issues/12
-    evidence: 0          # index of the disputed evidence item, or "claim" for the claim as a whole
-    status: open         # open | upheld | rejected
-```
-
-An evidence item with an upheld dispute stays in the file but no longer counts toward the tier.
-
 ## Versioning
 
 Each claim has its own semantic version. The kind of change decides the bump:
@@ -171,7 +151,7 @@ Each claim has its own semantic version. The kind of change decides the bump:
 |---|---|---|
 | Effect `direction` changes | major | yes, as breaking |
 | Conditions narrowed (a setup that matched before no longer matches) | major | yes, as breaking |
-| Tier goes down (evidence removed or discredited) | major | yes, as breaking |
+| Tier goes down (evidence removed) | major | yes, as breaking |
 | Status becomes `superseded` or `withdrawn` | major | yes, as breaking |
 | New evidence at the same or a higher tier | minor | yes, informational |
 | Conditions widened | minor | yes, informational |
@@ -179,7 +159,7 @@ Each claim has its own semantic version. The kind of change decides the bump:
 | `magnitude` refined without changing direction | minor | yes, informational |
 | Wording, typos, fixed links, `as_of` / `review_by` dates | patch | no |
 
-The tooling checks this: a change classified lower than the table requires fails validation.
+The bump is chosen by hand; no tool checks it.
 
 ## Citing claims from a config
 
@@ -217,8 +197,8 @@ file and line:
 - `ok`: none of the above; printed only with `-v`.
 
 `--write-lock` writes `claims.lock` next to the config (or at `--lock`), with every cited claim at
-its current version. `registry` is the newest date tag; while the registry has none, it is the day
-the lock was written, and a comment in the file says so. Without the flag, an existing lock is
+its current version. `registry` is the day
+the lock was written, unless the registry has date tags. Without the flag, an existing lock is
 compared with the registry: each cited claim whose version moved prints `changed <id> <old> ->
 <new>` and the `history` lines since the locked version. A major change is a problem; a minor or
 patch change is informational, as is a claim in the lock but no longer cited, or cited but not in
@@ -234,7 +214,8 @@ unless its option is given). A claim applies when:
 - its status is `active` (superseded and withdrawn claims are no longer followed);
 - one of its `model_family` entries is the given family or line, or the parent family of the given
   line (a claim on `claude` covers `claude-sonnet`; a claim on `claude-opus` covers only Opus);
-- the version falls within that entry's `model_versions` (`any` and `unspecified` match every
+- the version, or an earlier one whose advice carries over to it (see "Advice for new versions"),
+  falls within that entry's `model_versions` (`any` and `unspecified` match every
   version; `unspecified` is shown as a condition to check);
 - with `--context-size`, its `context_size` is that size, `any` or `unspecified`;
 - with `--task-family` (repeatable), its `task_family` includes `any`, `unspecified` or one of
@@ -245,8 +226,29 @@ unless its option is given). A claim applies when:
   (`required` means the prompt gives the model tools, `none` that it gives none).
   Each of these two options also removes its condition from the ones to check.
 
-The family and version must be in `vocab/model-families.yaml`, and each task family in
-`vocab/task-families.yaml` (other than `any` and `unspecified`); anything else is an error.
+The family must be in `vocab/model-families.yaml`, the version must be listed there or be newer
+than every listed one, and each task family must be in `vocab/task-families.yaml` (other than `any`
+and `unspecified`); anything else is an error.
+
+### Advice for new versions
+
+A new model version starts with the advice of the one before it, instead of with none. A claim that
+covers only the earlier version is listed with `carried-over-from=<that version>`: nobody has stated
+it for the newer model.
+
+- **Version not in the vocabulary yet:** when it is newer than every listed version, it gets the
+  advice of the newest one, and `applies` and `audit` print a warning.
+- **Version in the vocabulary:** its family's `inherits` entry names the earlier version and, under
+  `except`, the claims that the new model's own guide makes wrong or replaces. Without an entry,
+  only the claims that cover the version apply.
+
+A claim confirmed for the new version gets it added to `model_versions` and loses the mark.
+
+## Finding new models
+
+`python3 -m claimreg check-models` reads the vendors' model pages in `vocab/model-pages.yaml` and
+prints every model name that file does not list as seen. It exits 1 when it finds one, or when a
+page cannot be read or has no model names. The weekly workflow runs it and opens an issue.
 
 ## Auditing a prompt
 

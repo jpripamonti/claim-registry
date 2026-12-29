@@ -1,5 +1,5 @@
 id: progress-update-instructions
-version: 1.1.0
+version: 1.2.0
 title: Removing narration-suppressing lines and saying when to give updates yields more predictable progress updates
 status: active
 technique:
@@ -15,7 +15,7 @@ technique:
     Before you start, say in a line what you're about to do; brief updates while you work help the user follow along. Close with a short recap that stands on its own — what you found, what you did, and what's next — so a reader who only sees the last message has the full picture.
 conditions:
   model_family: [claude-fable, claude-opus, claude-sonnet]
-  model_versions: {claude-fable: ["5.1", "5.2"], claude-opus: ["5.5"], claude-sonnet: ["5.5"]}
+  model_versions: {claude-fable: ["5.1", "5.2"], claude-opus: ["5.5", "5.6"], claude-sonnet: ["5.5", "5.6"]}
   task_family: [unspecified]   # pages: helps most in human-in-the-loop work
   reasoning: unspecified
   tool_use: required
@@ -42,9 +42,9 @@ evidence:
       Third, if you want more frequent or predictable updates, such as a one-line statement of intent before the first tool call and a short recap at the end, say so in the system prompt; the model is responsive to such instructions. This helps most in human-in-the-loop work.
   - tier: asserted
     source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5
-    retrieved: 2026-11-02
+    retrieved: 2026-12-28
     quote: >-
-      Next, remove older instructions such as “hold all findings for the final response.” If you then want updates at predictable points, for example a line on what the model is about to do before its first tool call and a short recap at the end, say so in the system prompt. The model follows instructions like this.
+      Remove any instruction that holds updates back, such as "hold all findings for the final response." Then, if you want updates at set points, say so in the system prompt. For example, ask for a line on what the model is about to do before its first tool call and a short recap at the end. The model follows instructions like this, and the updates help most in human-in-the-loop work.
   - tier: asserted
     source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2
     retrieved: 2026-11-16
@@ -60,9 +60,25 @@ evidence:
     retrieved: 2026-11-16
     quote: >-
       In Anthropic's testing, this sentence cut most long silent stretches on workflow automation tasks.
-as_of: 2026-11-16
-review_by: 2027-05-16
+  - tier: asserted
+    source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6
+    retrieved: 2026-12-28
+    quote: >-
+      In agentic coding, Claude Opus 5.6 can start calling tools before it tells the user its plan. To get the plan first, add this text to your system prompt:
+  - tier: asserted
+    source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6
+    retrieved: 2026-12-28
+    quote: >-
+      In Anthropic’s testing, the model then reliably shared its plan first and used about 10 percent more output tokens.
+  - tier: asserted
+    source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6
+    retrieved: 2026-12-28
+    quote: >-
+      In Anthropic’s testing, the model then shared its plan before the first tool call and used about 8 percent more output tokens.
+as_of: 2026-12-28
+review_by: 2027-06-28
 relations: {contradicts: [], refines: [], superseded_by: null}
 history:
+  - 1.2.0 2026-12-28 widened to Claude Opus 5.6 and Sonnet 5.6, with evidence from their prompting pages; evidence 3 requoted: the page reworded the same advice
   - 1.1.0 2026-11-16 widened to Claude Fable 5.2; evidence 4, 5 and 6 added from the Fable 5.2 prompting page
   - 1.0.0 2026-11-02 created

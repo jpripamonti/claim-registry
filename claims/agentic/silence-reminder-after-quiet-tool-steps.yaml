@@ -1,5 +1,5 @@
 id: silence-reminder-after-quiet-tool-steps
-version: 1.1.0
+version: 1.1.1
 title: A harness reminder after several silent tool-calling steps shortens silent stretches on Claude Fable 5.2, Opus 5.5 and Sonnet 5.5
 status: active
 technique:
@@ -34,9 +34,9 @@ evidence:
       In Anthropic’s testing on agentic coding tasks, this roughly halved the share of tasks with a long silent stretch, with no measurable change in cost.
   - tier: asserted
     source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5
-    retrieved: 2026-11-02
+    retrieved: 2026-12-28
     quote: >-
-      At `high` effort, with a tool for sending the user a message available, the reminder leads the model to update the user more often and shortens its longest silent stretches, with no measurable change in task quality.
+      At `high` effort, when the model has a tool for messaging the user, this reminder brings more frequent updates and shortens the longest silences, with no measurable change in task quality.
   - tier: asserted
     source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2
     retrieved: 2026-11-16
@@ -47,9 +47,10 @@ evidence:
     retrieved: 2026-11-16
     quote: >-
       In Anthropic's testing on multi-turn coding tasks, the reminder roughly halved the longest silent stretch without a noticeable increase in tokens or time.
-as_of: 2026-11-16
-review_by: 2027-05-16
+as_of: 2026-12-28
+review_by: 2027-06-28
 relations: {contradicts: [], refines: [], superseded_by: null}
 history:
+  - 1.1.1 2026-12-28 evidence 2 requoted: the page reworded the same advice
   - 1.1.0 2026-11-16 widened to Claude Fable 5.2; evidence 3 and 4 added from the Fable 5.2 prompting page; magnitude extended
   - 1.0.0 2026-11-02 created

@@ -1,7 +1,7 @@
 id: openai-reasoning-models-zero-shot-first
-version: 1.0.0
+version: 2.0.0
 title: For OpenAI reasoning models, try zero-shot first and add examples only for complex output requirements
-status: active
+status: withdrawn
 technique:
   summary: >
     Adding few-shot examples to prompts for reasoning models. Write the prompt without examples
@@ -23,8 +23,9 @@ evidence:
     retrieved: 2026-10-25
     quote: >-
       Reasoning models often don’t need few-shot examples to produce good results, so try to write prompts without examples first. If you have more complex requirements for your desired output, it may help to include a few examples of inputs and desired outputs in your prompt.
-as_of: 2026-10-25
-review_by: 2027-04-25
+as_of: 2026-12-28
+review_by: 2027-06-28
 relations: {contradicts: [], refines: [], superseded_by: null}
 history:
+  - 2.0.0 2026-12-28 withdrawn: OpenAI retired the reasoning best practices page (it redirects to a general guide without this advice), so no live evidence is left
   - 1.0.0 2026-10-25 created

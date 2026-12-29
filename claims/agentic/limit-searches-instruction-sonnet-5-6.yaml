@@ -1,0 +1,38 @@
+id: limit-searches-instruction-sonnet-5-6
+version: 1.0.0
+title: Telling Claude Sonnet 5.6 to run few searches and stop at good sources prevents runaway web research
+status: active
+technique:
+  summary: >
+    On long web research, lower the effort level or tell the model that its context is limited, to
+    run a few searches at a time and to write the answer once each part has a good source. For
+    hard-to-find answers, raise effort instead.
+  example: |
+    Search results are long and your context window is limited. Run only a few searches at a time, and write your answer once each part of the question has a good source, instead of re-checking facts you already have.
+conditions:
+  model_family: [claude-sonnet]
+  model_versions: ["5.6"]
+  task_family: [unspecified]
+  reasoning: unspecified
+  tool_use: required
+  context_size: unspecified
+effect:
+  direction: helps
+  outcome: no context overflow errors and fewer web calls and input tokens
+  magnitude: 30 percent or more in Anthropic's testing
+evidence:
+  - tier: asserted
+    source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6
+    retrieved: 2026-12-28
+    quote: >-
+      On long research tasks, mostly at `max` effort, it can keep searching until the request ends with a context overflow error.
+  - tier: asserted
+    source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6
+    retrieved: 2026-12-28
+    quote: >-
+      In Anthropic’s testing, this text removed the overflow errors and cut web calls and input tokens by 30 percent or more.
+as_of: 2026-12-28
+review_by: 2027-06-28
+relations: {contradicts: [], refines: [], superseded_by: null}
+history:
+  - 1.0.0 2026-12-28 created

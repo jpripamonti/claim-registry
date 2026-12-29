@@ -1,0 +1,36 @@
+id: gpt-6-3-remove-broad-style-instructions
+version: 1.0.0
+title: On GPT-6.3 Astra, try removing broad formatting, coding-style and design instructions one at a time
+status: active
+technique:
+  summary: >
+    Start from the existing prompt and remove broad instructions about formatting, coding style and
+    frontend design one at a time, comparing each change on the same tasks. Keep the conventions and
+    output formats the application relies on.
+conditions:
+  model_family: [gpt-astra]
+  model_versions: ["6.3"]
+  task_family: [unspecified]
+  reasoning: unspecified
+  tool_use: unspecified
+  context_size: unspecified
+effect:
+  direction: helps
+  outcome: a prompt without instructions the model no longer needs
+  magnitude: null
+evidence:
+  - tier: asserted
+    source: https://developers.openai.com/api/docs/guides/latest-model/gpt-6.3-astra.md
+    retrieved: 2026-12-28
+    quote: >-
+      Start with your existing prompt. Try removing broad instructions about formatting, coding style, and frontend design one at a time.
+  - tier: asserted
+    source: https://developers.openai.com/api/docs/guides/latest-model/gpt-6.3-astra.md
+    retrieved: 2026-12-28
+    quote: >-
+      Keep the conventions, design requirements, and output formats your application relies on. Compare each change on the same tasks with the reasoning settings you use in production.
+as_of: 2026-12-28
+review_by: 2027-06-28
+relations: {contradicts: [], refines: [], superseded_by: null}
+history:
+  - 1.0.0 2026-12-28 created

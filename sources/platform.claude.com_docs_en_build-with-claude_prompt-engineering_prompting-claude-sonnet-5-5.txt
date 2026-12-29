@@ -1,21 +1,95 @@
 source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5
-retrieved: 2026-12-04
+retrieved: 2026-12-28
 
-Prompting Claude Sonnet 5.5 - Claude Platform Docs Claude Platform Docs Messages Managed Agents
-Admin Resources  Best practices  Models & pricing SDKs, CLI, and libraries Claude API skill
-Release notes  API reference  English   Console Log in   Search ⌘ K Ctrl K Use cases Overview
-Ticket routing Customer support agent Content moderation Legal summarization Commerce agent Prompt
-engineering Overview Prompting best practices Prompting Claude Fable 5.2 Prompting Claude Fable 5.1
-Prompting Claude Fable 5 Prompting Claude Opus 5.5 Prompting Claude Opus 5 Prompting Claude Opus 4.8
-Prompting Claude Sonnet 5.5 Prompting Claude Sonnet 5 Prompting Claude Haiku 5.5 Test and evaluate
-Define success and build evaluations Reducing latency Strengthen guardrails Reduce hallucinations
-Increase output consistency Mitigate jailbreaks Reduce prompt leak Reference Glossary Additional
-resources  Console Best practices  Prompt engineering Prompting Claude Sonnet 5.5  Copy page 
-Prompting patterns specific to Claude Sonnet 5.5: effort, initiative and scope, running without
+Prompting Claude Sonnet 5.5 - Claude Platform Docs Skip to content  Claude Platform Docs  Build
+with Claude Build  Administration Admin  Resources  API reference Start here Introduction Connect
+to the API Products Claude models Compare the models and choose one Messages API Direct access to
+the models Managed Agents Agents that run on managed infrastructure Latest models Claude Fable 5.2
+For demanding reasoning and long-horizon agentic work Claude Opus 5.6 For long-running agentic
+coding and knowledge work Claude Sonnet 5.6 The best combination of speed and intelligence Claude
+Haiku 5.5 For high-volume, latency-sensitive tasks such as classification, extraction, and routing
+Start here Administering Claude Connect to the Admin API Organization Admin API Workspaces User
+management Plugins API Claude Academy enrollments Claude Tag API Organization webhooks (beta) Linked
+cloud accounts User profiles Claude Platform OAuth Linked billing Sign users in with Claude
+Monitoring Usage and Cost Analytics API Rate Limits API Analytics APIs Spend Limits API Classify
+cost with project tags OpenTelemetry Data handling arrangements API and data retention Microsoft
+Foundry data handling Enterprise Frontier Safeguards Data & compliance Data residency Access
+Transparency Human Review Safety Cases Encryption keys (CMEK) Inference hooks Compliance API IP
+allowlisting (beta) IP allowlist API Overview All features Release notes Pricing SDKs Python
+TypeScript C Go Java PHP Ruby Rust (beta) Additional tooling CLI Terraform provider Claude API skill
+Using the API Overview Beta headers Errors Build POST Create a message POST Create an agent POST
+Create a session Administration Compliance API Organization   Search ⌘ K Ctrl K  Log in Start
+here   Introduction  Connect to the API  Products  Claude models  Claude Fable 5.2  Claude
+Opus 5.6  Claude Sonnet 5.6  Claude Haiku 5.5  Choosing a model Upgrade between model versions
+Model IDs and versioning Model deprecations System prompts  Messages API   Managed Agents  Data
+and connectivity Structured outputs  Tool use  MCP  Skills  GitHub access  Search results
+Citations MCP tunnels Overview Claude Platform  Claude Enterprise  Files Files API PDF support
+Safeguards Refusals and fallback  Preserved thinking  Text watermark Model capabilities Images and
+vision  Embeddings Multilingual support Intelligence Thinking  Effort  Context management Context
+editing Message threads Compaction  Mid-conversation changes  Performance and cost Fast mode
+Prompt caching  Batch processing Token counting Budgets Task budgets Session budgets  Operate and
+scale Multiagent orchestration   Scheduled deployments  Cloud providers Amazon Bedrock (mantle)
+Amazon Bedrock (runtime) Amazon Bedrock Claude Platform on AWS Microsoft Foundry Google Cloud  App
+Attest Workload Identity Federation Manage with the Admin API WIF reference AWS Use WIF with Google
+Cloud Microsoft Entra ID GitHub Actions Kubernetes SPIFFE Okta Developer API keys Get an API key
+Claude Fable 5.2 What's new in Claude Fable 5.2 Prompting Claude Fable 5.2 Claude Fable 5.2 and
+Claude Mythos 5.2 migration guide Claude Opus 5.6 What's new in Claude Opus 5.6 Prompting Claude
+Opus 5.6 Claude Opus 5.6 migration guide Claude Sonnet 5.6 What's new in Claude Sonnet 5.6 Prompting
+Claude Sonnet 5.6 Claude Sonnet 5.6 migration guide Claude Haiku 5.5 What's new in Claude Haiku 5.5
+Prompting Claude Haiku 5.5 Claude Haiku 5.5 migration guide Choosing a model Upgrade between model
+versions Model IDs and versioning Model deprecations System prompts Using the Messages API Streaming
+messages Stop reasons Resumable Messages Resumable Messages pricing Requests and limits Responses
+and streams Other features Resuming after a refusal Resumable Messages troubleshooting Get started
+with Claude Managed Agents Agents Tools Web tool restrictions MCP connector Skills Permission
+policies Environments Choosing an agent environment Cloud sandbox reference Claude API restrictions
+Move API calls Troubleshoot Claude API calls from limited sandboxes Calls that fail Self-hosted
+sandboxes Deploy workers Sandbox per session Memory stores in self-hosted sandboxes Custom tools and
+MCP servers Monitor and troubleshoot Worker reference Security model Sessions Session operations
+Session events Streaming deltas Inspect sessions Webhooks Define outcomes Attach and download files
+Async tools in Claude Managed Agents Run a session Build a client Use async tools safely Manage a
+session Use with other features Script and thread rules Errors in sessions with async tools Vaults
+Workload authorization grants Accept workload authorization grants Using agent memory Dreams
+Self-hosted Managed Agents Get started with self-hosted Claude Managed Agents Call the API Console
+Risk detection Turn on for your agents Investigate a flagged agent Risk detection pricing Risk
+detection troubleshooting Settings and limits Deploy on Kubernetes Sandboxes on runc Differences
+from hosted Sandbox files Upgrade Special cases Roll back Restore a backup Pause an agent Stop a
+sandbox Keep a pause in a restore Data and access Workload authorization grants Accept grants
+Keycloak for grants MCP servers Git access Web tools Scheduled runs Dynamic workflows Files API for
+self-hosted Claude Managed Agents Configuration reference Single sign-on Email Agent identity and
+credentials Inference provider Provider feature support Self-hosted Claude Managed Agents
+troubleshooting Secure your Managed Agents deployment Review and monitor sessions Risks and
+boundaries Build in Console Migration Reference Extract data Classify content Format API responses
+Raw JSON schema Troubleshooting structured outputs Schema rules SDK helpers Claude 5.5 and earlier
+How tool use works Tutorial: Build a tool-using agent Troubleshooting tool use Define tools Handle
+tool calls Parallel tool use Async tools Make tool calls async Build an async tool loop Handle async
+tool output safely Manage async tool calls Async tools with other features Async tool errors Strict
+tool use Tool runner (SDK) Server tools Web search tool Web fetch tool Code execution tool Advisor
+tool Tool search tool Memory tool Bash tool Text editor tool Computer use tool Browser use tool
+Browser and computer use (SDK) Tool reference Manage tool context Tool combinations Tool use with
+prompt caching Programmatic tool calling Fine-grained tool streaming Remote MCP servers Get started
+with Agent Skills in the API Best practices Skills for enterprise Skills in the API Architecture and
+components MCP tunnels quickstart for Claude Platform Manage in the Console Deploy with Helm Deploy
+with Docker Compose MCP tunnels security on Claude Platform Troubleshoot MCP tunnels on Claude
+Platform MCP tunnels reference for Claude Platform Migration from earlier releases MCP tunnel
+troubleshooting in Claude Enterprise With Helm With Docker Compose Forward proxy Your own
+certificates Certificate requirements Add a server OAuth sign-in Check a tunnel Apply a change
+Several clusters or hosts Remove a tunnel Expiry and renewal Connect token CA Your server
+certificate Leaked credential Compromised tunnel MCP tunnel stack configuration in Claude Enterprise
+Network requirements Limits and credentials MCP tunnel security model in Claude Enterprise Setup
+repairs Wrong domain or ID Releases Streaming refusals Server-side fallback Client-side fallback
+Fallback credit Refusals and fallback examples Retry on another model Stream with fallback Recover a
+rejected retry Retry batch requests Prefix checks Change tools or instructions Fix the 400 error
+Coordinates and bounding boxes Adaptive thinking Progress updates Thinking titles Interleaved
+thinking Extended thinking Turn off thinking Thinking examples Stream summaries Think across tool
+calls Remind a quiet agent Compare effort levels Read a tool loop Per-message effort (beta) Compact
+on demand Keep recent turns Compact in the background Keep thinking blocks valid Threshold
+compaction Build an orchestration mode Cache diagnostics Session threads Workflow runs
+Anthropic-managed Google-managed Build  Claude models  Claude Sonnet 5.5 Prompting Claude Sonnet
+5.5 Prompting patterns specific to Claude Sonnet 5.5: effort, initiative and scope, running without
 up-front thinking, JSON output, progress updates, tool use, mid-turn messages, coding verification,
 tool calls, visual inputs, and refusals.
- Copy page  This guide covers the prompting patterns specific to Claude Sonnet 5.5.
-For the model's API changes, see What's new in Claude Sonnet 5.5 .
+This guide covers the prompting patterns specific to Claude Sonnet 5.5.
+For the model's specifications, see Claude Sonnet 5.5 .
 For techniques that apply across all current Claude models, see Prompting best practices .
 Existing Claude Sonnet 5 prompts should perform well without changes, and the patterns in Prompting
 Claude Sonnet 5 remain a reasonable starting point.
@@ -31,11 +105,9 @@ Messages users send mid-task are ignored or treated as injected text: Mid-turn u
 changes are reported as done without a test or build run: Verification on coding tasks The model
 calls a tool with the wrong letter case or passes a parameter under a slightly different name:
 Tolerant tool-call handling Answers about dense charts or technical drawings miss detail: Tools for
-complex visual inputs Requests return stopreason: "refusal" : Safeguard refusals  For the five
-breaking API changes when migrating from Claude Sonnet 5, see the Claude Sonnet 5.5 migration guide
-.
-Calibrate effort Effort is the main control for how much Claude Sonnet 5.5 thinks, and with it
-quality, latency, and cost.
+complex visual inputs Requests return stopreason: "refusal" : Safeguard refusals Calibrate effort
+Effort is the main control for how much Claude Sonnet 5.5 thinks, and with it quality, latency, and
+cost.
 Its levels are recalibrated: a level doesn't produce the same amount of thinking as the same level
 on Claude Sonnet 5.
 Run a fresh sweep against your own evals rather than carrying over the setting you used on Claude
@@ -212,36 +284,36 @@ At the default thinking.display , a progress-update block's text is empty, so a 
 only text blocks can look silent during a long agentic turn.
 This matters most in chat interfaces and other products where the user follows the model's work in
 real time.
-To show these notes, set display: "updates" (beta, thinking-display-updates-2026-08-18 header).
-With betweentools , the notes come back with their summary text, so no display field is needed.
-betweentools takes no other field: display , budgettokens , or blockbinding sent with it returns a
-400 error.
-The migration guide's section on text between tool calls shows how to render the notes.
-Sometimes the model needs to show the user exact text partway through a long turn, such as a code
-snippet or a question it needs answered.
-For that case, give it a simple tool for sending the user a message.
+Show the model's notes To show users a summary of each note, render each thinking block that has
+text.
+How you get that text depends on the thinking type: Adaptive thinking: Set display display Display
+to "updates" and send the thinking-display-updates-2026-08-18 beta in the anthropic-beta header .
+No up-front thinking ( betweentools ): The blocks already hold their summaries.
+Don't send display display Display , because any thinking Thinking field besides type returns a 400
+error with betweentools .
+Send exact text through a tool Sometimes the model needs to show the user exact text partway through
+a long turn, such as a code snippet or a question it needs answered.
+For that case, give it a tool for sending the user a message.
 Tell the model to use that tool only for such content.
-Declare the tool in the first request of the session, so the tools list doesn't change later.
-Next, remove older instructions such as "hold all findings for the final response." If you then want
-updates at predictable points, for example a line on what the model is about to do before its first
-tool call and a short recap at the end, say so in the system prompt.
-The model follows instructions like this.
-Updates at set points help most in human-in-the-loop work.
-If long tool-calling turns still go quiet for longer than you want, your harness can prompt an
-update.
+Declare the tool in the first request of the session, so the tools Tools list doesn't change later.
+Ask for updates at set points Remove any instruction that holds updates back, such as "hold all
+findings for the final response." Then, if you want updates at set points, say so in the system
+prompt.
+For example, ask for a line on what the model is about to do before its first tool call and a short
+recap at the end.
+The model follows instructions like this, and the updates help most in human-in-the-loop work.
+Remind the model during long silences If long tool-calling turns still go quiet for longer than you
+want, your harness can prompt an update.
 Have it count consecutive tool-calling steps that send the user no text or progress update.
 After several in a row, for example five, append a one-turn reminder after the latest tool results.
 Send it as a turn-scoped system message (in beta), with text such as the following: The user hasn't
 heard from you in a while: say in a few words what you're doing, then continue.
- If the turn stays quiet, stop sending reminders after the second or third.
-Frequent harness text after tool results can lead the model to treat that text as a possible prompt
-injection, as Mid-turn user messages explains.
-Leave each reminder in messages on later requests.
-Because the reminder is appended rather than inserted and later deleted, the prompt cache and
-preserved thinking stay intact.
-At high effort, with a tool for sending the user a message available, the reminder leads the model
-to update the user more often and shortens its longest silent stretches, with no measurable change
-in task quality.
+ At high effort, when the model has a tool for messaging the user, this reminder brings more
+frequent updates and shortens the longest silences, with no measurable change in task quality.
+When you send reminders, follow these rules: Stop after two or three if the turn stays quiet.
+The model can treat frequent harness text after tool results as a possible prompt injection .
+Leave each reminder in the conversation history on later requests.
+This keeps the prompt cache and preserved thinking intact.
 Tool use in chat and knowledge work On chat and knowledge-work tasks, Claude Sonnet 5.5 sometimes
 answers from its training knowledge when a web search would catch details that have changed.
 Examples include what is allowed, required, or charged.
@@ -321,35 +393,35 @@ Finding vulnerabilities in source code is allowed.
 High-risk dual-use cybersecurity work isn't allowed.
 bio : the request could enable biological harm, such as dangerous lab methods.
 Everyday health and educational questions aren't affected.
-frontierllm : the request could help with the development of competing AI models.
+frontierllm : the request might involve work that could speed up frontier AI development.
 reasoningextraction : the request asks the model to reproduce its internal reasoning in the response
 text.
 generalharms : the request falls under another usage-policy area.
 Benign work can also trigger this category.
 If the cyber classifier blocks your organization's legitimate security work, you can apply to the
 Cyber Verification Program .
-If the bio classifier blocks your organization's life sciences work, you can apply to the Life
-Sciences Verification Program .
-If you turn on server-side fallback (in beta), it retries cyber and frontierllm declines on Claude
-Sonnet 5.
+If the bio classifier blocks your organization's life sciences work on the Claude API, you can apply
+to the Life Sciences Verification Program .
+Server-side fallback (in beta) can retry a declined request on another model.
+With fallbacks: "default" , the API retries cyber and frontierllm declines on Claude Sonnet 5.
 It doesn't retry bio , reasoningextraction , or generalharms declines.
-See Refusals, fallback, and billing .
+For what a declined request costs, see Refusals and fallback pricing .
 If your prompts ask the model to include its reasoning in the response, remove those instructions,
 because they invite reasoningextraction declines.
 With adaptive thinking, read the reasoning from summarized thinking blocks instead ( display:
 "summarized" ).
-You can still ask for a short explanation of the answer or a summary of the actions taken; see Keep
-reasoning in thinking blocks .
+You can still ask for a short explanation of the answer or a summary of the actions taken; see
+Reasoning extraction .
 Was this page helpful?
-  Calibrate effort Steer initiative and scope Running without up-front thinking Reasoning tasks
-with JSON output User-facing progress updates Tool use in chat and knowledge work Mid-turn user
-messages Verification on coding tasks Tolerant tool-call handling Tools for complex visual inputs
-Safeguard refusals Claude Platform Docs   Solutions AI agents Code modernization Coding Customer
-support Financial services Government Higher education K-12 teachers Life sciences Partners Claude
-on AWS Claude on Google Cloud Learn Blog Courses Use cases Connectors Customer stories Engineering
-at Anthropic Events Powered by Claude Service partners Startups program Company Anthropic Careers
-Economic Futures Research News Responsible Scaling Policy Security and compliance Transparency Learn
-Blog Courses Use cases Connectors Customer stories Engineering at Anthropic Events Powered by Claude
-Service partners Startups program Help and security Availability Status Support Discord Terms and
-policies Privacy policy Responsible disclosure policy Terms of service: Commercial Terms of service:
-Consumer Usage policy  Console
+   Discuss with Claude Open as Markdown  Share page Link copied Calibrate effort Steer
+initiative and scope Running without up-front thinking Reasoning tasks with JSON output User-facing
+progress updates Show the model's notes Send exact text through a tool Ask for updates at set points
+Remind the model during long silences Tool use in chat and knowledge work Mid-turn user messages
+Verification on coding tasks Tolerant tool-call handling Tools for complex visual inputs Safeguard
+refusals Claude Platform Docs Solutions AI agents Code modernization Coding Customer support
+Financial services Government Higher education K-12 teachers Life sciences Partners Claude on AWS
+Claude on Google Cloud Company Anthropic Careers Economic Futures Research News Responsible Scaling
+Policy Security and compliance Transparency Learn Blog Courses Use cases Connectors Customer stories
+Engineering at Anthropic Events Powered by Claude Service partners Startups program Help and
+security Availability Status Support Discord Terms and policies Privacy policy Responsible
+disclosure policy Terms of service: Commercial Terms of service: Consumer Usage policy Log in

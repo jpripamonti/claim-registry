@@ -20,17 +20,31 @@ CONDITION_VALUES = {
 EVIDENCE_FIELDS = {
     "asserted": ["source", "retrieved", "quote"],
     "observed": ["source", "retrieved", "reported_by", "config", "model", "outcome", "quote"],
-    "measured": ["harness_run", "effect_size", "interval", "n"],
 }
-DISPUTE_STATUSES = {"open", "upheld", "rejected"}
 
 
 def validate(reg):
     """Return a list of (path, message), empty when the registry is valid."""
     errors = list(reg.load_errors)
+    path = reg.root / "vocab/model-families.yaml"
+    errors += [(path, m) for fam, entry in reg.families.items()
+               for m in _check_inherits(fam, entry or {}, reg)]
     for claim in reg.claims.values():
         errors += [(claim.path, m) for m in _check_claim(claim, reg)]
     return errors
+
+
+def _check_inherits(fam, entry, reg):
+    known = entry.get("versions") or []
+    for version, step in (entry.get("inherits") or {}).items():
+        source = (step or {}).get("from")
+        if version not in known or source not in known:
+            yield f"{fam}: inherits {version!r} from {source!r}, but both must be listed versions"
+        elif known.index(source) >= known.index(version):
+            yield f"{fam}: {version!r} inherits from {source!r}, which is not an earlier version"
+        for cid in (step or {}).get("except") or []:
+            if cid not in reg.claims:
+                yield f"{fam}: inherits {version!r} excepts unknown claim {cid!r}"
 
 
 def stale_claims(reg, today=None):
@@ -66,7 +80,6 @@ def _check_claim(claim, reg):
     for n, ev in enumerate(evidence):
         yield from (f"evidence[{n}]: {m}" for m in _check_evidence(ev))
     yield from _check_relations(d.get("relations") or {}, cid, reg)
-    yield from _check_disputes(d.get("disputes") or [], len(evidence))
     if not d.get("history"):
         yield "history is empty"
 
@@ -150,14 +163,3 @@ def _check_relations(r, cid, reg):
     sup = r.get("superseded_by")
     if sup is not None and sup not in reg.claims:
         yield f"superseded_by unknown claim {sup!r}"
-
-
-def _check_disputes(disputes, n_evidence):
-    for n, dsp in enumerate(disputes):
-        if not dsp.get("issue"):
-            yield f"disputes[{n}]: missing issue link"
-        if dsp.get("status") not in DISPUTE_STATUSES:
-            yield f"disputes[{n}]: status {dsp.get('status')!r} not one of {sorted(DISPUTE_STATUSES)}"
-        target = dsp.get("evidence")
-        if target != "claim" and not (isinstance(target, int) and 0 <= target < n_evidence):
-            yield f"disputes[{n}]: evidence must be an evidence index or 'claim'"

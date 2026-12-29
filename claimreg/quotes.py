@@ -58,6 +58,8 @@ def check_quotes(reg, ids=None, fetcher=None, pages=None):
     for cid, claim in reg.claims.items():
         if ids and cid not in ids:
             continue
+        if claim.data.get("status") == "withdrawn":     # kept for the record; no longer followed
+            continue
         for n, ev in enumerate(claim.data.get("evidence") or []):
             url, quote = ev.get("source"), ev.get("quote")
             if not url or not quote:

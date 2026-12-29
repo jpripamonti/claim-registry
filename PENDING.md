@@ -1,7 +1,5 @@
 # Pending
 
-- [ ] The version-bump check that docs/claim-format.md ("Versioning") promises: a change
-      classified lower than the table requires fails validation.
 - [ ] `check-quotes --save-sources` overwrites a page's snapshot even when one of its quotes is
       missing, which erases the record of what the page used to say. Skip those pages.
 - [ ] `audit` report: name the claims filed as not relevant (advice about the calling code, such

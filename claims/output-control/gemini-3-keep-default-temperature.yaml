@@ -1,5 +1,5 @@
 id: gemini-3-keep-default-temperature
-version: 1.2.0
+version: 1.2.1
 title: Lowering temperature below the default 1.0 on Gemini 3 can cause looping or degraded performance
 status: active
 technique:
@@ -35,13 +35,14 @@ evidence:
       temperature, top_p, and top_k are no longer recommended for all Gemini 3.x models. Gemini 3's reasoning capabilities are optimized for the default settings.
   - tier: asserted
     source: https://aistudio.google.com/docs/prompting-strategies
-    retrieved: 2026-11-16
+    retrieved: 2026-12-28
     quote: >-
-      For earlier Gemini 3 models, keep these parameters at their default values to avoid degraded reasoning performance.
-as_of: 2026-11-16
-review_by: 2027-05-16
+      Remove these parameters from your requests, or keep defaults on earlier Gemini 3 models.
+as_of: 2026-12-28
+review_by: 2027-06-28
 relations: {contradicts: [gemini-sampling-parameters-ignored-3-6-plus], refines: [], superseded_by: null}
 history:
+  - 1.2.1 2026-12-28 evidence 3 requoted: the page reworded the same advice
   - 1.2.0 2026-11-16 evidence 0 and 1 moved to Google Cloud's "Get started with Gemini 3" guide, which has the same two sentences: the Gemini API's gemini-3 page was retired and now redirects to the Gemini 3.6 page, which does not
   - 1.1.0 2026-11-16 versions listed as the Gemini 3.x series (now 3 to 3.8, Gemini 4 excluded); evidence added from the Gemini 3.5 Flash and prompt design pages; contradicted by gemini-sampling-parameters-ignored-3-6-plus. The gemini-3 page of evidence 0 and 1 now redirects and no longer has those quotes.
   - 1.0.0 2026-10-25 created

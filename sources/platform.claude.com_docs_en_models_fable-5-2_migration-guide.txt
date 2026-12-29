@@ -1,39 +1,118 @@
 source: https://platform.claude.com/docs/en/models/fable-5-2/migration-guide
-retrieved: 2026-11-16
+retrieved: 2026-12-28
 
-Claude Fable 5.2 and Claude Mythos 5.2 migration guide - Claude Platform Docs Claude Platform Docs
-Messages Managed Agents Admin Resources  Best practices Models & pricing  SDKs, CLI, and libraries
-Claude API skill Release notes  API reference  English   Console Log in   Search Ctrl K Models
-Models overview Claude Fable 5.2 Overview What's new Migration guide Claude Opus 5.5 Claude Sonnet
-5.5 Claude Haiku 5.5 Specialized models  Legacy models  Guides Choosing a model Optimizing for
-cost and intelligence Upgrade between model versions Lifecycle and reference Model IDs and
-versioning Model deprecations Model cards Pricing API credits for subscribers System prompts 
-Console Models & pricing  Claude Fable 5.2 Claude Fable 5.2 and Claude Mythos 5.2 migration guide 
-Copy page  Switch to Claude Fable 5.2 and Claude Mythos 5.2 from Claude Fable 5.1, Claude Mythos
-5.1, Claude Opus 5.5, or an earlier Claude Fable, Claude Mythos, or Claude Opus model with this
+Claude Fable 5.2 and Claude Mythos 5.2 migration guide - Claude Platform Docs Skip to content 
+Claude Platform Docs  Build with Claude Build  Administration Admin  Resources  API reference
+Start here Introduction Connect to the API Products Claude models Compare the models and choose one
+Messages API Direct access to the models Managed Agents Agents that run on managed infrastructure
+Latest models Claude Fable 5.2 For demanding reasoning and long-horizon agentic work Claude Opus 5.6
+For long-running agentic coding and knowledge work Claude Sonnet 5.6 The best combination of speed
+and intelligence Claude Haiku 5.5 For high-volume, latency-sensitive tasks such as classification,
+extraction, and routing Start here Administering Claude Connect to the Admin API Organization Admin
+API Workspaces User management Plugins API Claude Academy enrollments Claude Tag API Organization
+webhooks (beta) Linked cloud accounts User profiles Claude Platform OAuth Linked billing Sign users
+in with Claude Monitoring Usage and Cost Analytics API Rate Limits API Analytics APIs Spend Limits
+API Classify cost with project tags OpenTelemetry Data handling arrangements API and data retention
+Microsoft Foundry data handling Enterprise Frontier Safeguards Data & compliance Data residency
+Access Transparency Human Review Safety Cases Encryption keys (CMEK) Inference hooks Compliance API
+IP allowlisting (beta) IP allowlist API Overview All features Release notes Pricing SDKs Python
+TypeScript C Go Java PHP Ruby Rust (beta) Additional tooling CLI Terraform provider Claude API skill
+Using the API Overview Beta headers Errors Build POST Create a message POST Create an agent POST
+Create a session Administration Compliance API Organization   Search ⌘ K Ctrl K  Log in Start
+here   Introduction  Connect to the API  Products  Claude models  Claude Fable 5.2  What's
+new Prompting guide Migration guide Claude Opus 5.6  Claude Sonnet 5.6  Claude Haiku 5.5 
+Choosing a model Upgrade between model versions Model IDs and versioning Model deprecations System
+prompts  Messages API   Managed Agents  Data and connectivity Structured outputs  Tool use 
+MCP  Skills  GitHub access  Search results Citations MCP tunnels Overview Claude Platform 
+Claude Enterprise  Files Files API PDF support Safeguards Refusals and fallback  Preserved
+thinking  Text watermark Model capabilities Images and vision  Embeddings Multilingual support
+Intelligence Thinking  Effort  Context management Context editing Message threads Compaction 
+Mid-conversation changes  Performance and cost Fast mode Prompt caching  Batch processing Token
+counting Budgets Task budgets Session budgets  Operate and scale Multiagent orchestration  
+Scheduled deployments  Cloud providers Amazon Bedrock (mantle) Amazon Bedrock (runtime) Amazon
+Bedrock Claude Platform on AWS Microsoft Foundry Google Cloud  App Attest Workload Identity
+Federation Manage with the Admin API WIF reference AWS Use WIF with Google Cloud Microsoft Entra ID
+GitHub Actions Kubernetes SPIFFE Okta Developer API keys Get an API key Claude Fable 5.2 What's new
+in Claude Fable 5.2 Prompting Claude Fable 5.2 Claude Fable 5.2 and Claude Mythos 5.2 migration
+guide Claude Opus 5.6 What's new in Claude Opus 5.6 Prompting Claude Opus 5.6 Claude Opus 5.6
+migration guide Claude Sonnet 5.6 What's new in Claude Sonnet 5.6 Prompting Claude Sonnet 5.6 Claude
+Sonnet 5.6 migration guide Claude Haiku 5.5 What's new in Claude Haiku 5.5 Prompting Claude Haiku
+5.5 Claude Haiku 5.5 migration guide Choosing a model Upgrade between model versions Model IDs and
+versioning Model deprecations System prompts Using the Messages API Streaming messages Stop reasons
+Resumable Messages Resumable Messages pricing Requests and limits Responses and streams Other
+features Resuming after a refusal Resumable Messages troubleshooting Get started with Claude Managed
+Agents Agents Tools Web tool restrictions MCP connector Skills Permission policies Environments
+Choosing an agent environment Cloud sandbox reference Claude API restrictions Move API calls
+Troubleshoot Claude API calls from limited sandboxes Calls that fail Self-hosted sandboxes Deploy
+workers Sandbox per session Memory stores in self-hosted sandboxes Custom tools and MCP servers
+Monitor and troubleshoot Worker reference Security model Sessions Session operations Session events
+Streaming deltas Inspect sessions Webhooks Define outcomes Attach and download files Async tools in
+Claude Managed Agents Run a session Build a client Use async tools safely Manage a session Use with
+other features Script and thread rules Errors in sessions with async tools Vaults Workload
+authorization grants Accept workload authorization grants Using agent memory Dreams Self-hosted
+Managed Agents Get started with self-hosted Claude Managed Agents Call the API Console Risk
+detection Turn on for your agents Investigate a flagged agent Risk detection pricing Risk detection
+troubleshooting Settings and limits Deploy on Kubernetes Sandboxes on runc Differences from hosted
+Sandbox files Upgrade Special cases Roll back Restore a backup Pause an agent Stop a sandbox Keep a
+pause in a restore Data and access Workload authorization grants Accept grants Keycloak for grants
+MCP servers Git access Web tools Scheduled runs Dynamic workflows Files API for self-hosted Claude
+Managed Agents Configuration reference Single sign-on Email Agent identity and credentials Inference
+provider Provider feature support Self-hosted Claude Managed Agents troubleshooting Secure your
+Managed Agents deployment Review and monitor sessions Risks and boundaries Build in Console
+Migration Reference Extract data Classify content Format API responses Raw JSON schema
+Troubleshooting structured outputs Schema rules SDK helpers Claude 5.5 and earlier How tool use
+works Tutorial: Build a tool-using agent Troubleshooting tool use Define tools Handle tool calls
+Parallel tool use Async tools Make tool calls async Build an async tool loop Handle async tool
+output safely Manage async tool calls Async tools with other features Async tool errors Strict tool
+use Tool runner (SDK) Server tools Web search tool Web fetch tool Code execution tool Advisor tool
+Tool search tool Memory tool Bash tool Text editor tool Computer use tool Browser use tool Browser
+and computer use (SDK) Tool reference Manage tool context Tool combinations Tool use with prompt
+caching Programmatic tool calling Fine-grained tool streaming Remote MCP servers Get started with
+Agent Skills in the API Best practices Skills for enterprise Skills in the API Architecture and
+components MCP tunnels quickstart for Claude Platform Manage in the Console Deploy with Helm Deploy
+with Docker Compose MCP tunnels security on Claude Platform Troubleshoot MCP tunnels on Claude
+Platform MCP tunnels reference for Claude Platform Migration from earlier releases MCP tunnel
+troubleshooting in Claude Enterprise With Helm With Docker Compose Forward proxy Your own
+certificates Certificate requirements Add a server OAuth sign-in Check a tunnel Apply a change
+Several clusters or hosts Remove a tunnel Expiry and renewal Connect token CA Your server
+certificate Leaked credential Compromised tunnel MCP tunnel stack configuration in Claude Enterprise
+Network requirements Limits and credentials MCP tunnel security model in Claude Enterprise Setup
+repairs Wrong domain or ID Releases Streaming refusals Server-side fallback Client-side fallback
+Fallback credit Refusals and fallback examples Retry on another model Stream with fallback Recover a
+rejected retry Retry batch requests Prefix checks Change tools or instructions Fix the 400 error
+Coordinates and bounding boxes Adaptive thinking Progress updates Thinking titles Interleaved
+thinking Extended thinking Turn off thinking Thinking examples Stream summaries Think across tool
+calls Remind a quiet agent Compare effort levels Read a tool loop Per-message effort (beta) Compact
+on demand Keep recent turns Compact in the background Keep thinking blocks valid Threshold
+compaction Build an orchestration mode Cache diagnostics Session threads Workflow runs
+Anthropic-managed Google-managed Build  Claude models  Claude Fable 5.2 Claude Fable 5.2 and
+Claude Mythos 5.2 migration guide Switch to Claude Fable 5.2 and Claude Mythos 5.2 from Claude Fable
+5.1, Claude Mythos 5.1, or another Claude Fable, Claude Mythos, or Claude Opus model with this
 migration guide.
 The guidance to enable Claude Fable 5.2 and Claude Mythos 5.2 includes model IDs, breaking changes,
 and migration checklists.
- Copy page   This guide covers migrating Messages API code.
-If you use Claude Managed Agents , no changes beyond updating the model name are required.
-Claude Code Let Claude Code migrate your code for you Run in  ❯ /claude-api migrate this project to
-claude-fable-5-2  If your Claude Managed Agents agent has an advisor, the advisor's model is a
-second model name to update: set it to claude-fable-5-2 or claude-mythos-5-2 when you change the
-agent's model.
+/claude-api migrate this project to claude-fable-5-2 /claude-api migrate this project to
+claude-fable-5-2  Migrate an existing project Migrate   Claude Code Desktop Desktop    This
+guide covers migrating Messages API code.
+If you use Claude Managed Agents , follow the steps for moving an agent to a new model .
+If your Claude Managed Agents agent has an advisor, the advisor's model is a second model name to
+update: set it to claude-fable-5-2 or claude-mythos-5-2 when you change the agent's model.
 See A Claude Fable 5.2 executor needs a Claude Fable 5.2 or Claude Mythos 5.2 advisor .
 If the agent's model object sets speed: "fast" , remove that setting too.
-The following sections cover moving to Claude Fable 5.2, or to Claude Mythos 5.2, from Claude Fable
-5.1, Claude Mythos 5.1, Claude Opus 5.5, or an earlier Claude Fable, Claude Mythos, or Claude Opus
-model.
-For the changes themselves, see What's new in Claude Fable 5.2 .
+Review the baseline settings , and then go to the section for the model you use now: Fable: Migrate
+from Claude Fable 5.1 or from Claude Fable 5 .
+Mythos: Migrate from Claude Mythos 5.1 or from Claude Mythos 5 .
+Opus: Migrate from Claude Opus 5.6 , from Claude Opus 5.5 , from Claude Opus 5 , or from Claude Opus
+4.8 or earlier .
+For an overview of the release, see What's new in Claude Fable 5.2 .
 For behavioral differences and model-specific prompting patterns, see Prompting Claude Fable 5.2 .
-Claude Fable 5.2 is available on the Claude API, Amazon Bedrock ( bedrock-runtime ) , Claude
-Platform on AWS , Claude Models on Google Cloud (Anthropic managed) , Claude Models on Google Cloud
-(Google managed) , and Microsoft Foundry .
+Availability and baseline settings Claude Fable 5.2 is available on the Claude API, Amazon Bedrock (
+bedrock-runtime ) , Claude Platform on AWS , Claude Models on Google Cloud (Anthropic managed) ,
+Claude Models on Google Cloud (Google managed) , and Microsoft Foundry .
 Claude Mythos 5.2 has the same capabilities and is available only to organizations verified through
 Anthropic's verification programs, such as the Cyber Verification Program .
-The baseline settings shared by claude-fable-5-2 and claude-mythos-5-2 : Thinking: Adaptive thinking
-is always on, unchanged from Claude Fable 5.1.
+Requests to claude-fable-5-2 and claude-mythos-5-2 follow the same rules: Thinking: Adaptive
+thinking is always on, unchanged from Claude Fable 5.1.
 The model determines when and how much to think, and the effort parameter controls how deeply.
 Both thinking: {type: "disabled"} and manual extended thinking ( thinking: {type: "enabled",
 budgettokens: N} ) return a 400 error.
@@ -52,11 +131,10 @@ outputs aren't available for either model, as for Claude Fable 5.1.
 That covers both strict tool use and JSON outputs.
 If your requests set strict: true or outputconfig.format there, remove them and validate the output
 in your code.
-Preserved thinking across models: On the Claude API and Claude Models on Google Cloud (Google
-managed), Claude Fable 5.2 and Claude Mythos 5.2 read each other's thinking blocks and those from
-other models, including Claude Opus 5.5, Claude Sonnet 5.5, and Claude Haiku 5.5.
-No other model reads their blocks.
-See Which model switches keep the reasoning on the Claude API for the list.
+The two models handle thinking blocks the same way: Preserved thinking across models: Some model
+switches, such as a switch back to Claude Fable 5.1, drop the conversation's reasoning without an
+error.
+Before you move a conversation to or from either model, check which switches keep the reasoning .
 Account-bound thinking: Thinking blocks from Claude Fable 5.2 and Claude Mythos 5.2 work only in the
 account that produced them, or in an account linked to it.
 When another account sends one of these blocks, the API drops the block before the model receives
@@ -65,36 +143,35 @@ On the Claude API and Claude Models on Google Cloud (Google managed), with the
 thinking-binding-controls-2026-08-01 beta header, the response lists each dropped block in
 inputtransformations with reason: "organizationbindingmismatch" .
 See Accounts and cloud platforms .
-Context window and output: A 1M token context window by default, and up to 128k output tokens for
-each request.
+They also have the following in common: Context window and output: A 1M token context window by
+default, and up to 128k output tokens for each request.
 Pricing: $8 USD per million input tokens and $40 USD per million output tokens, compared with $10
 USD and $50 USD on Claude Fable 5.1 and Claude Mythos 5.1.
 Prompt cache reads are $0.20 USD per million tokens, compared with $0.25 USD on those models.
 See Pricing .
-Data retention: Both models require 30-day data retention, aren't available under zero data
-retention (ZDR) arrangements unless expressly authorized by Anthropic, and are designated Covered
-Models, the same as Claude Fable 5.1 and Claude Mythos 5.1.
-On the Claude API, a request from an organization or workspace without 30-day retention returns a
-400 invalidrequesterror .
-Organizations with a ZDR arrangement should contact their Anthropic account team, or configure
+Data retention: Both models are designated Covered Models and require 30-day data retention, the
+same as Claude Fable 5.1 and Claude Mythos 5.1.
+They aren't available under legacy zero data retention (Legacy ZDR) arrangements unless expressly
+authorized by Anthropic.
+On the Claude API, a request from an organization or workspace without 30-day retention fails.
+Organizations with a Legacy ZDR arrangement should contact their Anthropic account team or configure
 retention for individual workspaces.
-See Model-specific data retention requirements for per-platform details.
+See Model-specific data retention requirements for details on each platform.
 Priority Tier: Neither model is supported on Priority Tier .
 Fast mode: Both models support fast mode in Messages API requests.
 For each model's platforms, see Availability of fast mode .
-Where the two models diverge: Availability: On the Claude API, Claude Fable 5.2 doesn't require
-access approval.
-Claude Mythos 5.2 is available only to organizations verified through Anthropic's verification
-programs, such as the Cyber Verification Program .
-To request access, apply to the program that covers your use case, or contact your Anthropic account
-team.
+The two models differ in availability and rate limits: Availability: On the Claude API, Claude Fable
+5.2 doesn't require access approval.
+To request access to Claude Mythos 5.2, apply to the verification program that covers your use case,
+or contact your Anthropic account team.
 Rate limits: Claude Fable 5.2 has its own rate limit, separate from the combined limit that Claude
 Fable 5.1 and Claude Fable 5 share.
 Claude Mythos 5.2 shares one combined limit with Claude Mythos 5.1 and Claude Mythos 5.
 See Rate limits .
 Migrating to Claude Fable 5.2 from Claude Fable 5.1 Migration is mostly drop-in.
-The API surface, always-on adaptive thinking, the forced tool choice restriction, refusal handling,
-stopdetails categories, and the data retention requirement all match Claude Fable 5.1.
+The API surface, always-on adaptive thinking, the forced tool choice restriction, and the data
+retention requirement all match Claude Fable 5.1.
+Claude Fable 5.2 can also return the "cryptanalysis" refusal category .
 Claude Fable 5.2 costs less: $8 USD per million input tokens and $40 USD per million output tokens,
 compared with $10 USD and $50 USD on Claude Fable 5.1.
 Four changes can break your code.
@@ -141,10 +218,9 @@ Treat that as a stopgap, not a long-term setting: dropping blocks can raise outp
 You can continue a Claude Fable 5.1 or Claude Opus 5.5 conversation on Claude Fable 5.2.
 If you changed system , tools , or earlier messages in it, it can get the 400 error: see Thinking
 block bound to a different conversation .
-Claude Fable 5.1 can't read Claude Fable 5.2's thinking blocks: On the Claude API and Claude Models
-on Google Cloud (Google managed), Claude Fable 5.2 reads Claude Fable 5.1's blocks, so a
-conversation that moves from claude-fable-5-1 onto claude-fable-5-2 keeps its earlier reasoning.
-In the other direction, Claude Fable 5.1 can't read Claude Fable 5.2's blocks.
+Claude Fable 5.1 can't read Claude Fable 5.2's thinking blocks: Claude Fable 5.2 reads Claude Fable
+5.1's blocks, so a conversation that moves from claude-fable-5-1 onto claude-fable-5-2 keeps its
+earlier reasoning.
 If a router switch, a client-side retry, or a classifier refusal fallback moves a conversation from
 Claude Fable 5.2 to another model, Claude Fable 5.1 included, the API drops the blocks that model
 can't read.
@@ -236,9 +312,8 @@ On Amazon Bedrock, this error is a breaking change from Claude Mythos 5.1.
 If your code changes system , tools , or earlier messages between requests, see Editing earlier
 turns invalidates thinking blocks for what to change and how to test, and run the test against
 claude-mythos-5-2 .
-On the Claude API and Claude Models on Google Cloud (Google managed), Claude Mythos 5.2 reads Claude
-Mythos 5.1's thinking blocks, so a conversation that moves from claude-mythos-5-1 onto
-claude-mythos-5-2 keeps its earlier reasoning.
+Claude Mythos 5.2 reads Claude Mythos 5.1's thinking blocks, so a conversation that moves from
+claude-mythos-5-1 onto claude-mythos-5-2 keeps its earlier reasoning.
 In the other direction, Claude Mythos 5.1 can't read Claude Mythos 5.2's blocks: the API drops them,
 and the request succeeds.
 See Switch models and back .
@@ -274,6 +349,23 @@ See Refusals and fallback .
 Re-run your effort sweep, and re-baseline cost and latency.
 Check the system prompts, skills, and other instructions you carry over against Review prompts and
 harnesses designed for earlier models .
+Migrating to Claude Fable 5.2 from Claude Opus 5.6 Most of the steps for Claude Opus 5.5 apply to
+Claude Opus 5.6, which has the same prices, rate limits, and default effort.
+First, plan for the steps that differ: Model switches: Claude Fable 5.2 can't read Claude Opus 5.6's
+thinking blocks, so the API drops them without an error.
+If a conversation needs its earlier reasoning, finish it on Claude Opus 5.6.
+A switch from Claude Fable 5.2 to Claude Opus 5.6 keeps the reasoning.
+Fallback models: If you name claude-opus-5-5 as a fallback model, replace it with one of Claude
+Fable 5.2's permitted fallback targets .
+Structured outputs: Check your requests against Claude Fable 5.2's lower schema complexity limits ,
+such as 20 strict tools instead of 256.
+A request over a limit returns a 400 error.
+Prefix checks: If your code passes the prefix check on Claude Opus 5.6, you don't need to test it
+again.
+Claude Fable 5.2 checks for the same edits to earlier turns.
+Then, work through Migrating to Claude Fable 5.2 from Claude Opus 5.5 with claude-opus-5-6 as the
+model ID you replace.
+If you use fast mode, check Availability of fast mode for each model's platforms.
 Migrating to Claude Fable 5.2 from Claude Opus 5.5 Claude Fable 5.2 uses the same Messages API and
 tool use patterns as Claude Opus 5.5 .
 Both models always think adaptively and return a 400 error for forced tool choice, so those parts of
@@ -281,9 +373,10 @@ your requests carry over.
 The following differences apply when you move traffic, or a fallback path, onto Claude Fable 5.2.
 Update your model name model = "claude-opus-5-5" Before model = "claude-fable-5-2" After  What
 changes Data retention is required: Claude Fable 5.2 requires 30-day data retention and isn't
-available under a zero data retention (ZDR) arrangement unless expressly authorized by Anthropic.
-If your organization or workspace runs Claude Opus 5.5 under ZDR, enable 30-day retention for a
-workspace or contact your Anthropic account team before you switch.
+available under a legacy zero data retention (Legacy ZDR) arrangement unless expressly authorized by
+Anthropic.
+If your organization or workspace runs Claude Opus 5.5 under Legacy ZDR, enable 30-day retention for
+a workspace or contact your Anthropic account team before you switch.
 Otherwise, on the Claude API, every request to Claude Fable 5.2 returns a 400 invalidrequesterror .
 See Model-specific data retention requirements .
 Failed prefix checks return a 400 error: On Claude Fable 5.2, each request gets a prefix check .
@@ -297,21 +390,20 @@ without Claude Fable 5.2's reasoning.
 The API drops those blocks before the model receives them, the request succeeds, and the dropped
 blocks aren't billed.
 Expect higher cost and latency on the first turn after the switch.
-In the other direction, on the Claude API and Claude Models on Google Cloud (Google managed), Claude
-Fable 5.2 reads Claude Opus 5.5's thinking blocks, so a conversation that moves from claude-opus-5-5
-onto claude-fable-5-2 keeps its earlier reasoning.
-Safety classifiers and fallback: Claude Fable 5.2 runs safety classifiers covering the same
-stopdetails categories as Claude Fable 5.1.
+In the other direction, Claude Fable 5.2 reads Claude Opus 5.5's thinking blocks, so a conversation
+that moves from claude-opus-5-5 onto claude-fable-5-2 keeps its earlier reasoning.
+Safety classifiers and fallback: Claude Fable 5.2 runs safety classifiers that cover all of Claude
+Fable 5.1's stopdetails categories.
+It can also return "cryptanalysis" .
 Handle every category in the refusal category table , not only the ones you've seen from Claude Opus
 5.5.
 To re-run declined requests on another model, set fallbacks: "default" , which retries on the model
 Anthropic recommends for that category, or build your own retry.
 That parameter is in beta on the Claude API and Claude Models on Google Cloud (Anthropic managed),
 and needs the server-side-fallback-2026-07-01 beta header.
-The permitted fallback targets for Claude Fable 5.2 are Claude Opus 4.8 ( claude-opus-4-8 ) and
-Claude Opus 5 ( claude-opus-5 ).
-Server-side fallback doesn't retry a request declined with "reasoningextraction" .
-That refusal comes back to you.
+For Claude Fable 5.2's permitted fallback targets, see Permitted fallback models .
+With fallbacks: "default" , the API doesn't retry "reasoningextraction" declines and returns them to
+you.
 The fallback model doesn't receive Claude Fable 5.2's thinking blocks.
 See Refusals and fallback .
 Pricing: Claude Fable 5.2 costs $8 USD per million input tokens and $40 USD per million output
@@ -333,8 +425,8 @@ Claude Fable 5.2 also supports fast mode on Claude in Microsoft Foundry for depl
 Anthropic.
 There, fast mode has its own model ID: send requests to a claude-fable-5-2-fast deployment and leave
 out speed .
-Claude Mythos 5.2 also supports fast mode in Messages API requests on the Claude API, at Claude
-Fable 5.2's fast mode prices.
+Claude Mythos 5.2 also supports fast mode in Messages API requests.
+On the Claude API, it costs the same as fast mode for Claude Fable 5.2.
 Availability of fast mode lists every platform where Claude Mythos 5.2 has fast mode.
 Remove speed: "fast" in Claude Managed Agents.
 Also remove it on any platform or hosting option where Availability of fast mode doesn't list the
@@ -354,8 +446,8 @@ A Claude Fable 5.2 executor accepts only Claude Fable 5.2 or Claude Mythos 5.2, 
 advisor returns a 400 error.
 Set the advisor's model to claude-fable-5-2 or claude-mythos-5-2 when you change the executor's.
 See A Claude Fable 5.2 executor needs a Claude Fable 5.2 or Claude Mythos 5.2 advisor .
-Migration checklist If your organization has a ZDR arrangement, enable 30-day retention for the
-workspace, or confirm eligibility with your Anthropic account team, before anything else.
+Migration checklist If your organization has a Legacy ZDR arrangement, enable 30-day retention for
+the workspace, or confirm eligibility with your Anthropic account team, before anything else.
 Update the model ID from claude-opus-5-5 to claude-fable-5-2 .
 Check your rate limits before you move production traffic.
 Claude Fable 5.2's rate limit is separate from Claude Opus 5.5's, with lower token limits at each
@@ -388,7 +480,8 @@ Then re-run your effort sweep on your own evals, and re-baseline cost and latenc
 Check the system prompts, skills, and other instructions you carry over against Review prompts and
 harnesses designed for earlier models .
 Migrating to Claude Fable 5.2 from Claude Fable 5 The API surface, context window and output limits,
-tokenizer, always-on adaptive thinking, and refusal handling all match Claude Fable 5.
+tokenizer, and always-on adaptive thinking all match Claude Fable 5.
+Claude Fable 5.2 can also return the "cryptanalysis" refusal category .
 Some of the following changes also apply when you move from Claude Mythos 5 to Claude Mythos 5.2.
 For which ones, see Migrating to Claude Mythos 5.2 from Claude Mythos 5 .
 Update your model name model = "claude-fable-5" Before model = "claude-fable-5-2" After  Breaking
@@ -436,10 +529,9 @@ bug in your code.
 To drop the affected blocks and continue without that reasoning while you fix the edit, set it to
 "dropblock" with the thinking-binding-controls-2026-08-01 beta header.
 Treat that as a stopgap, not a long-term setting: dropping blocks can raise output tokens .
-Claude Fable 5 can't read Claude Fable 5.2's thinking blocks: On the Claude API and Claude Models on
-Google Cloud (Google managed), Claude Fable 5.2 reads Claude Fable 5's blocks, so a conversation
-that moves from claude-fable-5 onto claude-fable-5-2 keeps its earlier reasoning.
-In the other direction, Claude Fable 5 can't read Claude Fable 5.2's blocks.
+Claude Fable 5 can't read Claude Fable 5.2's thinking blocks: Claude Fable 5.2 reads Claude Fable
+5's blocks, so a conversation that moves from claude-fable-5 onto claude-fable-5-2 keeps its earlier
+reasoning.
 If a router switch, a client-side retry, or a classifier refusal fallback moves a conversation from
 Claude Fable 5.2 to another model, Claude Fable 5 included, the API drops the blocks that model
 can't read.
@@ -522,9 +614,8 @@ tool choice returns a 400 error .
 Editing earlier turns invalidates thinking blocks .
 Use the computer use toolset instead of computer20251124 .
 A Claude Fable 5.2 or Claude Mythos 5.2 executor needs one of those two models as its advisor .
-On the Claude API and Claude Models on Google Cloud (Google managed), Claude Mythos 5.2 reads Claude
-Mythos 5's thinking blocks, so a conversation that moves from claude-mythos-5 onto claude-mythos-5-2
-keeps its earlier reasoning.
+Claude Mythos 5.2 reads Claude Mythos 5's thinking blocks, so a conversation that moves from
+claude-mythos-5 onto claude-mythos-5-2 keeps its earlier reasoning.
 In the other direction, Claude Mythos 5 can't read Claude Mythos 5.2's blocks: the API drops them,
 and the request succeeds.
 See Switch models and back .
@@ -582,9 +673,9 @@ content become invalid.
 A later request that sends one back to Claude Fable 5.2 gets a 400 error, or, with
 prefixmismatchbehavior set to "dropblock" , the API drops it.
 See Editing earlier turns invalidates thinking blocks for what to change and how to test.
-Claude Opus 5 can't read Claude Fable 5.2's thinking blocks: On the Claude API and Claude Models on
-Google Cloud (Google managed), Claude Fable 5.2 reads Claude Opus 5's blocks, so a conversation that
-moves from claude-opus-5 onto claude-fable-5-2 keeps its earlier reasoning.
+Claude Opus 5 can't read Claude Fable 5.2's thinking blocks: Claude Fable 5.2 reads Claude Opus 5's
+blocks, so a conversation that moves from claude-opus-5 onto claude-fable-5-2 keeps its earlier
+reasoning.
 In the other direction, Claude Opus 5 can't read Claude Fable 5.2's blocks.
 A conversation that moves from Claude Fable 5.2 to Claude Opus 5 runs the turns after the switch
 without Claude Fable 5.2's reasoning.
@@ -599,7 +690,7 @@ If your interface renders that narration, set thinking.display to "updates" , wh
 receive the progress updates as text while reasoning stays hidden, or to "summarized" to receive
 both.
 Then render the non-empty thinking blocks between tooluse blocks.
-See Progress updates between tool calls .
+See Progress updates .
 Use the computer use toolset instead of computer20251124 : Claude Opus 5 accepts the earlier
 computer20251124 tool with its beta header.
 Claude Fable 5.2 returns a 400 error for it on every platform except Amazon Bedrock.
@@ -611,14 +702,15 @@ Handle every category in the refusal category table .
 To re-run declined requests on another model, set fallbacks: "default" or build your own retry.
 That parameter is in beta on the Claude API and Claude Models on Google Cloud (Anthropic managed),
 and needs the server-side-fallback-2026-07-01 beta header.
-For the permitted fallback targets, see Refusals, fallback, and billing .
+For the permitted fallback targets, see Permitted fallback models .
 Pricing: Claude Fable 5.2 costs $8 USD per million input tokens and $40 USD per million output
 tokens, compared with $5 USD and $25 USD for Claude Opus 5.
 Prompt cache reads are $0.20 USD per million tokens, compared with $0.50 USD.
 See Pricing .
 Data retention is required: Claude Fable 5.2 requires 30-day data retention and isn't available
-under a zero data retention (ZDR) arrangement unless expressly authorized by Anthropic.
-Claude Opus 5 is available under ZDR.
+under a legacy zero data retention (Legacy ZDR) arrangement unless expressly authorized by
+Anthropic.
+Claude Opus 5 is available under Legacy ZDR.
 On the Claude API, a request from an organization or workspace without 30-day retention returns a
 400 invalidrequesterror .
 See Model-specific data retention requirements .
@@ -639,8 +731,8 @@ Claude Fable 5.2 also supports fast mode on Claude in Microsoft Foundry for depl
 Anthropic.
 There, fast mode has its own model ID: send requests to a claude-fable-5-2-fast deployment and leave
 out speed .
-Claude Mythos 5.2 also supports fast mode in Messages API requests on the Claude API, without the
-header and at Claude Fable 5.2's fast mode prices.
+Claude Mythos 5.2 also supports fast mode in Messages API requests without the header.
+On the Claude API, it costs the same as fast mode for Claude Fable 5.2.
 Availability of fast mode lists every platform where Claude Mythos 5.2 has fast mode.
 Remove speed: "fast" in Claude Managed Agents.
 Also remove it if Availability of fast mode doesn't list the model you move to.
@@ -655,8 +747,8 @@ A Claude Fable 5.2 executor accepts only Claude Fable 5.2 or Claude Mythos 5.2, 
 advisor returns a 400 error.
 Set the advisor's model to claude-fable-5-2 or claude-mythos-5-2 when you change the executor's.
 See A Claude Fable 5.2 executor needs a Claude Fable 5.2 or Claude Mythos 5.2 advisor .
-Migration checklist If your organization has a ZDR arrangement, enable 30-day retention for the
-workspace, or confirm eligibility with your Anthropic account team, before anything else.
+Migration checklist If your organization has a Legacy ZDR arrangement, enable 30-day retention for
+the workspace, or confirm eligibility with your Anthropic account team, before anything else.
 Update the model ID from claude-opus-5 to claude-fable-5-2 .
 Check your rate limits before you move production traffic.
 Claude Fable 5.2's rate limit is separate from Claude Opus 5's, with lower token limits at each
@@ -666,7 +758,7 @@ Control token spend with lower effort levels, revisit maxtokens , and select con
 .
 Pass thinking blocks back unchanged on every turn, including empty ones.
 In a tool-use loop, send them back with the tool results.
-See Preserving thinking blocks .
+See Send thinking blocks back .
 Replace forced toolchoice ( any or tool ) with auto plus an explicit instruction and strict: true
 tools, or with JSON outputs.
 In an organization with customer-managed encryption keys , strict tool use and JSON outputs aren't
@@ -700,16 +792,19 @@ outputconfig.format , and validate the output in your code.
 Re-run your effort sweep on your own evals, and re-baseline cost and latency.
 Check the system prompts, skills, and other instructions you carry over against Review prompts and
 harnesses designed for earlier models .
-Migrating to Claude Fable 5.2 from Claude Opus 4.8 or earlier First work through Migrating to Claude
-Fable 5.2 from Claude Opus 5 , with claude-opus-4-8 as the model ID you replace.
-That section applies to code on Claude Opus 4.8 as written, because Claude Opus 4.8, like Claude
-Opus 5: Accepts thinking: {type: "disabled"} , forced tool choice, the computer20251124 tool, and
-fast mode, which is deprecated on Claude Opus 4.8 .
-Returns the text between tool calls as text blocks.
-Is available under zero data retention (ZDR) arrangements.
-Costs $5 USD per million input tokens and $25 USD per million output tokens, with prompt cache reads
-at $0.50 USD.
-This section adds the differences that the Claude Opus 5 section doesn't cover.
+Migrating to Claude Fable 5.2 from Claude Opus 4.8 or earlier Read this section to the end.
+Then, work through Migrating to Claude Fable 5.2 from Claude Opus 5 with claude-opus-4-8 as the
+model ID you replace.
+Where the two sections differ, follow this one.
+The Claude Opus 5 section applies to code on Claude Opus 4.8 because the two models share these
+traits: Request parameters: Both accept thinking: {type: "disabled"} , forced tool choice, and the
+computer20251124 tool.
+Text between tool calls: Both return the text between tool calls as text blocks.
+Data retention: Both are available under legacy zero data retention (Legacy ZDR) arrangements.
+Pricing: Both cost $5 USD per million input tokens and $25 USD per million output tokens.
+Prompt cache reads cost $0.50 USD per million tokens.
+The rest of this section covers what else changes when you move from Claude Opus 4.8.
+It also gives the extra steps for earlier models.
 What changes Thinking runs on requests that omit it: On Claude Opus 4.8, thinking is off unless you
 ask for it.
 On Claude Fable 5.2, a request with no thinking field runs with adaptive thinking.
@@ -719,9 +814,8 @@ In a tool-use loop, send the thinking blocks back unchanged with the tool result
 ones.
 Thinking tokens are billed as output tokens, and maxtokens covers thinking plus response text.
 Revisit maxtokens , and lower effort where you want less thinking.
-On the Claude API and Claude Models on Google Cloud (Google managed), Claude Fable 5.2 reads the
-thinking blocks from earlier Claude Opus 4.8 turns, so a conversation that moves onto
-claude-fable-5-2 keeps that reasoning.
+Claude Fable 5.2 reads the thinking blocks from earlier Claude Opus 4.8 turns, so a conversation
+that moves onto claude-fable-5-2 keeps that reasoning.
 Lower prompt caching minimum: The minimum cacheable prompt length on Claude Fable 5.2 is 512 tokens,
 down from 1,024 tokens on Claude Opus 4.8.
 Prompts that were too short to cache can create cache entries, with no code changes required.
@@ -736,17 +830,44 @@ The only advisors a Claude Fable 5.2 executor accepts, Claude Fable 5.2 and Clau
 return the advice encrypted, as an advisorredactedresult block, so your client can't read its text.
 If your code reads the advice text, remove that dependency.
 See Result variants .
-If your code is on Claude Opus 4.7 or earlier, also apply part of the Claude Opus 5.5 guide's
-migration checklist.
-Start at the group Claude Opus 4.7 or earlier and apply each group after it in turn, up to and
-including the one that names your model.
-These groups cover request changes made before Claude Opus 4.8, such as removed sampling parameters
-and beta headers.
-Apply that checklist's fast mode item only if Availability of fast mode lists the model you move to.
-In an organization with customer-managed encryption keys , structured outputs aren't available for
-Claude Fable 5.2, so don't apply the outputconfig.format item there.
-Remove outputformat from your requests instead, and validate the JSON in your code.
-Migration checklist Work through the Claude Opus 5 checklist , with claude-opus-4-8 as the model ID
+Fast mode is available: Claude Fable 5.2 supports fast mode in Messages API requests.
+Fast mode is not available on Claude Opus 4.8, where requests with speed: "fast" return an error.
+What you do depends on whether your requests set speed: "fast" : Without speed: "fast" : Change
+nothing.
+Fast mode is opt-in.
+With speed: "fast" : On Claude Fable 5.2, these requests can run in fast mode at fast mode prices .
+If you don't want fast mode, remove speed .
+If you do, follow the fast mode item under What changes from Claude Opus 5 , which says what to send
+on each platform.
+Leave speed out of any request that you still send to Claude Opus 4.8, such as a retry.
+Extra steps for Claude Opus 4.7 or earlier To prepare your code for Claude Fable 5.2, apply every
+group that includes your current model: Claude Opus 4.7 or earlier: Remove any context-window beta
+header.
+If your code rebuilds the history to update instructions, send a mid-conversation system message
+instead.
+Claude Opus 4.6 or earlier: Remove temperature , topp , and topk .
+Remove thinking: {type: "enabled", budgettokens: N} , and choose an effort level instead.
+Recount your prompts , because the same text can take more tokens.
+Then, revisit maxtokens maxTokens MaxTokens and any compaction triggers.
+If you send images, budget for their higher resolution and token cost .
+Update any code that rescales coordinates .
+Claude Opus 4.5 or earlier: Replace assistant prefills with system prompt instructions.
+Parse tool input with a standard JSON parser.
+Replace outputformat with outputconfig.format outputconfig.format outputConfig.format
+OutputConfig.Format .
+If your organization uses customer-managed encryption keys , send neither, and validate the JSON in
+your code.
+Remove the effort-2025-11-24 and interleaved-thinking-2025-05-14 beta headers.
+Remove the fine-grained-tool-streaming-2025-05-14 beta header, and turn on fine-grained streaming
+for each user-defined tool that needs it.
+Claude Opus 4.1 or earlier: Move to the latest versions of the text editor , code execution , and
+computer use tools.
+Name the text editor strreplacebasededittool , and remove any code that uses its undoedit command.
+Handle the refusal and modelcontextwindowexceeded stop reasons .
+If your code matches a tool call's string parameters exactly, allow for trailing newlines.
+Remove the token-efficient-tools-2025-02-19 and output-128k-2025-02-19 beta headers.
+Review your prompts against Prompting best practices .
+Migration checklist Work through the Claude Opus 5 checklist with claude-opus-4-8 as the model ID
 you replace.
 Review workloads that ran without a thinking field.
 On Claude Fable 5.2 they run with thinking, so revisit maxtokens , lower effort where you want less
@@ -757,27 +878,27 @@ Review prompts near the caching minimum: prompts of 512 tokens or more can creat
 If your organization has a Priority Tier commitment, plan capacity separately.
 If you use the advisor tool and your code reads the advice text, remove that dependency: the advice
 arrives as an encrypted advisorredactedresult block.
+If your requests set speed: "fast" , remove speed .
+To use fast mode on Claude Fable 5.2 instead, follow the fast mode item under What changes from
+Claude Opus 5 .
 Run a fresh effort sweep on your own evals rather than carrying over a setting tuned for Claude Opus
 4.8.
-On Claude Opus 4.7 or earlier, also apply the Claude Opus 5.5 guide's checklist groups for your
-model.
-Leave out the fast mode item unless Availability of fast mode lists the model you move to.
-In an organization with customer-managed encryption keys , also leave out the outputconfig.format
-item and remove outputformat from your requests.
-Was this page helpful?
-  Migrating to Claude Fable 5.2 from Claude Fable 5.1 Update your model name Breaking changes
+On Claude Opus 4.7 or earlier, also follow the extra steps for those models .
+ Previous Prompting Claude Fable 5.2  Next Claude Opus 5.6 Was this page helpful?
+   Discuss with Claude Open as Markdown  Share page Link copied Availability and baseline
+settings Migrating to Claude Fable 5.2 from Claude Fable 5.1 Update your model name Breaking changes
 Behavior changes Migration checklist Migrating to Claude Mythos 5.2 from Claude Mythos 5.1 Update
-your model name Migration checklist Migrating to Claude Fable 5.2 from Claude Opus 5.5 Update your
-model name What changes Migration checklist Migrating to Claude Fable 5.2 from Claude Fable 5 Update
-your model name Breaking changes Other changes Migration checklist Migrating to Claude Mythos 5.2
-from Claude Mythos 5 Update your model name Migration checklist Migrating to Claude Fable 5.2 from
-Claude Opus 5 Update your model name What changes Migration checklist Migrating to Claude Fable 5.2
-from Claude Opus 4.8 or earlier What changes Migration checklist Claude Platform Docs   Solutions
-AI agents Code modernization Coding Customer support Financial services Government Higher education
-K-12 teachers Life sciences Partners Claude on AWS Claude on Google Cloud Learn Blog Courses Use
-cases Connectors Customer stories Engineering at Anthropic Events Powered by Claude Service partners
-Startups program Company Anthropic Careers Economic Futures Research News Responsible Scaling Policy
-Security and compliance Transparency Learn Blog Courses Use cases Connectors Customer stories
-Engineering at Anthropic Events Powered by Claude Service partners Startups program Help and
-security Availability Status Support Discord Terms and policies Privacy policy Responsible
-disclosure policy Terms of service: Commercial Terms of service: Consumer Usage policy  Console
+your model name Migration checklist Migrating to Claude Fable 5.2 from Claude Opus 5.6 Migrating to
+Claude Fable 5.2 from Claude Opus 5.5 Update your model name What changes Migration checklist
+Migrating to Claude Fable 5.2 from Claude Fable 5 Update your model name Breaking changes Other
+changes Migration checklist Migrating to Claude Mythos 5.2 from Claude Mythos 5 Update your model
+name Migration checklist Migrating to Claude Fable 5.2 from Claude Opus 5 Update your model name
+What changes Migration checklist Migrating to Claude Fable 5.2 from Claude Opus 4.8 or earlier What
+changes Extra steps for Claude Opus 4.7 or earlier Migration checklist Claude Platform Docs
+Solutions AI agents Code modernization Coding Customer support Financial services Government Higher
+education K-12 teachers Life sciences Partners Claude on AWS Claude on Google Cloud Company
+Anthropic Careers Economic Futures Research News Responsible Scaling Policy Security and compliance
+Transparency Learn Blog Courses Use cases Connectors Customer stories Engineering at Anthropic
+Events Powered by Claude Service partners Startups program Help and security Availability Status
+Support Discord Terms and policies Privacy policy Responsible disclosure policy Terms of service:
+Commercial Terms of service: Consumer Usage policy Log in

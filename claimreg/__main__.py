@@ -8,9 +8,11 @@ from pathlib import Path
 
 from . import audit as audit_mod
 from . import registry
-from .applies import CONTEXT_SIZES, REASONING, TOOL_USE, applicable
+from .applies import (CONTEXT_SIZES, REASONING, TOOL_USE, applicable,
+                      carried_over_notice)
 from .config_check import (check_citation, compare_lock, lock_text, parse_citations,
                            registry_date)
+from .models import check_pages
 from .quotes import check_quotes
 from .snapshots import SOURCES_DIR, save_snapshot, snapshot_diff
 from .validate import stale_claims, validate
@@ -83,6 +85,9 @@ def cmd_applies(args):
         direction = (claim.data.get("effect") or {}).get("direction")
         line = f"{claim.id:<{width}}  {direction:<9}  {' '.join(conds)}"
         print(line.rstrip())
+    notice = carried_over_notice(reg, args.model, args.version, rows)
+    if notice:
+        print(notice)
     given = [f"{args.context_size} context"] if args.context_size else []
     given += [f"reasoning {args.reasoning}"] if args.reasoning else []
     given += [f"tool use {args.tool_use}"] if args.tool_use else []
@@ -113,9 +118,23 @@ def cmd_audit(args):
     return 0
 
 
+def cmd_check_models(args):
+    pages = yaml.safe_load((Path(args.root) / "vocab/model-pages.yaml").read_text())
+    new = errors = 0
+    for url, ids, error in check_pages(pages):
+        if error:
+            errors += 1
+            print(f"error: {error}  {url}")
+        for model in ids:
+            new += 1
+            print(f"NEW  {model}  {url}")
+    print(f"{new} models not in vocab/model-pages.yaml, {errors} pages not read")
+    return 1 if new or errors else 0
+
+
 def _model_args(p):
     p.add_argument("--model", required=True, help="family or line, e.g. claude-sonnet")
-    p.add_argument("--version", required=True, help="a version listed for it, e.g. 5.5")
+    p.add_argument("--version", required=True, help="e.g. 5.5; one newer than any listed gets the newest's advice")
     p.add_argument("--context-size", choices=CONTEXT_SIZES,
                    help="drop claims for the other input size (default: keep all, show the condition)")
     p.add_argument("--task-family", action="append",
@@ -171,6 +190,8 @@ def main(argv=None):
     q.add_argument("--save-sources", action="store_true",
                    help=f"write the plain-text snapshot of each fetched page to {SOURCES_DIR}/")
     q.set_defaults(func=cmd_check_quotes)
+    sub.add_parser("check-models", help="list models on the vendors' pages that the registry "
+                                        "has not seen").set_defaults(func=cmd_check_models)
     a = sub.add_parser("applies", help="list the active claims that apply to a model and version")
     _model_args(a)
     a.set_defaults(func=cmd_applies)

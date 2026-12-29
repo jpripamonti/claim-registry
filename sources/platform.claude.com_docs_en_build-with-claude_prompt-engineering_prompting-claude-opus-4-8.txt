@@ -1,30 +1,101 @@
 source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-4-8
-retrieved: 2026-10-27
+retrieved: 2026-12-28
 
-Prompting Claude Opus 4.8 - Claude Platform Docs Claude Platform Docs Messages Managed Agents Admin
-Resources  Best practices  Models & pricing SDKs, CLI, and libraries Claude API skill Release
-notes  API reference  English   Console Log in   Search Ctrl K Use cases Overview Ticket
-routing Customer support agent Content moderation Legal summarization Commerce agent Prompt
-engineering Overview Prompting best practices Prompting Claude Fable 5.1 Prompting Claude Fable 5
-Prompting Claude Opus 5.5 Prompting Claude Opus 5 Prompting Claude Opus 4.8 Prompting Claude Sonnet
-5.5 Prompting Claude Sonnet 5 Prompting Claude Haiku 5.5 Test and evaluate Define success and build
-evaluations Reducing latency Strengthen guardrails Reduce hallucinations Increase output consistency
-Mitigate jailbreaks Reduce prompt leak Reference Glossary Additional resources  Console Best
-practices  Prompt engineering Prompting Claude Opus 4.8  Copy page  Behavioral differences and
-prompting patterns for Claude Opus 4.8, covering verbosity, effort calibration, tool use, subagents,
-and frontend defaults.
- Copy page  This guide covers the prompting patterns specific to Claude Opus 4.8.
-For the API changes involved in moving from Claude Opus 4.8 to Claude Opus 5.5, see Migrating to
-Claude Opus 5.5 from Claude Opus 4.8 .
+Prompting Claude Opus 4.8 - Claude Platform Docs Skip to content  Claude Platform Docs  Build with
+Claude Build  Administration Admin  Resources  API reference Start here Introduction Connect to
+the API Products Claude models Compare the models and choose one Messages API Direct access to the
+models Managed Agents Agents that run on managed infrastructure Latest models Claude Fable 5.2 For
+demanding reasoning and long-horizon agentic work Claude Opus 5.6 For long-running agentic coding
+and knowledge work Claude Sonnet 5.6 The best combination of speed and intelligence Claude Haiku 5.5
+For high-volume, latency-sensitive tasks such as classification, extraction, and routing Start here
+Administering Claude Connect to the Admin API Organization Admin API Workspaces User management
+Plugins API Claude Academy enrollments Claude Tag API Organization webhooks (beta) Linked cloud
+accounts User profiles Claude Platform OAuth Linked billing Sign users in with Claude Monitoring
+Usage and Cost Analytics API Rate Limits API Analytics APIs Spend Limits API Classify cost with
+project tags OpenTelemetry Data handling arrangements API and data retention Microsoft Foundry data
+handling Enterprise Frontier Safeguards Data & compliance Data residency Access Transparency Human
+Review Safety Cases Encryption keys (CMEK) Inference hooks Compliance API IP allowlisting (beta) IP
+allowlist API Overview All features Release notes Pricing SDKs Python TypeScript C Go Java PHP Ruby
+Rust (beta) Additional tooling CLI Terraform provider Claude API skill Using the API Overview Beta
+headers Errors Build POST Create a message POST Create an agent POST Create a session Administration
+Compliance API Organization   Search ⌘ K Ctrl K  Log in Start here   Introduction  Connect to
+the API  Products  Claude models  Claude Fable 5.2  Claude Opus 5.6  Claude Sonnet 5.6  Claude
+Haiku 5.5  Choosing a model Upgrade between model versions Model IDs and versioning Model
+deprecations System prompts  Messages API   Managed Agents  Data and connectivity Structured
+outputs  Tool use  MCP  Skills  GitHub access  Search results Citations MCP tunnels Overview
+Claude Platform  Claude Enterprise  Files Files API PDF support Safeguards Refusals and fallback 
+Preserved thinking  Text watermark Model capabilities Images and vision  Embeddings Multilingual
+support Intelligence Thinking  Effort  Context management Context editing Message threads
+Compaction  Mid-conversation changes  Performance and cost Fast mode Prompt caching  Batch
+processing Token counting Budgets Task budgets Session budgets  Operate and scale Multiagent
+orchestration   Scheduled deployments  Cloud providers Amazon Bedrock (mantle) Amazon Bedrock
+(runtime) Amazon Bedrock Claude Platform on AWS Microsoft Foundry Google Cloud  App Attest Workload
+Identity Federation Manage with the Admin API WIF reference AWS Use WIF with Google Cloud Microsoft
+Entra ID GitHub Actions Kubernetes SPIFFE Okta Developer API keys Get an API key Claude Fable 5.2
+What's new in Claude Fable 5.2 Prompting Claude Fable 5.2 Claude Fable 5.2 and Claude Mythos 5.2
+migration guide Claude Opus 5.6 What's new in Claude Opus 5.6 Prompting Claude Opus 5.6 Claude Opus
+5.6 migration guide Claude Sonnet 5.6 What's new in Claude Sonnet 5.6 Prompting Claude Sonnet 5.6
+Claude Sonnet 5.6 migration guide Claude Haiku 5.5 What's new in Claude Haiku 5.5 Prompting Claude
+Haiku 5.5 Claude Haiku 5.5 migration guide Choosing a model Upgrade between model versions Model IDs
+and versioning Model deprecations System prompts Using the Messages API Streaming messages Stop
+reasons Resumable Messages Resumable Messages pricing Requests and limits Responses and streams
+Other features Resuming after a refusal Resumable Messages troubleshooting Get started with Claude
+Managed Agents Agents Tools Web tool restrictions MCP connector Skills Permission policies
+Environments Choosing an agent environment Cloud sandbox reference Claude API restrictions Move API
+calls Troubleshoot Claude API calls from limited sandboxes Calls that fail Self-hosted sandboxes
+Deploy workers Sandbox per session Memory stores in self-hosted sandboxes Custom tools and MCP
+servers Monitor and troubleshoot Worker reference Security model Sessions Session operations Session
+events Streaming deltas Inspect sessions Webhooks Define outcomes Attach and download files Async
+tools in Claude Managed Agents Run a session Build a client Use async tools safely Manage a session
+Use with other features Script and thread rules Errors in sessions with async tools Vaults Workload
+authorization grants Accept workload authorization grants Using agent memory Dreams Self-hosted
+Managed Agents Get started with self-hosted Claude Managed Agents Call the API Console Risk
+detection Turn on for your agents Investigate a flagged agent Risk detection pricing Risk detection
+troubleshooting Settings and limits Deploy on Kubernetes Sandboxes on runc Differences from hosted
+Sandbox files Upgrade Special cases Roll back Restore a backup Pause an agent Stop a sandbox Keep a
+pause in a restore Data and access Workload authorization grants Accept grants Keycloak for grants
+MCP servers Git access Web tools Scheduled runs Dynamic workflows Files API for self-hosted Claude
+Managed Agents Configuration reference Single sign-on Email Agent identity and credentials Inference
+provider Provider feature support Self-hosted Claude Managed Agents troubleshooting Secure your
+Managed Agents deployment Review and monitor sessions Risks and boundaries Build in Console
+Migration Reference Extract data Classify content Format API responses Raw JSON schema
+Troubleshooting structured outputs Schema rules SDK helpers Claude 5.5 and earlier How tool use
+works Tutorial: Build a tool-using agent Troubleshooting tool use Define tools Handle tool calls
+Parallel tool use Async tools Make tool calls async Build an async tool loop Handle async tool
+output safely Manage async tool calls Async tools with other features Async tool errors Strict tool
+use Tool runner (SDK) Server tools Web search tool Web fetch tool Code execution tool Advisor tool
+Tool search tool Memory tool Bash tool Text editor tool Computer use tool Browser use tool Browser
+and computer use (SDK) Tool reference Manage tool context Tool combinations Tool use with prompt
+caching Programmatic tool calling Fine-grained tool streaming Remote MCP servers Get started with
+Agent Skills in the API Best practices Skills for enterprise Skills in the API Architecture and
+components MCP tunnels quickstart for Claude Platform Manage in the Console Deploy with Helm Deploy
+with Docker Compose MCP tunnels security on Claude Platform Troubleshoot MCP tunnels on Claude
+Platform MCP tunnels reference for Claude Platform Migration from earlier releases MCP tunnel
+troubleshooting in Claude Enterprise With Helm With Docker Compose Forward proxy Your own
+certificates Certificate requirements Add a server OAuth sign-in Check a tunnel Apply a change
+Several clusters or hosts Remove a tunnel Expiry and renewal Connect token CA Your server
+certificate Leaked credential Compromised tunnel MCP tunnel stack configuration in Claude Enterprise
+Network requirements Limits and credentials MCP tunnel security model in Claude Enterprise Setup
+repairs Wrong domain or ID Releases Streaming refusals Server-side fallback Client-side fallback
+Fallback credit Refusals and fallback examples Retry on another model Stream with fallback Recover a
+rejected retry Retry batch requests Prefix checks Change tools or instructions Fix the 400 error
+Coordinates and bounding boxes Adaptive thinking Progress updates Thinking titles Interleaved
+thinking Extended thinking Turn off thinking Thinking examples Stream summaries Think across tool
+calls Remind a quiet agent Compare effort levels Read a tool loop Per-message effort (beta) Compact
+on demand Keep recent turns Compact in the background Keep thinking blocks valid Threshold
+compaction Build an orchestration mode Cache diagnostics Session threads Workflow runs
+Anthropic-managed Google-managed Build  Claude models  Claude Opus 4.8 Prompting Claude Opus 4.8
+Behavioral differences and prompting patterns for Claude Opus 4.8, covering verbosity, effort
+calibration, tool use, subagents, and frontend defaults.
+This guide covers the prompting patterns specific to Claude Opus 4.8.
+For the model's specifications, see Claude Opus 4.8 .
+To move to the latest Opus model, see the Claude Opus 5.6 migration guide .
 For techniques that apply across all current Claude models, see Prompting best practices .
 Claude Opus 4.8 has particular strengths in long-horizon agentic work, knowledge work, vision, and
 memory tasks.
-It performs well out of the box on existing Claude Opus 4.7 prompts.
+It performs well on existing Claude Opus 4.7 prompts without changes.
 The following patterns cover the behaviors that most often require tuning.
- For the API parameter changes since Claude Opus 4.7 (1M context window default and
-mid-conversation system messages), see Migrating to Claude Opus 5.5 from Claude Opus 4.7 , which
-covers the same changes on the way to Claude Opus 5.5; Claude Opus 4.8 shares these behaviors.
-Response length and verbosity  Claude Opus 4.8 calibrates response length to its estimate of the
+Response length and verbosity Claude Opus 4.8 calibrates response length to its estimate of the
 task's complexity, rather than defaulting to a fixed verbosity.
 This usually means shorter answers on simple lookups and much longer ones on open-ended analysis.
 If your product depends on a certain style or verbosity of output, you might need to tune your
@@ -35,8 +106,8 @@ Skip non-essential context, and keep examples minimal.
 additional instructions in your prompt to prevent them.
 Positive examples showing how Claude can communicate with the appropriate level of concision tend to
 be more effective than negative examples or instructions that tell the model what not to do.
-Calibrating effort and thinking depth  The effort parameter allows you to tune Claude's
-intelligence versus token spend, trading off capability for faster speed and lower costs.
+Calibrating effort and thinking depth The effort parameter allows you to tune Claude's intelligence
+versus token spend, trading off capability for faster speed and lower costs.
 Start with the xhigh effort level for coding and agentic use cases, and use a minimum of high effort
 for most intelligence-sensitive use cases.
 Experiment with other effort levels to further tune token usage and intelligence: max : Max effort
@@ -77,7 +148,7 @@ If you need finer control, prompt for it directly.
  If you are running Claude Opus 4.8 at max or xhigh effort, set a large max output token budget so
 the model has room to think and act across its subagents and tool calls.
 Start at 64k tokens and tune from there.
-Tool use triggering  Claude Opus 4.8 has a tendency to favor reasoning over tool calls.
+Tool use triggering Claude Opus 4.8 has a tendency to favor reasoning over tool calls.
 This produces better results in most cases.
 However, increasing the effort setting is a useful lever to increase the level of tool usage,
 especially in knowledge work.
@@ -86,14 +157,14 @@ For scenarios where you want more tool use, you can also adjust your prompt to e
 the model about when and how to properly use its tools.
 For instance, if you find that the model is not using your web search tools, clearly describe why
 and how it should.
-User-facing progress updates  Claude Opus 4.8 provides more regular, higher-quality updates to the
+User-facing progress updates Claude Opus 4.8 provides more regular, higher-quality updates to the
 user throughout long agentic traces.
 If you've added scaffolding to force interim status messages ("After every 3 tool calls, summarize
 progress"), try removing it.
 If you find that the length or contents of Claude Opus 4.8's user-facing updates are not
 well-calibrated to your use case, explicitly describe what these updates should look like in the
 prompt and provide examples.
-More literal instruction following  Claude Opus 4.8 interprets prompts literally and explicitly,
+More literal instruction following Claude Opus 4.8 interprets prompts literally and explicitly,
 particularly at lower effort levels.
 It does not silently generalize an instruction from one item to another, and it does not infer
 requests you didn't make.
@@ -102,21 +173,21 @@ use cases with carefully tuned prompts, structured extraction, and pipelines whe
 predictable behavior.
 If you need Claude to apply an instruction broadly, state the scope explicitly (for example, "Apply
 this formatting to every section, not just the first one").
-Tone and writing style  As with any new model, prose style on long-form writing might shift.
+Tone and writing style As with any new model, prose style on long-form writing might shift.
 Claude Opus 4.8 tends toward a direct, opinionated style with minimal validation-forward phrasing
 and sparing emoji use.
 If your product relies on a specific voice, re-evaluate style prompts against the new baseline.
 For instance, if your product voice is warmer or more conversational, add: Use a warm, collaborative
 tone.
 Acknowledge the user's framing before answering.
- Controlling subagent spawning  Claude Opus 4.8 tends to spawn fewer subagents by default.
+ Controlling subagent spawning Claude Opus 4.8 tends to spawn fewer subagents by default.
 However, this behavior is steerable through prompting; give Claude Opus 4.8 explicit guidance around
 when subagents are desirable.
 A toy example for a coding use case: Do not spawn a subagent for work you can complete directly in a
 single response (e.g.
 refactoring a function you can already see).
 Spawn multiple subagents in the same turn when fanning out across items or reading multiple files.
- Design and frontend defaults  Claude Opus 4.8 has strong design instincts, with a consistent
+ Design and frontend defaults Claude Opus 4.8 has strong design instincts, with a consistent
 default house style: warm cream/off-white backgrounds (~ F4F1EA ), serif display type (Georgia,
 Fraunces, Playfair), italic word-accents, and a terracotta/amber accent.
 This reads well for editorial, hospitality, and portfolio briefs, but is a poor fit for dashboards,
@@ -168,7 +239,7 @@ fonts), cliched color schemes (particularly purple gradients on white or dark ba
 predictable layouts and component patterns, and cookie-cutter design that lacks context-specific
 character.
 Use unique fonts, cohesive colors and themes, and animations for effects and micro-interactions.
-</frontendaesthetics  Interactive coding products  Claude Opus 4.8's token usage and behavior can
+</frontendaesthetics  Interactive coding products Claude Opus 4.8's token usage and behavior can
 differ between autonomous, asynchronous coding agents with a single user turn and interactive,
 synchronous coding agents with multiple user turns.
 Specifically, it tends to use more tokens in interactive settings, primarily because it reasons more
@@ -186,8 +257,8 @@ Because Claude Opus 4.8 is more autonomous than prior models, this usage pattern
 performance.
 In contrast, ambiguous or underspecified prompts conveyed progressively over multiple user turns
 tend to relatively reduce token efficiency and sometimes performance.
-Code review harnesses  Claude Opus 4.8 is meaningfully better at finding bugs than prior models,
-and has both higher recall and precision in internal evals.
+Code review harnesses Claude Opus 4.8 is meaningfully better at finding bugs than prior models, and
+has both higher recall and precision in internal evals.
 However, if your code-review harness was tuned for an earlier model, you might initially see lower
 recall.
 This is likely a harness effect, not a capability regression.
@@ -216,10 +287,9 @@ threshold is rather than using qualitative terms such as "important": for exampl
 that could cause incorrect behavior, a test failure, or a misleading result; only omit nits like
 pure style or naming preferences." Iterate on prompts against a subset of your evals or test cases
 to validate recall or F1 score gains.
-Computer use  Claude Opus 4.8 supports the earlier computer20251124 tool version and, on the Claude
-API and Claude Models on Google Cloud (Google managed), the computertoolset20260801 toolset.
-On those two platforms, Claude Opus 4.8 also supports the browser use tool ( browsertoolset20260801
-) for tasks inside webpages.
+Computer use Claude Opus 4.8 supports computer use through the computertoolset20260801 toolset and
+the computer20251124 tool version.
+It also supports the browser use tool ( browsertoolset20260801 ) for tasks inside webpages.
 Computer use capability works across resolutions, up to a maximum resolution of 2576px / 3.75MP.
 Internal computer use testing shows that sending images at 1080p provides a good balance of
 performance and cost.
@@ -228,15 +298,14 @@ performance.
 Conduct your own testing to find the ideal settings for your use case; experimenting with effort
 settings can also help tune the model's behavior.
 Was this page helpful?
-  Response length and verbosity Calibrating effort and thinking depth Tool use triggering
-User-facing progress updates More literal instruction following Tone and writing style Controlling
-subagent spawning Design and frontend defaults Interactive coding products Code review harnesses
-Computer use Claude Platform Docs   Solutions AI agents Code modernization Coding Customer support
-Financial services Government Higher education K-12 teachers Life sciences Partners Claude on AWS
-Claude on Google Cloud Learn Blog Courses Use cases Connectors Customer stories Engineering at
-Anthropic Events Powered by Claude Service partners Startups program Company Anthropic Careers
-Economic Futures Research News Responsible Scaling Policy Security and compliance Transparency Learn
-Blog Courses Use cases Connectors Customer stories Engineering at Anthropic Events Powered by Claude
-Service partners Startups program Help and security Availability Status Support Discord Terms and
-policies Privacy policy Responsible disclosure policy Terms of service: Commercial Terms of service:
-Consumer Usage policy Ask Docs 
+   Discuss with Claude Open as Markdown  Share page Link copied Response length and verbosity
+Calibrating effort and thinking depth Tool use triggering User-facing progress updates More literal
+instruction following Tone and writing style Controlling subagent spawning Design and frontend
+defaults Interactive coding products Code review harnesses Computer use Claude Platform Docs
+Solutions AI agents Code modernization Coding Customer support Financial services Government Higher
+education K-12 teachers Life sciences Partners Claude on AWS Claude on Google Cloud Company
+Anthropic Careers Economic Futures Research News Responsible Scaling Policy Security and compliance
+Transparency Learn Blog Courses Use cases Connectors Customer stories Engineering at Anthropic
+Events Powered by Claude Service partners Startups program Help and security Availability Status
+Support Discord Terms and policies Privacy policy Responsible disclosure policy Terms of service:
+Commercial Terms of service: Consumer Usage policy Log in

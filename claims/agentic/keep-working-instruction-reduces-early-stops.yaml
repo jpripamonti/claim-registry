@@ -1,5 +1,5 @@
 id: keep-working-instruction-reduces-early-stops
-version: 1.1.0
+version: 1.2.0
 title: A system prompt telling the agent to keep working until the task is done reduces early stops on Claude 5.x models
 status: active
 technique:
@@ -15,7 +15,7 @@ technique:
     Keep working until everything the user asked for is done, and only stop to ask when you can't go on without the user or before a risky step.
 conditions:
   model_family: [claude-fable, claude-opus, claude-sonnet, claude-haiku]
-  model_versions: {claude-fable: ["5.1", "5.2"], claude-opus: ["5.5"], claude-sonnet: ["5.5"], claude-haiku: ["5.5"]}   # Sonnet, Haiku and Fable 5.2: most needed at low (and medium) effort
+  model_versions: {claude-fable: ["5.1", "5.2"], claude-opus: ["5.5", "5.6"], claude-sonnet: ["5.5", "5.6"], claude-haiku: ["5.5"]}   # Sonnet, Haiku and Fable 5.2: most needed at low (and medium) effort
   task_family: [unspecified]   # Sonnet and Haiku pages scope it to agentic coding; Fable and Opus to long unattended tasks
   reasoning: unspecified
   tool_use: required
@@ -75,9 +75,20 @@ evidence:
     retrieved: 2026-11-16
     quote: >-
       Output tokens rose by about 30 percent. Because the model asks less often with this text, keep your own confirmation step for risky or irreversible actions.
-as_of: 2026-11-16
-review_by: 2027-05-16
+  - tier: asserted
+    source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6
+    retrieved: 2026-12-28
+    quote: >-
+      In Anthropic’s testing, the sample text reduced unnecessary check-ins with little change in cost. It also made the model less likely to follow some system prompt and tool instructions, and slightly more likely to disrupt another agent’s work.
+  - tier: asserted
+    source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6
+    retrieved: 2026-12-28
+    quote: >-
+      In Anthropic’s testing, the model stopped much less often on vague requests with this text. However, it was more likely to guess when it should have asked, and to make edits that the user didn’t request.
+as_of: 2026-12-28
+review_by: 2027-06-28
 relations: {contradicts: [], refines: [], superseded_by: null}
 history:
+  - 1.2.0 2026-12-28 widened to Claude Opus 5.6 and Sonnet 5.6, with evidence from their prompting pages
   - 1.1.0 2026-11-16 widened to Claude Fable 5.2; evidence 7, 8 and 9 added from the Fable 5.2 prompting page; magnitude added from it
   - 1.0.0 2026-11-02 created

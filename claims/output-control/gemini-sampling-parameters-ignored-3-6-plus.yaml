@@ -1,6 +1,6 @@
 id: gemini-sampling-parameters-ignored-3-6-plus
-version: 1.0.0
-title: Gemini 3.6+, 3.5 Flash-Lite and Gemini 4 ignore temperature, top_p and top_k; remove them
+version: 1.1.0
+title: Gemini 3.5 and later, including Gemini 4, ignore temperature, top_p and top_k; remove them
 status: active
 technique:
   summary: >
@@ -10,7 +10,7 @@ technique:
     instruction.
 conditions:
   model_family: [gemini, gemini-flash-lite]
-  model_versions: {gemini: ["3.6", "3.7", "3.8", "4"], gemini-flash-lite: ["3.5"]}   # "Gemini 4 and Gemini 3.6+ models"; 3.6 page adds 3.5 Flash-Lite
+  model_versions: {gemini: ["3.5", "3.6", "3.7", "3.8", "4"], gemini-flash-lite: ["3.5"]}   # "Gemini 4 and Gemini 3.6+ models"; 3.6 page adds 3.5 Flash-Lite
   task_family: [any]
   reasoning: unspecified
   tool_use: unspecified
@@ -22,21 +22,22 @@ effect:
 evidence:
   - tier: asserted
     source: https://aistudio.google.com/docs/prompting-strategies
-    retrieved: 2026-11-16
+    retrieved: 2026-12-28
     quote: >-
-      Gemini 4 and Gemini 3.6+ models ignore custom values for temperature, top_p, and top_k and return deprecation warning headers (and will return 400 errors in a future release).
+      Gemini 3.5 Flash, Gemini 3.5 Flash-Lite, Gemini 3.6 Flash, Gemini 3.7 Flash, Gemini 3.8 Flash, all Gemini 4 models, and future releases deprecate temperature, top_p, and top_k. These models silently ignore in-range custom values with HTTP 200 and no warning
   - tier: asserted
     source: https://aistudio.google.com/docs/whats-new-gemini-3.6
-    retrieved: 2026-11-16
+    retrieved: 2026-12-28
     quote: >-
-      temperature, top_p, and top_k are deprecated and ignored. In future model generations, supplying these parameters returns an HTTP 400 error.
+      The Interactions API silently ignores in-range temperature and top_p values with HTTP 200 and no warning. Passing top_k or out-of-range values returns 400. Future models may return 400 for any custom value.
   - tier: asserted
     source: https://aistudio.google.com/docs/whats-new-gemini-4-hydrogen
     retrieved: 2026-11-16
     quote: >-
       The server ignores in-range custom values if sent. Out-of-range values return a 400 validation error.
-as_of: 2026-11-16
-review_by: 2027-05-16
+as_of: 2026-12-28
+review_by: 2027-06-28
 relations: {contradicts: [gemini-3-keep-default-temperature], refines: [], superseded_by: null}
 history:
+  - 1.1.0 2026-12-28 widened to Gemini 3.5 Flash, which both pages now name; evidence 0 and 1 requoted: out-of-range values now return an error and in-range ones no longer give a warning
   - 1.0.0 2026-11-16 created

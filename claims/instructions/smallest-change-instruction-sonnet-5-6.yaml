@@ -1,0 +1,39 @@
+id: smallest-change-instruction-sonnet-5-6
+version: 1.0.0
+title: Asking Claude Sonnet 5.6 for the smallest change that does the job cuts unrequested changes and messages
+status: active
+technique:
+  summary: >
+    After text telling the model to finish the whole task, tell it to make the smallest change that
+    fully does what was asked, to answer questions without changing anything, and to suggest other
+    changes instead of making them. Helps less on coding; it sometimes also skips small fixes the
+    user wanted.
+  example: |
+    Make the smallest change that fully does what the user asked. If they only ask a question, answer it without changing anything. If you think another change or a message to someone else would help, suggest it instead of doing it.
+conditions:
+  model_family: [claude-sonnet]
+  model_versions: ["5.6"]
+  task_family: [unspecified]
+  reasoning: unspecified
+  tool_use: unspecified
+  context_size: unspecified
+effect:
+  direction: helps
+  outcome: fewer unwanted changes and messages on office tasks, less so on coding
+  magnitude: null
+evidence:
+  - tier: asserted
+    source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6
+    retrieved: 2026-12-28
+    quote: >-
+      Claude Sonnet 5.6 also sometimes makes changes or sends messages that the user didn’t ask for.
+  - tier: asserted
+    source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6
+    retrieved: 2026-12-28
+    quote: >-
+      In Anthropic’s testing, the two paragraphs together made unwanted changes and messages much less common on office tasks. They helped less on coding tasks. The model also sometimes skipped small fixes that the user wanted but didn’t explicitly ask for, so test the paragraphs on your own work.
+as_of: 2026-12-28
+review_by: 2027-06-28
+relations: {contradicts: [], refines: [], superseded_by: null}
+history:
+  - 1.0.0 2026-12-28 created

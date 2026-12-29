@@ -1,5 +1,5 @@
 source: https://arxiv.org/abs/2307.11760
-retrieved: 2026-10-27
+retrieved: 2026-12-28
 
 [2307.11760] Large Language Models Understand and Can be Enhanced by Emotional Stimuli Skip to main
 content Search Submit Donate Log in Search arXiv Press Enter to search · Advanced search -- Computer
@@ -80,4 +80,4 @@ Which authors of this paper are endorsers?
 ) We gratefully acknowledge support from our major funders , member institutions , , and all
 contributors.
 About · Help · Contact · Subscribe · Copyright · Privacy · Accessibility · Operational Status (opens
-in new tab) Major funding support from (opens in new tab) (opens in new tab) (opens in new tab)
+in new tab)

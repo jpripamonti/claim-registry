@@ -1,0 +1,33 @@
+id: gpt-6-3-state-audience-and-purpose
+version: 1.0.0
+title: When GPT-6.3 Astra turns internal notes into a message, state the audience and purpose
+status: active
+technique:
+  summary: >
+    Include the intended audience and purpose when the application turns internal notes into a
+    message for others, and ask the model to leave out internal deliberations and irrelevant
+    background.
+  example: |
+    Distinguish between context that helps you write and information that belongs in the communication. Leave out irrelevant background, internal deliberations, and information the user would not reasonably intend to share with this audience.
+conditions:
+  model_family: [gpt-astra]
+  model_versions: ["6.3"]
+  task_family: [unspecified]
+  reasoning: unspecified
+  tool_use: unspecified
+  context_size: unspecified
+effect:
+  direction: helps
+  outcome: messages without internal information that the audience should not get
+  magnitude: null
+evidence:
+  - tier: asserted
+    source: https://developers.openai.com/api/docs/guides/latest-model/gpt-6.3-astra.md
+    retrieved: 2026-12-28
+    quote: >-
+      When your application turns internal notes into a message, include the intended audience and purpose with the request.
+as_of: 2026-12-28
+review_by: 2027-06-28
+relations: {contradicts: [], refines: [], superseded_by: null}
+history:
+  - 1.0.0 2026-12-28 created

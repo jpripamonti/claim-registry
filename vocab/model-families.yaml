@@ -1,15 +1,29 @@
 # Model families and their versions, oldest first. Ranges like ">=4.6" compare positions in these
 # lists. A line (claude-opus, ...) belongs to its parent family; a claim on the parent covers every
 # line. Versions are strings.
+#
+# `inherits` says that a version also takes the advice of an earlier one, shown as carried over and
+# not confirmed. `except` lists the claims that the newer version's own guide makes wrong or
+# replaces. See "Advice for new versions" in docs/claim-format.md.
 
 claude:
-  versions: ["1.3", "3", "3.5", "3.7", "4", "4.1", "4.5", "4.6", "4.7", "4.8", "5", "5.1", "5.2", "5.5"]
+  versions: ["1.3", "3", "3.5", "3.7", "4", "4.1", "4.5", "4.6", "4.7", "4.8", "5", "5.1", "5.2", "5.5", "5.6"]
+  inherits: {"5.6": {from: "5.5"}}
 claude-opus:
   parent: claude
-  versions: ["3", "4", "4.1", "4.5", "4.6", "4.7", "4.8", "5", "5.5"]
+  versions: ["3", "4", "4.1", "4.5", "4.6", "4.7", "4.8", "5", "5.5", "5.6"]
+  inherits:
+    "5.6": {from: "5.5"}   # its guide: "Keep the prompts you run on Claude Opus 5.5"
 claude-sonnet:
   parent: claude
-  versions: ["3.5", "3.7", "4", "4.5", "4.6", "5", "5.5"]
+  versions: ["3.5", "3.7", "4", "4.5", "4.6", "5", "5.5", "5.6"]
+  inherits:
+    "5.6":                 # its guide: "Run your existing prompts first"
+      from: "5.5"
+      except:
+        - lower-effort-to-reduce-thinking           # a prompt does cut thinking on 5.6
+        - no-think-instruction-leaks-tags-sonnet-5-5  # about a thinking mode 5.6 does not have
+        - limit-unrequested-additions-instruction   # replaced by smallest-change-instruction-sonnet-5-6
 claude-haiku:
   parent: claude
   versions: ["3", "3.5", "4.5", "5.5"]
@@ -22,15 +36,18 @@ claude-mythos:
 
 gpt:
   versions: ["3.5-turbo", "4", "4o", "4o-mini", "4.1", "5", "5.1", "5.1-mini", "5.2", "5.3", "5.4", "5.5",
-             "5.6", "6", "6.1"]
+             "5.6", "6", "6.1", "6.2", "6.3"]
+  inherits: {"6.2": {from: "6.1"}, "6.3": {from: "6.2"}}
 # From GPT-5.6 on, OpenAI names tiers within a version (gpt-5.6-sol, gpt-6.1-terra); not every tier
 # has every version, so tiers are lines, as with Claude. "gpt-5.6" is an alias of gpt-5.6-sol.
 gpt-astra:
   parent: gpt
-  versions: ["6"]
+  versions: ["6", "6.2", "6.3"]
+  inherits: {"6.2": {from: "6"}, "6.3": {from: "6.2"}}   # 6.3 guide: "Start with your existing prompt"
 gpt-sol:
   parent: gpt
-  versions: ["5.6", "6", "6.1"]
+  versions: ["5.6", "6", "6.1", "6.2"]
+  inherits: {"6.2": {from: "6.1"}}
 gpt-terra:
   parent: gpt
   versions: ["5.6", "6.1"]
@@ -42,7 +59,8 @@ openai-o:
 gemini:
   versions: ["1.5", "2.0", "2.5", "3", "3.1", "3.5", "3.6", "3.7", "3.8", "4"]
 # "Gemini 3" in Google's pages means the 3.x series (3 to 3.8). Gemini 4 models are named
-# gemini-4-carbon, gemini-4-argon and gemini-4-hydrogen.
+# gemini-4-carbon, gemini-4-argon, gemini-4-hydrogen and gemini-4-neon. gemini-helium has no number in
+# its name; Google lists it under Gemini 4.
 gemini-flash:
   parent: gemini
   versions: ["1.5", "2.0", "2.5", "3", "3.5", "3.6", "3.7", "3.8"]
@@ -56,6 +74,12 @@ gemini-argon:
   parent: gemini
   versions: ["4"]
 gemini-hydrogen:
+  parent: gemini
+  versions: ["4"]
+gemini-neon:
+  parent: gemini
+  versions: ["4"]
+gemini-helium:
   parent: gemini
   versions: ["4"]
 

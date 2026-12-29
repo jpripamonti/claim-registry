@@ -1,0 +1,36 @@
+id: publish-page-edits-first-sonnet-5-6
+version: 1.0.0
+title: Telling Claude Sonnet 5.6 to publish webpage edits before checking them shortens the wait
+status: active
+technique:
+  summary: >
+    For edits to an existing webpage, tell the model to publish as soon as the edit is written and
+    then run one brief check. About 1 in 10 edits had to be published again. Not for spreadsheets or
+    contracts, where similar wording led to more errors.
+conditions:
+  model_family: [claude-sonnet]
+  model_versions: ["5.6"]
+  task_family: [frontend-design]
+  reasoning: unspecified
+  tool_use: required
+  context_size: unspecified
+effect:
+  direction: helps
+  outcome: users see an edit sooner, with similar final quality
+  magnitude: 40 to 50 percent shorter median wait in Anthropic's testing
+evidence:
+  - tier: asserted
+    source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6
+    retrieved: 2026-12-28
+    quote: >-
+      In Anthropic’s testing, this text cut the median wait to see an edit by about 40 percent at `medium` effort and about 50 percent at `high`. Final quality was similar. However, about 1 in 10 edits had to be published more than once, so users might briefly see a bug before it’s fixed.
+  - tier: asserted
+    source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6
+    retrieved: 2026-12-28
+    quote: >-
+      Don’t use this text for spreadsheets or contracts, where similar wording led to more errors.
+as_of: 2026-12-28
+review_by: 2027-06-28
+relations: {contradicts: [], refines: [], superseded_by: null}
+history:
+  - 1.0.0 2026-12-28 created

@@ -1,0 +1,32 @@
+id: sentence-before-first-tool-call-sonnet-5-6
+version: 1.0.0
+title: Asking Claude Sonnet 5.6 for one sentence before its first tool call shows users something sooner
+status: active
+technique:
+  summary: >
+    In assistants with tools, ask in the system prompt for one short sentence before the first tool
+    call; otherwise the model might say nothing until its tool calls finish.
+  example: |
+    Before your first tool call, say one short sentence so that the user knows what you're looking for.
+conditions:
+  model_family: [claude-sonnet]
+  model_versions: ["5.6"]
+  task_family: [unspecified]
+  reasoning: unspecified
+  tool_use: required
+  context_size: unspecified
+effect:
+  direction: helps
+  outcome: visible text before the tool calls finish
+  magnitude: null
+evidence:
+  - tier: asserted
+    source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6
+    retrieved: 2026-12-28
+    quote: >-
+      If your assistant uses tools, the model might say nothing until its tool calls finish. To show users something sooner, add this line to your system prompt:
+as_of: 2026-12-28
+review_by: 2027-06-28
+relations: {contradicts: [], refines: [], superseded_by: null}
+history:
+  - 1.0.0 2026-12-28 created

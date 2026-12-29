@@ -1,0 +1,36 @@
+id: strict-anti-markdown-rules-sonnet-5-6
+version: 1.0.0
+title: Anti-Markdown rules written for earlier models suppress almost all lists on Claude Sonnet 5.6
+status: active
+technique:
+  summary: >
+    Carrying over a strict prompt to minimize Markdown from an earlier model. The model follows
+    formatting instructions very closely, so if the application renders Markdown and lists are
+    wanted, remove or soften the rule.
+conditions:
+  model_family: [claude-sonnet]
+  model_versions: ["5.6"]
+  task_family: [unspecified]
+  reasoning: unspecified
+  tool_use: unspecified
+  context_size: unspecified
+effect:
+  direction: hurts
+  outcome: far less structure than intended, with almost no lists unless the user asks
+  magnitude: null
+evidence:
+  - tier: asserted
+    source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6
+    retrieved: 2026-12-28
+    quote: >-
+      Claude Sonnet 5.6 follows formatting instructions very closely, so a rule you wrote for an earlier model can do more than you intend.
+  - tier: asserted
+    source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6
+    retrieved: 2026-12-28
+    quote: >-
+      the model almost never used a list unless the user asked for one.
+as_of: 2026-12-28
+review_by: 2027-06-28
+relations: {contradicts: [], refines: [], superseded_by: null}
+history:
+  - 1.0.0 2026-12-28 created

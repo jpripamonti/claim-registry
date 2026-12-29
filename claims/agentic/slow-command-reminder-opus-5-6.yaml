@@ -1,0 +1,37 @@
+id: slow-command-reminder-opus-5-6
+version: 1.0.0
+title: A system message after a slow command makes Claude Opus 5.6 finish long-running work sooner
+status: active
+technique:
+  summary: >
+    When a command takes longer than about 15 seconds, have the harness send a system message (at
+    most once a minute, left in the history) telling the model to split slow commands into
+    independent parts run at the same time, without skipping checks. The same text in the system
+    prompt helps less.
+conditions:
+  model_family: [claude-opus]
+  model_versions: ["5.6"]
+  task_family: [unspecified]
+  reasoning: unspecified
+  tool_use: required
+  context_size: unspecified
+effect:
+  direction: helps
+  outcome: shorter time on tasks with long-running commands, with similar quality and slightly higher cost
+  magnitude: about 15 percent less time in Anthropic's testing
+evidence:
+  - tier: asserted
+    source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6
+    retrieved: 2026-12-28
+    quote: >-
+      Send it whenever a command takes longer than 15 seconds, up to once per minute. Leave each reminder in the conversation history.
+  - tier: asserted
+    source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6
+    retrieved: 2026-12-28
+    quote: >-
+      In Anthropic’s testing, this reminder cut average time by about 15 percent with similar quality, and it slightly raised cost. Adding the text to the system prompt instead helps less (about 8 percent).
+as_of: 2026-12-28
+review_by: 2027-06-28
+relations: {contradicts: [], refines: [], superseded_by: null}
+history:
+  - 1.0.0 2026-12-28 created

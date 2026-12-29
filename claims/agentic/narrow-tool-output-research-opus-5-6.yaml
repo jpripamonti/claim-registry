@@ -1,0 +1,39 @@
+id: narrow-tool-output-research-opus-5-6
+version: 1.0.0
+title: Asking Claude Opus 5.6 to keep tool outputs small cuts needless research outside coding
+status: active
+technique:
+  summary: >
+    For work with search or document tools that is not coding, tell the model at the start of the
+    system prompt to use narrow search terms and print only the lines it needs, widening only if the
+    first look misses. Check quality: scores dropped slightly on web research and workflow
+    evaluations. Not recommended for coding.
+  example: |
+    Keep each tool output small. Use narrow search terms and print only the few lines or the one section you need. Widen only if the first look misses. The reader sees only your final answer, not your research, so anything you found and left out is lost to them.
+conditions:
+  model_family: [claude-opus]
+  model_versions: ["5.6"]   # not for coding tasks
+  task_family: [unspecified]
+  reasoning: unspecified
+  tool_use: required
+  context_size: unspecified
+effect:
+  direction: helps
+  outcome: less needless reading and lower cost on document and research tasks
+  magnitude: 10 to 33 percent lower cost in Anthropic's testing
+evidence:
+  - tier: asserted
+    source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6
+    retrieved: 2026-12-28
+    quote: >-
+      On some tasks with search or document tools, Claude Opus 5.6 can read more than Claude Opus 5.5 does, and sometimes more than the task needs.
+  - tier: asserted
+    source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6
+    retrieved: 2026-12-28
+    quote: >-
+      In Anthropic’s testing, this text reduced needless research and cut cost by 10–33 percent on document and research tasks. It also slightly lowered scores on web research and workflow evaluations, so check quality on your own tasks. The text isn’t recommended for coding.
+as_of: 2026-12-28
+review_by: 2027-06-28
+relations: {contradicts: [], refines: [], superseded_by: null}
+history:
+  - 1.0.0 2026-12-28 created

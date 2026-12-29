@@ -1,0 +1,32 @@
+id: gpt-6-3-evaluate-pushback-on-merits
+version: 1.0.0
+title: Giving GPT-6.3 Astra room to weigh user pushback on its merits supports independent judgment
+status: active
+technique:
+  summary: >
+    Tell the model to evaluate a challenge from the user on its merits, defend reasoning that still
+    holds, investigate when unsure, and correct specific mistakes.
+  example: |
+    When the user challenges your work, evaluate the feedback on its merits. If your reasoning still holds, defend it. If you're unsure, investigate further. If you were wrong, acknowledge the specific mistake and correct it.
+conditions:
+  model_family: [gpt-astra]
+  model_versions: ["6.3"]
+  task_family: [unspecified]
+  reasoning: unspecified
+  tool_use: unspecified
+  context_size: unspecified
+effect:
+  direction: helps
+  outcome: recommendations reconsidered on evidence rather than on pressure
+  magnitude: null
+evidence:
+  - tier: asserted
+    source: https://developers.openai.com/api/docs/guides/latest-model/gpt-6.3-astra.md
+    retrieved: 2026-12-28
+    quote: >-
+      Give the model room to reconsider its recommendation and challenge assumptions that conflict with the available evidence.
+as_of: 2026-12-28
+review_by: 2027-06-28
+relations: {contradicts: [], refines: [], superseded_by: null}
+history:
+  - 1.0.0 2026-12-28 created

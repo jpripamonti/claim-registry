@@ -1,0 +1,33 @@
+id: save-actions-to-memory-sonnet-5-6
+version: 1.0.0
+title: Telling Claude Sonnet 5.6 to save each completed action to memory avoids repeated actions after an interruption
+status: active
+technique:
+  summary: >
+    With a memory tool, tell the model to record what it did and the exact result after each action
+    that changes something, and not to repeat actions its notes list as done. Costs about 8 percent
+    more requests, and notes are more often out of date.
+  example: |
+    After each action that changes something, and before your next tool call, save to memory what you did and the exact result it returned, including any ID. When you resume, don't repeat an action that your notes list as done.
+conditions:
+  model_family: [claude-sonnet]
+  model_versions: ["5.6"]
+  task_family: [unspecified]
+  reasoning: unspecified
+  tool_use: required
+  context_size: unspecified
+effect:
+  direction: helps
+  outcome: more interrupted tasks finished correctly
+  magnitude: null
+evidence:
+  - tier: asserted
+    source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6
+    retrieved: 2026-12-28
+    quote: >-
+      In Anthropic’s testing, the model finished more interrupted tasks correctly with this text. It also made about 8 percent more requests, and its notes were more likely to be out of date.
+as_of: 2026-12-28
+review_by: 2027-06-28
+relations: {contradicts: [], refines: [], superseded_by: null}
+history:
+  - 1.0.0 2026-12-28 created

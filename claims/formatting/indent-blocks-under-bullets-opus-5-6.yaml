@@ -1,0 +1,37 @@
+id: indent-blocks-under-bullets-opus-5-6
+version: 1.0.0
+title: Telling Claude Opus 5.6 to indent quotes and code blocks under their bullet keeps lists whole
+status: active
+technique:
+  summary: >
+    If a quote or code block that belongs to a bullet comes out unindented and splits the list, ask
+    for it to be indented under the bullet. Most common in messages written through a tool.
+  example: |
+    When a quote or code block belongs to a bullet, indent it under that bullet so the list stays one list.
+conditions:
+  model_family: [claude-opus]
+  model_versions: ["5.6"]
+  task_family: [unspecified]
+  reasoning: unspecified
+  tool_use: unspecified
+  context_size: unspecified
+effect:
+  direction: helps
+  outcome: lists no longer split by quotes or code blocks
+  magnitude: null
+evidence:
+  - tier: asserted
+    source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6
+    retrieved: 2026-12-28
+    quote: >-
+      When a bullet ends with a quote or a code block, Claude Opus 5.6 can leave the block unindented, which splits the list.
+  - tier: asserted
+    source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6
+    retrieved: 2026-12-28
+    quote: >-
+      In Anthropic’s testing, this text stopped the lists from splitting.
+as_of: 2026-12-28
+review_by: 2027-06-28
+relations: {contradicts: [], refines: [], superseded_by: null}
+history:
+  - 1.0.0 2026-12-28 created

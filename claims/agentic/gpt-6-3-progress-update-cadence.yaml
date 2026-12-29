@@ -1,0 +1,33 @@
+id: gpt-6-3-progress-update-cadence
+version: 1.0.0
+title: Tell GPT-6.3 Astra how often to send progress updates and what to report
+status: active
+technique:
+  summary: >
+    If the application displays progress updates, state their frequency and content, for example the
+    plan up front and key findings or changes of direction while the user can still weigh in;
+    routine updates can be skipped while nothing changes.
+  example: |
+    During ongoing work, aim to send a brief commentary update roughly every 60 seconds. Send the update at a natural time after the step you are working on. Then carry on with the task.
+conditions:
+  model_family: [gpt-astra]
+  model_versions: ["6.3"]
+  task_family: [unspecified]
+  reasoning: unspecified
+  tool_use: unspecified
+  context_size: unspecified
+effect:
+  direction: helps
+  outcome: progress updates at a useful pace
+  magnitude: null
+evidence:
+  - tier: asserted
+    source: https://developers.openai.com/api/docs/guides/latest-model/gpt-6.3-astra.md
+    retrieved: 2026-12-28
+    quote: >-
+      If your application displays progress updates, tell the model how often to send them and what to report. For example, ask it to outline its plan up front and flag key findings or changes in direction while the user can still weigh in.
+as_of: 2026-12-28
+review_by: 2027-06-28
+relations: {contradicts: [], refines: [], superseded_by: null}
+history:
+  - 1.0.0 2026-12-28 created

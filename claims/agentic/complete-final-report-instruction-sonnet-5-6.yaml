@@ -1,0 +1,38 @@
+id: complete-final-report-instruction-sonnet-5-6
+version: 1.0.0
+title: Asking Claude Sonnet 5.6 to report every change, failure and assumption makes final reports more complete
+status: active
+technique:
+  summary: >
+    End the system prompt with an instruction to mention every change and anything important that
+    failed, was assumed, or was not read or tested, and to state as fact only what tool results
+    show.
+  example: |
+    When you report on your work, mention every change you made and anything important that failed, that you assumed, or that you didn't read or test. Only state as fact what your tool results show. Leave out routine steps.
+conditions:
+  model_family: [claude-sonnet]
+  model_versions: ["5.6"]
+  task_family: [unspecified]
+  reasoning: unspecified
+  tool_use: required
+  context_size: unspecified
+effect:
+  direction: helps
+  outcome: fewer key facts left out of reports on office tasks, with reports 20 to 25 percent longer
+  magnitude: null
+evidence:
+  - tier: asserted
+    source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6
+    retrieved: 2026-12-28
+    quote: >-
+      Claude Sonnet 5.6 sometimes leaves out important details when it reports on its work.
+  - tier: asserted
+    source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6
+    retrieved: 2026-12-28
+    quote: >-
+      In Anthropic’s testing on office tasks, reports left out key facts less often with this text. They were also about 20 to 25 percent longer.
+as_of: 2026-12-28
+review_by: 2027-06-28
+relations: {contradicts: [], refines: [], superseded_by: null}
+history:
+  - 1.0.0 2026-12-28 created

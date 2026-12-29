@@ -1,0 +1,35 @@
+id: one-hour-cache-long-commands-opus-5-6
+version: 1.0.0
+title: With commands over five minutes, the 1-hour prompt cache lowers cost on Claude Opus 5.6
+status: active
+technique:
+  summary: >
+    Use the 1-hour prompt cache duration when tool commands can run longer than the default 5-minute
+    cache lifetime. Cache writes cost more, so choose by workload.
+conditions:
+  model_family: [claude-opus]
+  model_versions: ["5.6"]
+  task_family: [unspecified]
+  reasoning: unspecified
+  tool_use: required
+  context_size: unspecified
+effect:
+  direction: helps
+  outcome: lower cost on tasks with long commands
+  magnitude: about 20 to 25 percent lower cost in Anthropic's testing
+evidence:
+  - tier: asserted
+    source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6
+    retrieved: 2026-12-28
+    quote: >-
+      If your commands take longer than the cache’s default 5 minutes, use the 1-hour cache duration.
+  - tier: asserted
+    source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6
+    retrieved: 2026-12-28
+    quote: >-
+      In Anthropic’s testing, the 1-hour cache cut the cost of tasks with long commands by about 20–25 percent.
+as_of: 2026-12-28
+review_by: 2027-06-28
+relations: {contradicts: [], refines: [], superseded_by: null}
+history:
+  - 1.0.0 2026-12-28 created

@@ -1,23 +1,99 @@
 source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5
-retrieved: 2026-11-16
+retrieved: 2026-12-28
 
-Prompting Claude Haiku 5.5 - Claude Platform Docs Claude Platform Docs Messages Managed Agents Admin
-Resources  Best practices  Models & pricing SDKs, CLI, and libraries Claude API skill Release
-notes  API reference  English   Console Log in   Search Ctrl K Use cases Overview Ticket
-routing Customer support agent Content moderation Legal summarization Commerce agent Prompt
-engineering Overview Prompting best practices Prompting Claude Fable 5.2 Prompting Claude Fable 5.1
-Prompting Claude Fable 5 Prompting Claude Opus 5.5 Prompting Claude Opus 5 Prompting Claude Opus 4.8
-Prompting Claude Sonnet 5.5 Prompting Claude Sonnet 5 Prompting Claude Haiku 5.5 Test and evaluate
-Define success and build evaluations Reducing latency Strengthen guardrails Reduce hallucinations
-Increase output consistency Mitigate jailbreaks Reduce prompt leak Reference Glossary Additional
-resources  Console Best practices  Prompt engineering Prompting Claude Haiku 5.5  Copy page 
+Prompting Claude Haiku 5.5 - Claude Platform Docs Skip to content  Claude Platform Docs  Build
+with Claude Build  Administration Admin  Resources  API reference Start here Introduction Connect
+to the API Products Claude models Compare the models and choose one Messages API Direct access to
+the models Managed Agents Agents that run on managed infrastructure Latest models Claude Fable 5.2
+For demanding reasoning and long-horizon agentic work Claude Opus 5.6 For long-running agentic
+coding and knowledge work Claude Sonnet 5.6 The best combination of speed and intelligence Claude
+Haiku 5.5 For high-volume, latency-sensitive tasks such as classification, extraction, and routing
+Start here Administering Claude Connect to the Admin API Organization Admin API Workspaces User
+management Plugins API Claude Academy enrollments Claude Tag API Organization webhooks (beta) Linked
+cloud accounts User profiles Claude Platform OAuth Linked billing Sign users in with Claude
+Monitoring Usage and Cost Analytics API Rate Limits API Analytics APIs Spend Limits API Classify
+cost with project tags OpenTelemetry Data handling arrangements API and data retention Microsoft
+Foundry data handling Enterprise Frontier Safeguards Data & compliance Data residency Access
+Transparency Human Review Safety Cases Encryption keys (CMEK) Inference hooks Compliance API IP
+allowlisting (beta) IP allowlist API Overview All features Release notes Pricing SDKs Python
+TypeScript C Go Java PHP Ruby Rust (beta) Additional tooling CLI Terraform provider Claude API skill
+Using the API Overview Beta headers Errors Build POST Create a message POST Create an agent POST
+Create a session Administration Compliance API Organization   Search ⌘ K Ctrl K  Log in Start
+here   Introduction  Connect to the API  Products  Claude models  Claude Fable 5.2  Claude
+Opus 5.6  Claude Sonnet 5.6  Claude Haiku 5.5  What's new Prompting guide Migration guide
+Choosing a model Upgrade between model versions Model IDs and versioning Model deprecations System
+prompts  Messages API   Managed Agents  Data and connectivity Structured outputs  Tool use 
+MCP  Skills  GitHub access  Search results Citations MCP tunnels Overview Claude Platform 
+Claude Enterprise  Files Files API PDF support Safeguards Refusals and fallback  Preserved
+thinking  Text watermark Model capabilities Images and vision  Embeddings Multilingual support
+Intelligence Thinking  Effort  Context management Context editing Message threads Compaction 
+Mid-conversation changes  Performance and cost Fast mode Prompt caching  Batch processing Token
+counting Budgets Task budgets Session budgets  Operate and scale Multiagent orchestration  
+Scheduled deployments  Cloud providers Amazon Bedrock (mantle) Amazon Bedrock (runtime) Amazon
+Bedrock Claude Platform on AWS Microsoft Foundry Google Cloud  App Attest Workload Identity
+Federation Manage with the Admin API WIF reference AWS Use WIF with Google Cloud Microsoft Entra ID
+GitHub Actions Kubernetes SPIFFE Okta Developer API keys Get an API key Claude Fable 5.2 What's new
+in Claude Fable 5.2 Prompting Claude Fable 5.2 Claude Fable 5.2 and Claude Mythos 5.2 migration
+guide Claude Opus 5.6 What's new in Claude Opus 5.6 Prompting Claude Opus 5.6 Claude Opus 5.6
+migration guide Claude Sonnet 5.6 What's new in Claude Sonnet 5.6 Prompting Claude Sonnet 5.6 Claude
+Sonnet 5.6 migration guide Claude Haiku 5.5 What's new in Claude Haiku 5.5 Prompting Claude Haiku
+5.5 Claude Haiku 5.5 migration guide Choosing a model Upgrade between model versions Model IDs and
+versioning Model deprecations System prompts Using the Messages API Streaming messages Stop reasons
+Resumable Messages Resumable Messages pricing Requests and limits Responses and streams Other
+features Resuming after a refusal Resumable Messages troubleshooting Get started with Claude Managed
+Agents Agents Tools Web tool restrictions MCP connector Skills Permission policies Environments
+Choosing an agent environment Cloud sandbox reference Claude API restrictions Move API calls
+Troubleshoot Claude API calls from limited sandboxes Calls that fail Self-hosted sandboxes Deploy
+workers Sandbox per session Memory stores in self-hosted sandboxes Custom tools and MCP servers
+Monitor and troubleshoot Worker reference Security model Sessions Session operations Session events
+Streaming deltas Inspect sessions Webhooks Define outcomes Attach and download files Async tools in
+Claude Managed Agents Run a session Build a client Use async tools safely Manage a session Use with
+other features Script and thread rules Errors in sessions with async tools Vaults Workload
+authorization grants Accept workload authorization grants Using agent memory Dreams Self-hosted
+Managed Agents Get started with self-hosted Claude Managed Agents Call the API Console Risk
+detection Turn on for your agents Investigate a flagged agent Risk detection pricing Risk detection
+troubleshooting Settings and limits Deploy on Kubernetes Sandboxes on runc Differences from hosted
+Sandbox files Upgrade Special cases Roll back Restore a backup Pause an agent Stop a sandbox Keep a
+pause in a restore Data and access Workload authorization grants Accept grants Keycloak for grants
+MCP servers Git access Web tools Scheduled runs Dynamic workflows Files API for self-hosted Claude
+Managed Agents Configuration reference Single sign-on Email Agent identity and credentials Inference
+provider Provider feature support Self-hosted Claude Managed Agents troubleshooting Secure your
+Managed Agents deployment Review and monitor sessions Risks and boundaries Build in Console
+Migration Reference Extract data Classify content Format API responses Raw JSON schema
+Troubleshooting structured outputs Schema rules SDK helpers Claude 5.5 and earlier How tool use
+works Tutorial: Build a tool-using agent Troubleshooting tool use Define tools Handle tool calls
+Parallel tool use Async tools Make tool calls async Build an async tool loop Handle async tool
+output safely Manage async tool calls Async tools with other features Async tool errors Strict tool
+use Tool runner (SDK) Server tools Web search tool Web fetch tool Code execution tool Advisor tool
+Tool search tool Memory tool Bash tool Text editor tool Computer use tool Browser use tool Browser
+and computer use (SDK) Tool reference Manage tool context Tool combinations Tool use with prompt
+caching Programmatic tool calling Fine-grained tool streaming Remote MCP servers Get started with
+Agent Skills in the API Best practices Skills for enterprise Skills in the API Architecture and
+components MCP tunnels quickstart for Claude Platform Manage in the Console Deploy with Helm Deploy
+with Docker Compose MCP tunnels security on Claude Platform Troubleshoot MCP tunnels on Claude
+Platform MCP tunnels reference for Claude Platform Migration from earlier releases MCP tunnel
+troubleshooting in Claude Enterprise With Helm With Docker Compose Forward proxy Your own
+certificates Certificate requirements Add a server OAuth sign-in Check a tunnel Apply a change
+Several clusters or hosts Remove a tunnel Expiry and renewal Connect token CA Your server
+certificate Leaked credential Compromised tunnel MCP tunnel stack configuration in Claude Enterprise
+Network requirements Limits and credentials MCP tunnel security model in Claude Enterprise Setup
+repairs Wrong domain or ID Releases Streaming refusals Server-side fallback Client-side fallback
+Fallback credit Refusals and fallback examples Retry on another model Stream with fallback Recover a
+rejected retry Retry batch requests Prefix checks Change tools or instructions Fix the 400 error
+Coordinates and bounding boxes Adaptive thinking Progress updates Thinking titles Interleaved
+thinking Extended thinking Turn off thinking Thinking examples Stream summaries Think across tool
+calls Remind a quiet agent Compare effort levels Read a tool loop Per-message effort (beta) Compact
+on demand Keep recent turns Compact in the background Keep thinking blocks valid Threshold
+compaction Build an orchestration mode Cache diagnostics Session threads Workflow runs
+Anthropic-managed Google-managed Build  Claude models  Claude Haiku 5.5 Prompting Claude Haiku 5.5
 Prompting patterns specific to Claude Haiku 5.5: effort, search, JSON output with your own tools,
 early stopping, coding verification, mid-turn user messages, system prompt adherence in chatbots,
 reasoning in user-facing text, and refusals.
- Copy page  This guide covers the prompting patterns specific to Claude Haiku 5.5.
+This guide covers the prompting patterns specific to Claude Haiku 5.5.
 For the model's API changes, see What's new in Claude Haiku 5.5 .
 For techniques that apply across all current Claude models, see Prompting best practices .
-Existing Claude Haiku 4.5 prompts should perform well without changes.
+Existing Claude Haiku 4.5 prompts should perform well without changes, unless they ask the model to
+write its reasoning in the response (see Safeguard refusals ).
 Start with the section that matches what you observe: Unsure which effort level to run, or your
 Claude Haiku 4.5 requests set a thinking budget: Use effort to control thinking The model searches
 the web, document sets, or knowledge bases, or skips a search that would find newer facts: Accurate
@@ -49,28 +125,28 @@ medium is the default.
 Start here for most work, including agentic coding.
 high suits knowledge work, longer agent tasks, and strict instruction following.
 xhigh and max are for work where a quality gain on your evals justifies the cost.
-Thinking and replies get much longer at these levels, so also run your evals on Claude Sonnet 5.5
+Thinking and replies get much longer at these levels, so also run your evals on Claude Sonnet 5.6
 and compare performance, cost, and speed.
-Thinking works as follows: Thinking is on by default and counts toward maxtokens , which can go up
-to 128,000.
-A maxtokens value sized for Claude Haiku 4.5 requests that ran without thinking can cut the reply
-off, so leave room for thinking.
-To get less thinking, lower the effort level.
+As you tune effort, follow these tips: Leave room for thinking.
+Thinking is on by default and counts toward maxtokens maxTokens MaxTokens , which can go up to
+128,000.
+A limit sized for Claude Haiku 4.5 requests that ran without thinking can cut the reply off.
+Lower the effort level for less thinking.
 In Anthropic's testing, telling the model in the prompt to answer directly didn't stop it from
 thinking.
-You can also turn thinking off with thinking: {"type": "disabled"} .
-This works at low , medium , and high only.
-At xhigh and max , the request returns a 400 error.
-At xhigh effort in multi-turn chats, the model sometimes writes its whole answer in its thinking and
+At high effort or below, you can also turn thinking off with thinking: {"type": "disabled"} .
+At xhigh and max , that setting returns a 400 error.
+Watch for empty replies at xhigh .
+In multi-turn chats at this level, the model sometimes writes its whole answer in its thinking and
 ends the turn with no visible text.
-If you see this behavior, check each response for an empty reply.
-Changing the top-level outputconfig.effort value between requests invalidates the prompt cache for
-the conversation's messages.
+If you see this behavior, have your code check each response for an empty reply.
+Changing the top-level outputconfig.effort outputConfig.effort OutputConfig.Effort value between
+requests invalidates the prompt cache for the conversation's messages.
 On supported platforms , you can change the level partway through a conversation with a per-message
 effort change, which keeps the cache.
 A change holds for every later turn until another one replaces it.
-It needs the mid-conversation-output-config-2026-07-01 beta header and adaptive thinking, the
-default thinking mode.
+It needs adaptive thinking (the default) and the mid-conversation-output-config-2026-07-01 beta in
+the anthropic-beta header .
 With thinking off, a per-message effort change returns a 400 error.
 Accurate search results When you give Claude Haiku 5.5 a search tool, also give it today's date.
 In Anthropic's testing, this grounded the model's answers in recent search results.
@@ -166,27 +242,38 @@ High-risk dual-use cybersecurity work isn't allowed.
 Benign cybersecurity work can also trigger this category.
 If the cyber classifier blocks your organization's legitimate security work, you can apply to the
 Cyber Verification Program .
-frontierllm : the request could help with the development of competing AI models.
+frontierllm : the request might involve work that could speed up frontier AI development.
 bio : the request could enable biological harm, such as dangerous lab methods.
 Everyday health and educational questions aren't affected.
-If the bio classifier blocks your organization's life sciences work, you can apply to the Life
-Sciences Verification Program .
-generalharms : the request falls under a usage-policy area other than the previous three.
+If the bio classifier blocks your organization's life sciences work on the Claude API, you can apply
+to the Life Sciences Verification Program .
+reasoningextraction : the request asks the model to reproduce its internal reasoning in the response
+text.
+generalharms : the request falls under another usage-policy area.
 Benign work can also trigger this category.
-Claude Haiku 4.5 doesn't return these refusals.
+Code written for Claude Haiku 4.5 might not handle these refusals.
+With or without streaming, a refusal might arrive before any output or after partial output.
+For what each case returns and whether it's billed, see Refusal responses and Refusals and fallback
+pricing .
 Claude Haiku 5.5 has no server-side fallback .
 If a request is declined, handle stopreason: "refusal" in your client.
 Sending the same request to Claude Haiku 5.5 again usually returns another refusal.
-Was this page helpful?
-  Use effort to control thinking Accurate search results Use adaptive thinking with JSON output
-and your own tools Prevent early stopping in long agent prompts Tell coding agents to verify their
-changes Mid-turn user messages Keep chatbots to their system prompt Keep reasoning out of
-user-facing text Safeguard refusals Claude Platform Docs   Solutions AI agents Code modernization
-Coding Customer support Financial services Government Higher education K-12 teachers Life sciences
-Partners Claude on AWS Claude on Google Cloud Learn Blog Courses Use cases Connectors Customer
-stories Engineering at Anthropic Events Powered by Claude Service partners Startups program Company
-Anthropic Careers Economic Futures Research News Responsible Scaling Policy Security and compliance
-Transparency Learn Blog Courses Use cases Connectors Customer stories Engineering at Anthropic
-Events Powered by Claude Service partners Startups program Help and security Availability Status
-Support Discord Terms and policies Privacy policy Responsible disclosure policy Terms of service:
-Commercial Terms of service: Consumer Usage policy  Console
+Prompts, skills, and tool descriptions that ask Claude Haiku 5.5 to write its thinking or reasoning
+in the response might be declined with the reasoningextraction category.
+Change the prompt rather than retry the request: remove those instructions, and see Reasoning
+extraction for what to ask for instead.
+Claude Haiku 5.5 returns empty thinking blocks by default, so to read a summary of its reasoning,
+set thinking: {"type": "adaptive", "display": "summarized"} .
+ Previous What's new in Claude Haiku 5.5  Next Claude Haiku 5.5 migration guide Was this page
+helpful?
+   Discuss with Claude Open as Markdown  Share page Link copied Use effort to control thinking
+Accurate search results Use adaptive thinking with JSON output and your own tools Prevent early
+stopping in long agent prompts Tell coding agents to verify their changes Mid-turn user messages
+Keep chatbots to their system prompt Keep reasoning out of user-facing text Safeguard refusals
+Claude Platform Docs Solutions AI agents Code modernization Coding Customer support Financial
+services Government Higher education K-12 teachers Life sciences Partners Claude on AWS Claude on
+Google Cloud Company Anthropic Careers Economic Futures Research News Responsible Scaling Policy
+Security and compliance Transparency Learn Blog Courses Use cases Connectors Customer stories
+Engineering at Anthropic Events Powered by Claude Service partners Startups program Help and
+security Availability Status Support Discord Terms and policies Privacy policy Responsible
+disclosure policy Terms of service: Commercial Terms of service: Consumer Usage policy Log in

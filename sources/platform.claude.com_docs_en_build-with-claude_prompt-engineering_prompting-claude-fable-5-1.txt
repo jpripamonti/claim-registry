@@ -1,21 +1,95 @@
 source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1
-retrieved: 2026-12-04
+retrieved: 2026-12-28
 
-Prompting Claude Fable 5.1 - Claude Platform Docs Claude Platform Docs Messages Managed Agents Admin
-Resources  Best practices  Models & pricing SDKs, CLI, and libraries Claude API skill Release
-notes  API reference  English   Console Log in   Search ⌘ K Ctrl K Use cases Overview Ticket
-routing Customer support agent Content moderation Legal summarization Commerce agent Prompt
-engineering Overview Prompting best practices Prompting Claude Fable 5.2 Prompting Claude Fable 5.1
-Prompting Claude Fable 5 Prompting Claude Opus 5.5 Prompting Claude Opus 5 Prompting Claude Opus 4.8
-Prompting Claude Sonnet 5.5 Prompting Claude Sonnet 5 Prompting Claude Haiku 5.5 Test and evaluate
-Define success and build evaluations Reducing latency Strengthen guardrails Reduce hallucinations
-Increase output consistency Mitigate jailbreaks Reduce prompt leak Reference Glossary Additional
-resources  Console Best practices  Prompt engineering Prompting Claude Fable 5.1  Copy page 
+Prompting Claude Fable 5.1 - Claude Platform Docs Skip to content  Claude Platform Docs  Build
+with Claude Build  Administration Admin  Resources  API reference Start here Introduction Connect
+to the API Products Claude models Compare the models and choose one Messages API Direct access to
+the models Managed Agents Agents that run on managed infrastructure Latest models Claude Fable 5.2
+For demanding reasoning and long-horizon agentic work Claude Opus 5.6 For long-running agentic
+coding and knowledge work Claude Sonnet 5.6 The best combination of speed and intelligence Claude
+Haiku 5.5 For high-volume, latency-sensitive tasks such as classification, extraction, and routing
+Start here Administering Claude Connect to the Admin API Organization Admin API Workspaces User
+management Plugins API Claude Academy enrollments Claude Tag API Organization webhooks (beta) Linked
+cloud accounts User profiles Claude Platform OAuth Linked billing Sign users in with Claude
+Monitoring Usage and Cost Analytics API Rate Limits API Analytics APIs Spend Limits API Classify
+cost with project tags OpenTelemetry Data handling arrangements API and data retention Microsoft
+Foundry data handling Enterprise Frontier Safeguards Data & compliance Data residency Access
+Transparency Human Review Safety Cases Encryption keys (CMEK) Inference hooks Compliance API IP
+allowlisting (beta) IP allowlist API Overview All features Release notes Pricing SDKs Python
+TypeScript C Go Java PHP Ruby Rust (beta) Additional tooling CLI Terraform provider Claude API skill
+Using the API Overview Beta headers Errors Build POST Create a message POST Create an agent POST
+Create a session Administration Compliance API Organization   Search ⌘ K Ctrl K  Log in Start
+here   Introduction  Connect to the API  Products  Claude models  Claude Fable 5.2  Claude
+Opus 5.6  Claude Sonnet 5.6  Claude Haiku 5.5  Choosing a model Upgrade between model versions
+Model IDs and versioning Model deprecations System prompts  Messages API   Managed Agents  Data
+and connectivity Structured outputs  Tool use  MCP  Skills  GitHub access  Search results
+Citations MCP tunnels Overview Claude Platform  Claude Enterprise  Files Files API PDF support
+Safeguards Refusals and fallback  Preserved thinking  Text watermark Model capabilities Images and
+vision  Embeddings Multilingual support Intelligence Thinking  Effort  Context management Context
+editing Message threads Compaction  Mid-conversation changes  Performance and cost Fast mode
+Prompt caching  Batch processing Token counting Budgets Task budgets Session budgets  Operate and
+scale Multiagent orchestration   Scheduled deployments  Cloud providers Amazon Bedrock (mantle)
+Amazon Bedrock (runtime) Amazon Bedrock Claude Platform on AWS Microsoft Foundry Google Cloud  App
+Attest Workload Identity Federation Manage with the Admin API WIF reference AWS Use WIF with Google
+Cloud Microsoft Entra ID GitHub Actions Kubernetes SPIFFE Okta Developer API keys Get an API key
+Claude Fable 5.2 What's new in Claude Fable 5.2 Prompting Claude Fable 5.2 Claude Fable 5.2 and
+Claude Mythos 5.2 migration guide Claude Opus 5.6 What's new in Claude Opus 5.6 Prompting Claude
+Opus 5.6 Claude Opus 5.6 migration guide Claude Sonnet 5.6 What's new in Claude Sonnet 5.6 Prompting
+Claude Sonnet 5.6 Claude Sonnet 5.6 migration guide Claude Haiku 5.5 What's new in Claude Haiku 5.5
+Prompting Claude Haiku 5.5 Claude Haiku 5.5 migration guide Choosing a model Upgrade between model
+versions Model IDs and versioning Model deprecations System prompts Using the Messages API Streaming
+messages Stop reasons Resumable Messages Resumable Messages pricing Requests and limits Responses
+and streams Other features Resuming after a refusal Resumable Messages troubleshooting Get started
+with Claude Managed Agents Agents Tools Web tool restrictions MCP connector Skills Permission
+policies Environments Choosing an agent environment Cloud sandbox reference Claude API restrictions
+Move API calls Troubleshoot Claude API calls from limited sandboxes Calls that fail Self-hosted
+sandboxes Deploy workers Sandbox per session Memory stores in self-hosted sandboxes Custom tools and
+MCP servers Monitor and troubleshoot Worker reference Security model Sessions Session operations
+Session events Streaming deltas Inspect sessions Webhooks Define outcomes Attach and download files
+Async tools in Claude Managed Agents Run a session Build a client Use async tools safely Manage a
+session Use with other features Script and thread rules Errors in sessions with async tools Vaults
+Workload authorization grants Accept workload authorization grants Using agent memory Dreams
+Self-hosted Managed Agents Get started with self-hosted Claude Managed Agents Call the API Console
+Risk detection Turn on for your agents Investigate a flagged agent Risk detection pricing Risk
+detection troubleshooting Settings and limits Deploy on Kubernetes Sandboxes on runc Differences
+from hosted Sandbox files Upgrade Special cases Roll back Restore a backup Pause an agent Stop a
+sandbox Keep a pause in a restore Data and access Workload authorization grants Accept grants
+Keycloak for grants MCP servers Git access Web tools Scheduled runs Dynamic workflows Files API for
+self-hosted Claude Managed Agents Configuration reference Single sign-on Email Agent identity and
+credentials Inference provider Provider feature support Self-hosted Claude Managed Agents
+troubleshooting Secure your Managed Agents deployment Review and monitor sessions Risks and
+boundaries Build in Console Migration Reference Extract data Classify content Format API responses
+Raw JSON schema Troubleshooting structured outputs Schema rules SDK helpers Claude 5.5 and earlier
+How tool use works Tutorial: Build a tool-using agent Troubleshooting tool use Define tools Handle
+tool calls Parallel tool use Async tools Make tool calls async Build an async tool loop Handle async
+tool output safely Manage async tool calls Async tools with other features Async tool errors Strict
+tool use Tool runner (SDK) Server tools Web search tool Web fetch tool Code execution tool Advisor
+tool Tool search tool Memory tool Bash tool Text editor tool Computer use tool Browser use tool
+Browser and computer use (SDK) Tool reference Manage tool context Tool combinations Tool use with
+prompt caching Programmatic tool calling Fine-grained tool streaming Remote MCP servers Get started
+with Agent Skills in the API Best practices Skills for enterprise Skills in the API Architecture and
+components MCP tunnels quickstart for Claude Platform Manage in the Console Deploy with Helm Deploy
+with Docker Compose MCP tunnels security on Claude Platform Troubleshoot MCP tunnels on Claude
+Platform MCP tunnels reference for Claude Platform Migration from earlier releases MCP tunnel
+troubleshooting in Claude Enterprise With Helm With Docker Compose Forward proxy Your own
+certificates Certificate requirements Add a server OAuth sign-in Check a tunnel Apply a change
+Several clusters or hosts Remove a tunnel Expiry and renewal Connect token CA Your server
+certificate Leaked credential Compromised tunnel MCP tunnel stack configuration in Claude Enterprise
+Network requirements Limits and credentials MCP tunnel security model in Claude Enterprise Setup
+repairs Wrong domain or ID Releases Streaming refusals Server-side fallback Client-side fallback
+Fallback credit Refusals and fallback examples Retry on another model Stream with fallback Recover a
+rejected retry Retry batch requests Prefix checks Change tools or instructions Fix the 400 error
+Coordinates and bounding boxes Adaptive thinking Progress updates Thinking titles Interleaved
+thinking Extended thinking Turn off thinking Thinking examples Stream summaries Think across tool
+calls Remind a quiet agent Compare effort levels Read a tool loop Per-message effort (beta) Compact
+on demand Keep recent turns Compact in the background Keep thinking blocks valid Threshold
+compaction Build an orchestration mode Cache diagnostics Session threads Workflow runs
+Anthropic-managed Google-managed Build  Claude models  Claude Fable 5.1 Prompting Claude Fable 5.1
 Behavioral differences and prompting patterns for Claude Fable 5.1 and Claude Mythos 5.1, covering
 effort, progress updates, tool-call batching, conversation history, writing style, formatting, task
 completion, compaction summaries, scope and test coverage, search triggering, safeguard false
 positives, file edits, long outputs, subagents, and vision.
- Copy page  For the model's specifications, pricing, and availability, see Claude Fable 5.1 .
+For the model's specifications, pricing, and availability, see Claude Fable 5.1 .
 For techniques that apply across Claude models, see Prompting best practices .
 Your existing Claude Fable 5 prompts should perform well on Claude Fable 5.1 without changes, but a
 handful of behavioral differences are worth knowing about.
@@ -42,7 +116,7 @@ Prompts, skills, and tool descriptions that ask the model to write its thinking 
 be declined with the reasoningextraction category.
 Ask for a short explanation or a summary of the actions taken instead, or read the reasoning from
 summarized thinking blocks ( display: "summarized" ).
-See Keep reasoning in thinking blocks .
+See Reasoning extraction .
 Consider all effort levels Start at the default effort level, high , then test the other levels (
 low , medium , xhigh , and max ) against your own evals.
 Effort is the primary control for trading off intelligence, latency, and cost on Claude Fable 5.1.
@@ -111,11 +185,15 @@ after them (see Keep the conversation history append-only ).
 The following loop shows this placement.
 Each assistant turn goes back exactly as returned, each user turn carries only the tool results, and
 a fresh turn-scoped copy of the nudge follows it.
-cURL CLI Python TypeScript C Go Java PHP Ruby Python  import anthropic from anthropic.types.beta
-import ( BetaMessageParam, BetaToolParam, BetaToolResultBlockParam, ) client = anthropic.Anthropic()
-BATCHNUDGE = ( "First privately list what you need next; then request every item " "that doesn't
-depend on another's result in this one response." ) In-memory files stand in for a working directory
-so the sample runs anywhere.
+cURL CLI Python TypeScript C Go Java PHP Ruby Rust Python  This workflow needs more logic than a
+single shell command.
+Use the Anthropic SDK to run it.
+This workflow needs more logic than a single shell command.
+Use the Anthropic SDK to run it.
+import anthropic from anthropic.types.beta import ( BetaMessageParam, BetaToolParam,
+BetaToolResultBlockParam, ) client = anthropic.Anthropic() BATCHNUDGE = ( "First privately list what
+you need next; then request every item " "that doesn't depend on another's result in this one
+response." ) In-memory files stand in for a working directory so the sample runs anywhere.
 FILES = { "pyproject.toml" : """ \ [project] name = "demo" version = "0.1.0" description = "Demo
 project for the batching example" """ , "README.md" : """ \ demo A small demo project.
 Run demo --help for usage.
@@ -136,10 +214,409 @@ tool results as the user turn, then a fresh copy of the nudge as a turn-scoped s
 Leave earlier copies in place: the API clears them, so the model sees only the newest one.
 messages.append({ "role" : "user" , "content" : toolresults}) messages.append( { "role" : "system" ,
 "content" : BATCHNUDGE , "clearat" : "nextusermessage" } ) print ( next ((block.text for block in
-response.content if block.type == "text" ), "" )) Keep the conversation history append-only Append
-each assistant turn to the history exactly as the API returned it, thinking blocks included, and
-don't edit earlier turns between requests.
-The API's prefix check passes a thinking block only while everything before it is unchanged : the
+response.content if block.type == "text" ), "" )) import Anthropic from "@anthropic-ai/sdk" ; const
+client = new Anthropic (); const BATCHNUDGE = "First privately list what you need next; then request
+every item " + "that doesn't depend on another's result in this one response." ; // In-memory files
+stand in for a working directory so the sample runs anywhere.
+const FILES = new Map < string , string ([ [ "pyproject.toml" , [project] name = "demo" version =
+"0.1.0" description = "Demo project for the batching example" ], [ "README.md" , demo A small demo
+project.
+Run \ demo --help \ for usage.
+] ]); const tools : Anthropic .
+Beta .
+Messages .
+BetaTool [] = [ { name: "readfile" , description: "Read a UTF-8 text file from the working
+directory." , inputschema: { type: "object" , properties: { path: { type: "string" } }, required: [
+"path" ] } } ]; const messages : Anthropic .
+Beta .
+Messages .
+BetaMessageParam [] = [ { role: "user" , content: "Summarize pyproject.toml and README.md." } ]; let
+response : Anthropic .
+Beta .
+Messages .
+BetaMessage ; while ( true ) { response = await client .
+beta .
+messages .
+create ({ model: "claude-fable-5-1" , maxtokens: 16000 , betas: [
+"mid-conversation-system-clear-at-2026-08-21" ], tools , messages }); // Append the assistant turn
+exactly as returned, thinking blocks included.
+messages .
+push ({ role: "assistant" , content: response .
+content }); if ( response .
+stopreason !== "tooluse" ) { break ; } const toolResults : Anthropic .
+Beta .
+Messages .
+BetaToolResultBlockParam [] = []; for ( const block of response .
+content ) { if ( block .
+type !== "tooluse" ) { continue ; } const { input } = block ; const path = typeof input === "object"
+&& input !== null && "path" in input && typeof input .
+path === "string" ?
+input .
+path : "" ; const text = FILES .
+get ( path ); if ( text === undefined ) { toolResults .
+push ({ type: "toolresult" , tooluseid: block .
+id , content: File not found: ${ path } , iserror: true }); continue ; } toolResults .
+push ({ type: "toolresult" , tooluseid: block .
+id , content: text }); } // Send the tool results as the user turn, then a fresh copy of the nudge
+as a // turn-scoped system message.
+Leave earlier copies in place: the API clears them, // so the model sees only the newest one.
+messages .
+push ({ role: "user" , content: toolResults }); messages .
+push ({ role: "system" , content: BATCHNUDGE , clearat: "nextusermessage" }); } const finalText =
+response .
+content .
+find (( block ) = block .
+type === "text" ); console .
+log ( finalText ?.
+text ??
+"" ); using System .
+Text .
+Json ; using Anthropic ; using Anthropic .
+Models .
+Beta .
+Messages ; using Model = Anthropic .
+Models .
+Messages .
+Model ; AnthropicClient client = new (); const string BatchNudge = "First privately list what you
+need next; then request every item " + "that doesn't depend on another's result in this one
+response." ; // In-memory files stand in for a working directory so the sample runs anywhere.
+Dictionary < string , string files = new () { [ "pyproject.toml" ] = """ [project] name = "demo"
+version = "0.1.0" description = "Demo project for the batching example" """ , [ "README.md" ] = """
+demo A small demo project.
+Run demo --help for usage.
+""" , }; List < BetaToolUnion tools = [ new BetaTool { Name = "readfile" , Description = "Read a
+UTF-8 text file from the working directory." , InputSchema = new InputSchema { Properties = new
+Dictionary < string , JsonElement { [ "path" ] = JsonSerializer .
+SerializeToElement ( new { type = "string" }), }, Required = [ "path" ], }, }, ]; List <
+BetaMessageParam messages = [ new BetaUserMessageParam { Content = "Summarize pyproject.toml and
+README.md." }, ]; BetaMessage response ; while ( true ) { response = await client .
+Beta .
+Messages .
+Create ( new MessageCreateParams { Model = Model .
+ClaudeFable51 , MaxTokens = 16000 , Betas = [ "mid-conversation-system-clear-at-2026-08-21" ], Tools
+= tools , Messages = messages , }); // Append the assistant turn exactly as returned, thinking
+blocks included.
+messages .
+Add ( new BetaAssistantMessageParam { Content = response .
+Content .
+Select ( block = new BetaContentBlockParam ( block .
+Json )).
+ToList (), }); if ( response .
+StopReason != BetaStopReason .
+ToolUse ) { break ; } List < BetaContentBlockParam toolResults = []; foreach ( var block in response
+.
+Content ) { if ( block .
+TryPickToolUse ( out var toolUse )) { var path = toolUse .
+Input .
+TryGetValue ( "path" , out var pathValue ) && pathValue .
+ValueKind == JsonValueKind .
+String ?
+pathValue .
+GetString () !
+: "" ; if ( files .
+TryGetValue ( path , out var fileText )) { toolResults .
+Add ( new BetaToolResultBlockParam { ToolUseID = toolUse .
+ID , Content = fileText }); } else { toolResults .
+Add ( new BetaToolResultBlockParam { ToolUseID = toolUse .
+ID , Content = $"File not found: { path } " , IsError = true , }); } } } // Send the tool results as
+the user turn, then a fresh copy of the nudge as a // turn-scoped system message.
+Leave earlier copies in place: the API clears them, // so the model sees only the newest one.
+messages .
+Add ( new BetaUserMessageParam { Content = toolResults }); messages .
+Add ( new BetaSystemMessageParam { Content = BatchNudge , ClearAt = ClearAt .
+NextUserMessage , }); } foreach ( var block in response .
+Content ) { if ( block .
+TryPickText ( out var text )) { Console .
+WriteLine ( text .
+Text ); break ; } } package main import ( " context " " encoding/json " " fmt " " log " "
+github.com/anthropics/anthropic-sdk-go/v2 " ) const batchNudge = "First privately list what you need
+next; then request every item " + "that doesn't depend on another's result in this one response." //
+In-memory files stand in for a working directory so the sample runs anywhere.
+var files = map [ string ] string { "pyproject.toml" : [project] name = "demo" version = "0.1.0"
+description = "Demo project for the batching example" , "README.md" : demo A small demo project.
+Run "demo --help" for usage.
+, } func main () { client := anthropic .
+NewClient () ctx := context .
+Background () tools := [] anthropic .
+BetaToolUnionParam { { OfTool : & anthropic .
+BetaToolParam { Name : "readfile" , Description : anthropic .
+String ( "Read a UTF-8 text file from the working directory." ), InputSchema : anthropic .
+BetaToolInputSchemaParam { Properties : map [ string ] any { "path" : map [ string ] any { "type" :
+"string" }, }, Required : [] string { "path" }, }, }}, } messages := [] anthropic .
+BetaMessageParam { anthropic .
+NewBetaUserMessage ( anthropic .
+NewBetaTextBlock ( "Summarize pyproject.toml and README.md." )), } var response anthropic .
+BetaMessage for { var err error response , err = client .
+Beta .
+Messages .
+New ( ctx , anthropic .
+BetaMessageNewParams { Model : anthropic .
+ModelClaudeFable51 , MaxTokens : 16000 , Betas : [] anthropic .
+AnthropicBeta { "mid-conversation-system-clear-at-2026-08-21" }, Tools : tools , Messages : messages
+, }) if err != nil { log .
+Fatal ( err ) } // Append the assistant turn exactly as returned, thinking blocks included.
+messages = append ( messages , response .
+ToParam ()) if response .
+StopReason != anthropic .
+BetaStopReasonToolUse { break } var toolResults [] anthropic .
+BetaContentBlockParamUnion for , block := range response .
+Content { toolUse , ok := block .
+AsAny ().( anthropic .
+BetaToolUseBlock ) if !
+ok { continue } var input struct { Path string json:"path" } // A missing or non-string path leaves
+input.Path empty, which takes the error-result branch.
+if err := json .
+Unmarshal ([] byte ( toolUse .
+JSON .
+Input .
+Raw ()), & input ); err != nil { input .
+Path = "" } text , found := files [ input .
+Path ] if !
+found { text = "File not found: " + input .
+Path } toolResults = append ( toolResults , anthropic .
+NewBetaToolResultBlock ( toolUse .
+ID , text , !
+found )) } // Send the tool results as the user turn, then a fresh copy of the nudge as a //
+turn-scoped system message.
+Leave earlier copies in place: the API clears them, // so the model sees only the newest one.
+messages = append ( messages , anthropic .
+NewBetaUserMessage ( toolResults ...
+)) messages = append ( messages , anthropic .
+BetaMessageParam { OfSystem : & anthropic .
+BetaSystemMessageParam { Content : [] anthropic .
+BetaSystemMessageParamContentUnion {{ OfText : & anthropic .
+BetaTextBlockParam { Text : batchNudge }}}, ClearAt : anthropic .
+BetaSystemMessageParamClearAtNextUserMessage , }}) } for , block := range response .
+Content { if textBlock , ok := block .
+AsAny ().( anthropic .
+BetaTextBlock ); ok { fmt .
+Println ( textBlock .
+Text ) break } } } import com.anthropic.client.AnthropicClient; import
+com.anthropic.client.okhttp.AnthropicOkHttpClient; import com.anthropic.core.JsonValue; import
+com.anthropic.models.beta.messages.BetaContentBlockParam; import
+com.anthropic.models.beta.messages.BetaMessage; import
+com.anthropic.models.beta.messages.BetaMessageParam; import
+com.anthropic.models.beta.messages.BetaStopReason; import
+com.anthropic.models.beta.messages.BetaSystemMessageParam; import
+com.anthropic.models.beta.messages.BetaTool; import
+com.anthropic.models.beta.messages.BetaTool.InputSchema; import
+com.anthropic.models.beta.messages.BetaToolResultBlockParam; import
+com.anthropic.models.beta.messages.BetaToolUseBlock; import
+com.anthropic.models.beta.messages.MessageCreateParams; import com.anthropic.models.messages.Model;
+static final String BATCHNUDGE = "First privately list what you need next; then request every item "
++ "that doesn't depend on another's result in this one response." ; // In-memory files stand in for
+a working directory so the sample runs anywhere.
+static final Map < String , String FILES = Map .
+of ( "pyproject.toml" , """ [project] name = "demo" version = "0.1.0" description = "Demo project
+for the batching example" """ , "README.md" , """ demo A small demo project.
+Run demo --help for usage.
+""" ); void main () { AnthropicClient client = AnthropicOkHttpClient .
+fromEnv (); BetaTool readFileTool = BetaTool .
+builder () .
+name ( "readfile" ) .
+description ( "Read a UTF-8 text file from the working directory." ) .
+inputSchema ( InputSchema .
+builder () .
+properties ( JsonValue .
+from ( Map .
+of ( "path" , Map .
+of ( "type" , "string" )))) .
+required ( List .
+of ( "path" )) .
+build ()) .
+build (); List < BetaMessageParam messages = new ArrayList <(); messages .
+add ( BetaMessageParam .
+ofUser ( "Summarize pyproject.toml and README.md." )); BetaMessage response ; while ( true ) {
+response = client .
+beta ().
+messages ().
+create ( MessageCreateParams .
+builder () .
+model ( Model .
+CLAUDEFABLE51 ) .
+maxTokens ( 16000 ) .
+addBeta ( "mid-conversation-system-clear-at-2026-08-21" ) .
+addTool (readFileTool) .
+messages (messages) .
+build ()); // Append the assistant turn exactly as returned, thinking blocks included.
+messages .
+add ( response .
+toParam ()); boolean requestedTools = response .
+stopReason () .
+map ( BetaStopReason .
+TOOLUSE :: equals) .
+orElse ( false ); if ( !
+requestedTools) { break ; } List < BetaToolUseBlock toolUses = response .
+content ().
+stream () .
+flatMap (block - block .
+toolUse ().
+stream ()) .
+toList (); List < BetaContentBlockParam toolResults = new ArrayList <(); for ( BetaToolUseBlock
+toolUse : toolUses) { Map < String , JsonValue input = ( Map < String, JsonValue ) toolUse .
+input ().
+asObject ().
+orElseThrow (); JsonValue pathValue = input .
+get ( "path" ); String path = pathValue != null && pathValue .
+asString ().
+isPresent () ?
+pathValue .
+asStringOrThrow () : "" ; String fileText = FILES .
+get (path); BetaToolResultBlockParam .
+Builder result = BetaToolResultBlockParam .
+builder () .
+toolUseId ( toolUse .
+id ()); if (fileText != null ) { result .
+content (fileText); } else { result .
+content ( "File not found: " + path).
+isError ( true ); } toolResults .
+add ( BetaContentBlockParam .
+ofToolResult ( result .
+build ())); } // Send the tool results as the user turn, then a fresh copy of the nudge as a //
+turn-scoped system message.
+Leave earlier copies in place: the API clears them, // so the model sees only the newest one.
+messages .
+add ( BetaMessageParam .
+ofUserOfContentBlockParams (toolResults)); messages .
+add ( BetaMessageParam .
+ofSystem ( BetaSystemMessageParam .
+builder () .
+content (BATCHNUDGE) .
+clearAt ( BetaSystemMessageParam .
+ClearAt .
+NEXTUSERMESSAGE ) .
+build ())); } String finalText = response .
+content ().
+stream () .
+flatMap (block - block .
+text ().
+stream ()) .
+map (textBlock - textBlock .
+text ()) .
+findFirst () .
+orElse ( "" ); IO .
+println (finalText); } <?
+php use Anthropic\Beta\Messages\ BetaStopReason ; use Anthropic\ Client ; $client = new Client ();
+const BATCHNUDGE = 'First privately list what you need next; then request every item ' .
+"that doesn't depend on another's result in this one response." ; // In-memory files stand in for a
+working directory so the sample runs anywhere.
+const FILES = [ 'pyproject.toml' = <<<' TOML ' [project] name = "demo" version = "0.1.0" description
+= "Demo project for the batching example" TOML , 'README.md' = <<<' MD ' demo A small demo project.
+Run demo --help for usage.
+MD , ]; $tools = [ [ 'name' = 'readfile' , 'description' = 'Read a UTF-8 text file from the working
+directory.' , 'inputschema' = [ 'type' = 'object' , 'properties' = [ 'path' = [ 'type' = 'string'
+]], 'required' = [ 'path' ], ], ], ]; $messages = [ [ 'role' = 'user' , 'content' = 'Summarize
+pyproject.toml and README.md.' ], ]; while ( true ) { $response = $client - beta - messages - create
+( model : 'claude-fable-5-1' , maxTokens : 16000 , betas : [
+'mid-conversation-system-clear-at-2026-08-21' ], tools : $tools , messages : $messages , ); //
+Append the assistant turn exactly as returned, thinking blocks included.
+$messages [] = [ 'role' = 'assistant' , 'content' = $response - content ]; if ( $response -
+stopReason !== BetaStopReason :: TOOLUSE - value ) { break ; } $toolResults = []; foreach (
+$response - content as $block ) { if ( $block - type === 'tooluse' ) { $path = isstring ( $block -
+input [ 'path' ] ??
+null ) ?
+$block - input [ 'path' ] : '' ; if ( arraykeyexists ( $path , FILES )) { $toolResults [] = [ 'type'
+= 'toolresult' , 'tooluseid' = $block - id , 'content' = FILES [ $path ], ]; } else { $toolResults
+[] = [ 'type' = 'toolresult' , 'tooluseid' = $block - id , 'content' = "File not found: { $path }" ,
+'iserror' = true , ]; } } } // Send the tool results as the user turn, then a fresh copy of the
+nudge as a // turn-scoped system message.
+Leave earlier copies in place: the API clears them, // so the model sees only the newest one.
+$messages [] = [ 'role' = 'user' , 'content' = $toolResults ]; $messages [] = [ 'role' = 'system' ,
+'content' = BATCHNUDGE , 'clearat' = 'nextusermessage' , ]; } $textBlock = arrayfind ( $response -
+content , fn ( $block ) = $block - type === 'text' ); echo $textBlock ?- text ??
+'' , PHPEOL ; require "anthropic" client = Anthropic :: Client .
+new BATCHNUDGE = "First privately list what you need next; then request every item " \ "that doesn't
+depend on another's result in this one response." In-memory files stand in for a working directory
+so the sample runs anywhere.
+FILES = { "pyproject.toml" = <<~TOML , [project] name = "demo" version = "0.1.0" description = "Demo
+project for the batching example" TOML "README.md" = <<~MD demo A small demo project.
+Run demo --help for usage.
+MD } tools = [ { name: "readfile" , description: "Read a UTF-8 text file from the working
+directory." , inputschema: { type: "object" , properties: { path: { type: "string" }}, required: [
+"path" ] } } ] messages = [{ role: "user" , content: "Summarize pyproject.toml and README.md." }]
+response = nil loop do response = client.
+beta .
+messages .
+create ( model: Anthropic :: Model :: CLAUDEFABLE51 , maxtokens: 16000 , betas: [
+"mid-conversation-system-clear-at-2026-08-21" ], tools: tools, messages: messages ) Append the
+assistant turn exactly as returned, thinking blocks included.
+messages << { role: "assistant" , content: response.
+content } break unless response.
+stopreason == :tooluse toolresults = response.
+content .
+filtermap do | block | next unless block.
+type == :tooluse path = block.
+input [ :path ] if FILES .
+key?
+(path) { type: "toolresult" , tooluseid: block.
+id , content: FILES [path]} else { type: "toolresult" , tooluseid: block.
+id , content: "File not found: { path } " , iserror: true } end end Send the tool results as the
+user turn, then a fresh copy of the nudge as a turn-scoped system message.
+Leave earlier copies in place: the API clears them, so the model sees only the newest one.
+messages << { role: "user" , content: toolresults} messages << { role: "system" , content:
+BATCHNUDGE , clearat: "nextusermessage" } end puts response.
+content .
+find { it.
+type == :text } &.
+text // cargo add anthropic schemars serde --features anthropic/schemars,serde/derive use anthropic
+:: { Client , types :: { beta :: { AnthropicBeta , messages :: { BetaMessageParam , BetaStopReason ,
+BetaSystemMessageParam , BetaSystemMessageParamClearAt , BetaTool , BetaToolResultBlockParam ,
+BetaToolUseBlock , MessageCreateParams , }, }, messages :: Model , }, }; use schemars :: JsonSchema
+; use serde :: Deserialize ; const BATCHNUDGE : & str = "First privately list what you need next;
+then request every item \ that doesn't depend on another's result in this one response." ; //
+In-memory files stand in for a working directory so the sample runs anywhere.
+const PYPROJECT : & str = r"[project] name = "demo" version = "0.1.0" description = "Demo project
+for the batching example" " ; const README : & str = "\ demo A small demo project.
+Run demo --help for usage.
+" ; [derive( Deserialize , JsonSchema )] struct ReadFile { path : String , } fn readfile ( call : &
+BetaToolUseBlock ) - BetaToolResultBlockParam { let ReadFile { path } = match call .
+parseinput :: < ReadFile () { Ok ( input ) = input , Err ( error ) = return call .
+errorresult ( error .
+tostring ()), }; match path .
+asstr () { "pyproject.toml" = call .
+result ( PYPROJECT ), "README.md" = call .
+result ( README ), path = call .
+errorresult ( format!
+( "File not found: {path}" )), } } [tokio :: main] async fn main () - anthropic :: Result <() { let
+client = Client :: fromenv () ?
+; let tool = BetaTool :: fortype :: < ReadFile ( "readfile" ) .
+description ( "Read a UTF-8 text file from the working directory." ); let question =
+BetaMessageParam :: user ( "Summarize pyproject.toml and README.md." ); let mut params =
+MessageCreateParams :: builder () .
+model ( Model :: ClaudeFable51 ) .
+maxtokens ( 16000 ) .
+messages ([ question ]) .
+addbeta ( AnthropicBeta :: MidConversationSystemClearAt20260821 ) .
+addtool ( tool ) .
+build (); let mut response = client .
+beta () .
+messages () .
+create ( & params ) .
+await ?
+; while response .
+stopreason == Some ( BetaStopReason :: ToolUse ) { let toolresults : Vec < = response .
+tooluses () .
+map ( readfile ) .
+collect (); let nudge = BetaSystemMessageParam :: new ( BATCHNUDGE ) .
+clearat ( BetaSystemMessageParamClearAt :: NextUserMessage ); params = params // Append the
+assistant turn exactly as returned, thinking blocks included.
+.
+addmessage ( response ) // Send the tool results as the user turn, then a fresh copy of the nudge as
+a // turn-scoped system message.
+Leave earlier copies in place: the API clears them, // so the model sees only the newest one.
+.
+addmessage ( BetaMessageParam :: user ( toolresults )) .
+addmessage ( nudge ); response = client .
+beta () .
+messages () .
+create ( & params ) .
+await ?
+; } println!
+( "{}" , response .
+text ()); Ok (()) } Keep the conversation history append-only Append each assistant turn to the
+history exactly as the API returned it, thinking blocks included, and don't edit earlier turns
+between requests.
+The API's prefix check passes a thinking block only while everything before it is unchanged: the
 system prompt, the tool list, and every earlier message.
 Failing the prefix check might or might not result in a 400 error .
 To identify and handle both cases, see Prefix checks on thinking blocks .
@@ -382,18 +859,17 @@ A tool that returns a chosen region of the image, cropped and enlarged, lets the
 specific details in more depth, and it scales test-time compute with image tokens.
 The crop tool recipe has a working definition.
 Was this page helpful?
-  Consider all effort levels Ask for user-facing progress updates Batch independent tool calls in
-agent loops Keep the conversation history append-only Writing density Formatting in chat Quoting
-retrieved sources Finish the whole task Tell the model what to preserve in compaction summaries Keep
-changes and tests to what the task asks for Search triggering at low effort Reduce safeguard false
-positives Prefer targeted edits over whole-file rewrites Leave room for long outputs at xhigh and
-max effort Let the lead agent keep working while subagents run Give vision work tools to crop and
-zoom Claude Platform Docs   Solutions AI agents Code modernization Coding Customer support
-Financial services Government Higher education K-12 teachers Life sciences Partners Claude on AWS
-Claude on Google Cloud Learn Blog Courses Use cases Connectors Customer stories Engineering at
-Anthropic Events Powered by Claude Service partners Startups program Company Anthropic Careers
+   Discuss with Claude Open as Markdown  Share page Link copied Consider all effort levels Ask
+for user-facing progress updates Batch independent tool calls in agent loops Keep the conversation
+history append-only Writing density Formatting in chat Quoting retrieved sources Finish the whole
+task Tell the model what to preserve in compaction summaries Keep changes and tests to what the task
+asks for Search triggering at low effort Reduce safeguard false positives Prefer targeted edits over
+whole-file rewrites Leave room for long outputs at xhigh and max effort Let the lead agent keep
+working while subagents run Give vision work tools to crop and zoom Claude Platform Docs Solutions
+AI agents Code modernization Coding Customer support Financial services Government Higher education
+K-12 teachers Life sciences Partners Claude on AWS Claude on Google Cloud Company Anthropic Careers
 Economic Futures Research News Responsible Scaling Policy Security and compliance Transparency Learn
 Blog Courses Use cases Connectors Customer stories Engineering at Anthropic Events Powered by Claude
 Service partners Startups program Help and security Availability Status Support Discord Terms and
 policies Privacy policy Responsible disclosure policy Terms of service: Commercial Terms of service:
-Consumer Usage policy  Console
+Consumer Usage policy Log in

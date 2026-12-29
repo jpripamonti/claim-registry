@@ -1,0 +1,38 @@
+id: work-out-number-only-answers-opus-5-6
+version: 1.0.0
+title: Telling Claude Opus 5.6 to work calculations out first reduces errors in number-only answers
+status: active
+technique:
+  summary: >
+    When the application asks for only a number, tell the model to work the calculation out step by
+    step in its thinking or with a tool before giving it. Matters at low and medium effort, where it
+    occasionally skips steps.
+  example: |
+    Before you give a number, work the calculation out step by step, in your thinking or with a tool, even when the user asks for the number only.
+conditions:
+  model_family: [claude-opus]
+  model_versions: ["5.6"]   # low and medium effort
+  task_family: [unspecified]
+  reasoning: unspecified
+  tool_use: unspecified
+  context_size: unspecified
+effect:
+  direction: helps
+  outcome: fewer wrong numbers, with a very small increase in output tokens
+  magnitude: null
+evidence:
+  - tier: asserted
+    source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6
+    retrieved: 2026-12-28
+    quote: >-
+      When you ask for only a number at `low` or `medium` effort, Claude Opus 5.6 occasionally skips steps and miscalculates.
+  - tier: asserted
+    source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6
+    retrieved: 2026-12-28
+    quote: >-
+      In Anthropic’s testing, this text significantly reduced errors, with a very small increase in output tokens.
+as_of: 2026-12-28
+review_by: 2027-06-28
+relations: {contradicts: [], refines: [], superseded_by: null}
+history:
+  - 1.0.0 2026-12-28 created

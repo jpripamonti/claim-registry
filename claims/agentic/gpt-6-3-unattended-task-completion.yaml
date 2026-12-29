@@ -1,0 +1,33 @@
+id: gpt-6-3-unattended-task-completion
+version: 1.0.0
+title: For unattended GPT-6.3 Astra tasks, define how to verify the result and what to do when blocked
+status: active
+technique:
+  summary: >
+    For tasks that run without supervision, say how to verify the result, let the model try
+    different approaches, have it check before substituting a different result, and have it finish
+    the rest and explain when a blocker affects only part of the task.
+  example: |
+    If your chosen approach creates an obstacle causing you to stop or pause work, change your approach within the task scope and continue unless the user's instructions, an applicable policy, or a genuine technical dependency independently requires that condition.
+conditions:
+  model_family: [gpt-astra]
+  model_versions: ["6.3"]
+  task_family: [unspecified]
+  reasoning: unspecified
+  tool_use: unspecified
+  context_size: unspecified
+effect:
+  direction: helps
+  outcome: unattended tasks completed rather than stopped at a blocker
+  magnitude: null
+evidence:
+  - tier: asserted
+    source: https://developers.openai.com/api/docs/guides/latest-model/gpt-6.3-astra.md
+    retrieved: 2026-12-28
+    quote: >-
+      For tasks that run without supervision, define how to verify the result and give the model room to try different approaches. Ask it to check with the user before substituting a different result. If a blocker affects only part of the task, have the model finish the rest and explain what it couldn't complete and why.
+as_of: 2026-12-28
+review_by: 2027-06-28
+relations: {contradicts: [], refines: [], superseded_by: null}
+history:
+  - 1.0.0 2026-12-28 created

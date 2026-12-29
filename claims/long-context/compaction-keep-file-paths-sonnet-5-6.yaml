@@ -1,0 +1,38 @@
+id: compaction-keep-file-paths-sonnet-5-6
+version: 1.0.0
+title: A compaction prompt that asks for every file path verbatim keeps nearly all of them on Claude Sonnet 5.6
+status: active
+technique:
+  summary: >
+    For coding agents, use a custom summarization prompt that asks to keep every file path,
+    directory and file name verbatim, with what was done or decided for each, plus what was
+    searched, run or skipped.
+  example: |
+    Summarize this session so the assistant can pick up where it left off. Keep every file path, directory, and file name mentioned so far verbatim, along with what was done or decided for each.
+conditions:
+  model_family: [claude-sonnet]
+  model_versions: ["5.6"]
+  task_family: [agentic-coding]
+  reasoning: unspecified
+  tool_use: unspecified
+  context_size: unspecified
+effect:
+  direction: helps
+  outcome: nearly every path remembered after compaction, against just under 80 percent with the default prompt
+  magnitude: null
+evidence:
+  - tier: asserted
+    source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6
+    retrieved: 2026-12-28
+    quote: >-
+      The model can lose full file paths when a long conversation is compacted.
+  - tier: asserted
+    source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6
+    retrieved: 2026-12-28
+    quote: >-
+      In Anthropic’s testing, the model remembered nearly every path with this text, compared with just under 80 percent with the default prompt.
+as_of: 2026-12-28
+review_by: 2027-06-28
+relations: {contradicts: [], refines: [], superseded_by: null}
+history:
+  - 1.0.0 2026-12-28 created

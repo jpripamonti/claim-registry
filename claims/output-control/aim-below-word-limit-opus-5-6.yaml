@@ -1,0 +1,38 @@
+id: aim-below-word-limit-opus-5-6
+version: 1.0.0
+title: Telling Claude Opus 5.6 to aim for about 70 percent of a word limit keeps replies within it
+status: active
+technique:
+  summary: >
+    When a word or character limit is strict, tell the model in the system prompt to aim for about
+    70 percent of it, because replies come out longer than it estimates; when editing the user's own
+    text, to stay just under the limit instead.
+  example: |
+    When you're given a maximum word or character count, by the user or in these instructions, aim for about 70% of it, because your replies come out longer than you estimate. When you edit the user's own text or write a piece for a form or application, stay just under the limit instead.
+conditions:
+  model_family: [claude-opus]
+  model_versions: ["5.6"]
+  task_family: [unspecified]
+  reasoning: unspecified
+  tool_use: unspecified
+  context_size: unspecified
+effect:
+  direction: helps
+  outcome: nearly all replies within the limit, most about 20 percent under it
+  magnitude: null
+evidence:
+  - tier: asserted
+    source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6
+    retrieved: 2026-12-28
+    quote: >-
+      Claude Opus 5.6 can go slightly over a word or character limit. Add this text to your system prompt only if your limit is strict:
+  - tier: asserted
+    source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6
+    retrieved: 2026-12-28
+    quote: >-
+      In Anthropic’s testing, this text kept nearly all replies within the limit, and most were about 20 percent under it.
+as_of: 2026-12-28
+review_by: 2027-06-28
+relations: {contradicts: [], refines: [], superseded_by: null}
+history:
+  - 1.0.0 2026-12-28 created

@@ -1,0 +1,38 @@
+id: minimal-thinking-prompt-sonnet-5-6
+version: 1.0.0
+title: At low effort, a minimal-thinking instruction cuts Claude Sonnet 5.6 thinking by more than half
+status: active
+technique:
+  summary: >
+    To reduce thinking, use low effort and end the system prompt with an instruction to think
+    minimally, exempting multi-step arithmetic. Replies can be less thorough, and accuracy can drop
+    on long logic problems and strict formatting rules.
+  example: |
+    Use absolutely minimal thinking, however long or hard the request is. Go on instinct and reply immediately. Even one line of thinking is a noticeable delay. The one exception is arithmetic that takes several steps: always work that out in your thinking, using only numbers. Your reply should still be complete. If you're missing information, look it up before you reply.
+conditions:
+  model_family: [claude-sonnet]
+  model_versions: ["5.6"]   # low effort
+  task_family: [unspecified]
+  reasoning: enabled
+  tool_use: unspecified
+  context_size: unspecified
+effect:
+  direction: helps
+  outcome: far fewer thinking tokens on chat and coding tasks, possibly less thorough replies
+  magnitude: more than half in Anthropic's testing
+evidence:
+  - tier: asserted
+    source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6
+    retrieved: 2026-12-28
+    quote: >-
+      To reduce thinking, try `low` effort and add this text to the end of your system prompt:
+  - tier: asserted
+    source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6
+    retrieved: 2026-12-28
+    quote: >-
+      In Anthropic’s testing, this text cut thinking tokens by more than half on chat and coding tasks. Replies can be less thorough, and accuracy can drop on long logic problems and strict formatting rules.
+as_of: 2026-12-28
+review_by: 2027-06-28
+relations: {contradicts: [], refines: [], superseded_by: null}
+history:
+  - 1.0.0 2026-12-28 created

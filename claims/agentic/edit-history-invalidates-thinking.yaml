@@ -1,5 +1,5 @@
 id: edit-history-invalidates-thinking
-version: 1.1.0
+version: 1.2.0
 title: Editing earlier turns, the system prompt or the tool list mid-conversation invalidates thinking blocks on Claude 5.x models
 status: active
 technique:
@@ -11,7 +11,7 @@ technique:
     additions from the first request.
 conditions:
   model_family: [claude-fable, claude-opus, claude-sonnet, claude-haiku]
-  model_versions: {claude-fable: ["5.1", "5.2"], claude-opus: ["5.5"], claude-sonnet: ["5.5"], claude-haiku: ["5.5"]}
+  model_versions: {claude-fable: ["5.1", "5.2"], claude-opus: ["5.5", "5.6"], claude-sonnet: ["5.5", "5.6"], claude-haiku: ["5.5"]}
   task_family: [unspecified]
   reasoning: enabled
   tool_use: unspecified
@@ -38,9 +38,9 @@ evidence:
       Declare the tool in `tools` from the first request of the session: adding it to `tools` later edits the conversation’s prefix and invalidates earlier thinking blocks
   - tier: asserted
     source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5
-    retrieved: 2026-11-02
+    retrieved: 2026-12-28
     quote: >-
-      Because the reminder is appended rather than inserted and later deleted, the prompt cache and preserved thinking stay intact.
+      Leave each reminder in the conversation history on later requests. This keeps the prompt cache and preserved thinking intact.
   - tier: asserted
     source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5
     retrieved: 2026-11-16
@@ -56,10 +56,21 @@ evidence:
     retrieved: 2026-11-16
     quote: >-
       If your harness changes the system prompt, the tools, or an earlier message between requests, the thinking blocks that follow the changed point in the history become invalid.
-as_of: 2026-11-16
-review_by: 2027-05-16
+  - tier: asserted
+    source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6
+    retrieved: 2026-12-28
+    quote: >-
+      Change your system prompt in new conversations only. Editing it mid-conversation can fail the prefix check and return a 400 error.
+  - tier: asserted
+    source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6
+    retrieved: 2026-12-28
+    quote: >-
+      Change your system prompt in new conversations only. Editing it mid-conversation can fail the prefix check and return a 400 error.
+as_of: 2026-12-28
+review_by: 2027-06-28
 relations: {contradicts: [], refines: [], superseded_by: null}
 history:
+  - 1.2.0 2026-12-28 widened to Claude Opus 5.6 and Sonnet 5.6, with evidence from their prompting pages; evidence 3 requoted: the page reworded the same advice
   - 1.1.0 2026-11-16 widened to Claude Fable 5.2; evidence 5 and 6 added from the Fable 5.2 prompting page
   - 1.0.1 2026-11-16 evidence 0, 1 and 4 requoted: the Fable 5.1 and Haiku 5.5 pages reworded the same advice
   - 1.0.0 2026-11-02 created

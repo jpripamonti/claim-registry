@@ -6,17 +6,62 @@ FOLLOWED_STATUSES = {"active"}      # superseded and withdrawn claims are no lon
 CONTEXT_SIZES = ("short", "long")
 REASONING = ("enabled", "disabled")
 TOOL_USE = ("required", "none")   # tools are in use / the prompt gives the model no tools
+CARRIED = "carried-over-from="      # marks advice stated only for an earlier version
 _OPEN = ("any", "unspecified")      # condition values that rule nothing out
 
 
-def check_model(reg, family, version):
-    """Raise ValueError unless `version` is listed for `family` in the vocabulary."""
+def _number(version):
+    """A dotted version as a tuple of ints, or None for names such as "preview"."""
+    try:
+        return tuple(int(x) for x in version.split("."))
+    except ValueError:
+        return None
+
+
+def version_chain(reg, family, version):
+    """[(version, excluded claim ids)] whose advice covers `version`: itself, then earlier ones.
+
+    A listed version takes the advice of the one its `inherits` entry names. A version newer
+    than every listed one takes that of the newest. Any other unlisted version raises
+    ValueError, as does an unknown family."""
     if family not in reg.families:
         raise ValueError(f"unknown model family {family!r}; known: {', '.join(reg.families)}")
-    known = (reg.families[family] or {}).get("versions")
-    if known is not None and version not in known:
-        raise ValueError(f"version {version!r} not listed for {family!r}; "
-                         f"known: {', '.join(known)}")
+    entry = reg.families[family] or {}
+    known = entry.get("versions")
+    chain, excluded, current = [(version, frozenset())], frozenset(), version
+    if known is None:                           # free-text family "other"
+        return chain
+    if version not in known:
+        numbers = {v: _number(v) for v in known if _number(v)}
+        newest = max(numbers, key=numbers.get, default=None)
+        if newest is None or not _number(version) or _number(version) <= numbers[newest]:
+            raise ValueError(f"version {version!r} not listed for {family!r}; "
+                             f"known: {', '.join(known)}")
+        chain.append((newest, excluded))
+        current = newest
+    inherits = entry.get("inherits") or {}
+    while current in inherits:
+        step = inherits[current]
+        excluded |= set(step.get("except") or [])
+        current = step["from"]
+        if any(v == current for v, _ in chain):     # a loop; `validate` reports it
+            break
+        chain.append((current, excluded))
+    return chain
+
+
+def carried_over_notice(reg, family, version, rows):
+    """A sentence saying which advice comes from earlier versions, or None when none does."""
+    listed = (reg.families[family] or {}).get("versions")
+    n = sum(any(c.startswith(CARRIED) for c in conds) for _, conds in rows)
+    if listed is not None and version not in listed:
+        newest = version_chain(reg, family, version)[1][0]
+        return (f"WARNING: {family} {version} is not in the registry yet; this is the advice for "
+                f"{newest}, not confirmed for {version}")
+    if n:
+        return (f"note: {n} claims marked {CARRIED}... were stated for an earlier version and "
+                f"are not confirmed for {family} {version}")
+    return None
 
 
 def check_task_families(reg, tasks):
@@ -82,8 +127,9 @@ def applicable(reg, family, version, context_size=None, task_families=None, *,
     With `task_families`, only claims whose task_family is open or includes one of them are
     kept. A claim past its review_by date on `today` (default: current date) gets "stale" as
     its last open condition. With `reasoning` or `tool_use`, claims whose condition is a
-    different concrete value are dropped, like `context_size`."""
-    check_model(reg, family, version)
+    different concrete value are dropped, like `context_size`. A claim that covers only an
+    earlier version whose advice carries over gets "carried-over-from=<that version>"."""
+    chain = version_chain(reg, family, version)
     check_task_families(reg, task_families or [])
     result = []
     for cid in sorted(reg.claims):
@@ -92,7 +138,9 @@ def applicable(reg, family, version, context_size=None, task_families=None, *,
         if d.get("status") not in FOLLOWED_STATUSES:
             continue
         cond = d.get("conditions") or {}
-        if not _model_matches(cond, family, version, reg):
+        origin = next((v for v, excluded in chain if cid not in excluded
+                       and _model_matches(cond, family, v, reg)), None)
+        if origin is None:
             continue
         if context_size and cond.get("context_size") not in (*_OPEN, context_size):
             continue
@@ -102,6 +150,8 @@ def applicable(reg, family, version, context_size=None, task_families=None, *,
         if task_families and not _task_matches(cond, task_families):
             continue
         conds = open_conditions(cond, family, reg, context_size, task_families, reasoning, tool_use)
+        if origin != version:
+            conds.append(CARRIED + origin)
         if is_stale(claim, today):
             conds.append("stale")
         result.append((claim, conds))

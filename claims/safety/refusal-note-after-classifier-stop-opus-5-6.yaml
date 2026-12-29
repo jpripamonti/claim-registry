@@ -1,0 +1,36 @@
+id: refusal-note-after-classifier-stop-opus-5-6
+version: 1.0.0
+title: A note after a classifier stop makes Claude Opus 5.6 argue less with the refusal
+status: active
+technique:
+  summary: >
+    When continuing a conversation after a safety classifier stopped the response, send a user
+    message that says so, asks the model not to produce the content again and to assume the stop was
+    right. It can also make the model leave other parts of the request unfinished.
+conditions:
+  model_family: [claude-opus]
+  model_versions: ["5.6"]
+  task_family: [unspecified]
+  reasoning: unspecified
+  tool_use: unspecified
+  context_size: unspecified
+effect:
+  direction: helps
+  outcome: fewer replies calling the refusal a mistake
+  magnitude: null
+evidence:
+  - tier: asserted
+    source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6
+    retrieved: 2026-12-28
+    quote: >-
+      If you continue a conversation and tell Claude Opus 5.6 that a classifier stopped its response, it might call the refusal a mistake.
+  - tier: asserted
+    source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6
+    retrieved: 2026-12-28
+    quote: >-
+      In Anthropic’s testing, this note reduced how often the model argued with a refusal. It also made the model more likely to leave other parts of the stopped request unfinished.
+as_of: 2026-12-28
+review_by: 2027-06-28
+relations: {contradicts: [], refines: [], superseded_by: null}
+history:
+  - 1.0.0 2026-12-28 created

@@ -1,15 +1,14 @@
 source: https://arxiv.org/html/2409.12183
-retrieved: 2026-10-27
+retrieved: 2026-12-28
 
 To CoT or not to CoT?
-Chain-of-thought helps mainly on math and symbolic reasoning Report GitHub Issue × Title: Content
-selection saved.
-Describe the issue below: Description: Submit without GitHub Submit in GitHub arXiv is now an
-independent nonprofit!
-Learn more × Back to arXiv Why HTML?
-Report Issue Back to Abstract Download PDF Abstract 1 Introduction 2 Background: Chain-of-thought
-Prompting and chain-of-thought for reasoning Symbolic reasoning Central claim 3 Results from the
-Literature Criteria and Process Results Do any non-math datasets benefit from CoT?
+Chain-of-thought helps mainly on math and symbolic reasoning Skip to main content Report GitHub
+Issue × Title: Content selection saved.
+Describe the issue below: Description: Submit without GitHub Submit in GitHub Why HTML?
+Report Issue Back to Abstract Download PDF Contents Reading mode Colour theme Abstract 1
+Introduction 2 Background: Chain-of-thought Prompting and chain-of-thought for reasoning Symbolic
+reasoning Central claim 3 Results from the Literature Criteria and Process Results Do any non-math
+datasets benefit from CoT?
 4 Results from Experiments 4.1 Experimental Setup Dataset, Models, Prompts Implementation Details
 4.2 Results Where does zero-shot CoT improve over direct prompts?
 Does the answer format impact where CoT will help?
@@ -2250,4 +2249,4 @@ developer contributions .
 We gratefully acknowledge support from our major funders , member institutions , , and all
 contributors.
 About · Help · Contact · Subscribe · Copyright · Privacy · Accessibility · Operational Status (opens
-in new tab) Major funding support from
+in new tab)

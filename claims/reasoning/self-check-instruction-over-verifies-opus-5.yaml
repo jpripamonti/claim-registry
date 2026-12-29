@@ -1,5 +1,5 @@
 id: self-check-instruction-over-verifies-opus-5
-version: 1.0.0
+version: 1.0.1
 title: Verification instructions cause over-verification on Claude Opus 5
 status: active
 technique:
@@ -20,11 +20,12 @@ effect:
 evidence:
   - tier: asserted
     source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
-    retrieved: 2026-10-25
+    retrieved: 2026-12-28
     quote: >-
-      Claude Opus 5 is the exception: it verifies its own work well without explicit instruction, and verification instructions carried over from prompts tuned for earlier models can cause over-verification, adding tokens and latency. On Claude Opus 5, remove these instructions rather than rewriting them.
-as_of: 2026-10-25
-review_by: 2027-04-25
+      On Claude Opus 5, remove such instructions. That model verifies its work well without them, and they can cause over-verification, which adds tokens and latency.
+as_of: 2026-12-28
+review_by: 2027-06-28
 relations: {contradicts: [], refines: [self-check-instruction-catches-errors], superseded_by: null}
 history:
+  - 1.0.1 2026-12-28 evidence 0 requoted: the page reworded the same advice
   - 1.0.0 2026-10-25 created
